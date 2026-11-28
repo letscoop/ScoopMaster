@@ -1,40 +1,50 @@
 {
-    "version": "1.4.0",
-    "description": "Open-source screen recorder and editor for walkthroughs, demos, product videos, and more.",
-    "homepage": "https://recordly.dev",
-    "license": "AGPL-3.0-only",
+    "version": "2.0.0-beta.1",
+    "description": "Open-source screen recorder and editor for polished demo videos.",
+    "homepage": "https://github.com/webadderallorg/Recordly",
+    "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/webadderallorg/Recordly/releases/download/v1.4.0/Recordly-windows-x64.exe#/dl.7z",
-            "hash": "08f20bafb0d6cf82399b6e4d8d12f58cbf1821a1d93abdd1e944bb9727b66b20",
-            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+            "url": "https://github.com/webadderallorg/Recordly/releases/download/v2.0.0-beta.1/Recordly-windows-x64.zip",
+            "hash": "fcdab742e8d3b402c7b2cf28d87f566c3e96e316eaae99fc4beaf588ea87b84f"
         }
     },
-    "post_install": [
-        "Remove-Item \"$dir\\`$*\" -Force -Recurse",
-        "# Disable built-in update mechanism to prevent conflicts with Scoop-managed updates",
-        "$yaml = \"$dir\\resources\\app-update.yml\"",
-        "(Get-Content $yaml -Encoding ASCII).replace('publishAutoUpdate: true', 'publishAutoUpdate: false') | Set-Content $yaml -Encoding ASCII"
+    "pre_install": [
+        "$launcher = @('@echo off', 'for %%I in (\"%~dp0..\\..\\..\\persist\\recordly\\AppData\") do set \"APPDATA=%%~fI\"', '\"%~dp0Recordly.exe\" %*')",
+        "Set-Content -LiteralPath (Join-Path $dir 'Recordly.cmd') -Value $launcher -Encoding ASCII"
     ],
-    "bin": "Recordly.exe",
+    "post_install": [
+        "$yaml = Join-Path $dir 'resources\\app-update.yml'",
+        "if (Test-Path $yaml) { (Get-Content $yaml -Raw -Encoding ASCII).Replace('publishAutoUpdate: true', 'publishAutoUpdate: false') | Set-Content $yaml -Encoding ASCII }"
+    ],
+    "persist": "AppData",
+    "bin": "Recordly.cmd",
     "shortcuts": [
         [
-            "Recordly.exe",
+            "Recordly.cmd",
             "Recordly"
         ]
     ],
     "checkver": {
-        "github": "https://github.com/webadderallorg/Recordly"
+        "url": "https://api.github.com/repos/webadderallorg/Recordly/releases?per_page=100",
+        "script": [
+            "$releases = $page | ConvertFrom-Json",
+            "$release = $releases | Where-Object { $_.assets.name -contains 'Recordly-windows-x64.zip' } | Select-Object -First 1",
+            "if (-not $release) { throw 'No Windows ZIP asset found in GitHub releases.' }",
+            "$release.tag_name"
+        ],
+        "regex": "^v(?<version>[\\d.]+(?:-[\\w.]+)?)$"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/webadderallorg/Recordly/releases/download/v$version/Recordly-windows-x64.exe#/dl.7z"
+                "url": "https://github.com/webadderallorg/Recordly/releases/download/v$version/Recordly-windows-x64.zip",
+                "hash": {
+                    "mode": "json",
+                    "url": "https://api.github.com/repos/webadderallorg/Recordly/releases/tags/v$version",
+                    "jsonpath": "$.assets[?(@.name == '$basename')].digest"
+                }
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt",
-            "regex": "$sha256\\s+$basename"
         }
     }
 }
