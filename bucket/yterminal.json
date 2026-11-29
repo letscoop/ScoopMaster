@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://raw.githubusercontent.com/GOKORURI007/ruri-scoop/master/scripts/yterminal/1.0.0/install.ps1",
-            "hash": "4ed1497189266ad9d64a468f744228f62745dcb9df1a2fb8464e9ed2bb839945"
+            "hash": "e65690e4bd093606f5172806824d12b9fb7b4153cfefb19ca4bb06fc6dca92c8"
         }
     },
     "depends": ["main/aws", "main/7zip"],

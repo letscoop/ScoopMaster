@@ -1,9 +1,31 @@
 {
+    "version": "0.5.2",
+    "description": "Native Markdown editor built with Go and MyGo Native UI, featuring Arc-style Spaces, rich text editing, and standard Markdown files",
+    "homepage": "https://github.com/Ciao1019/ArcMD",
+    "license": "MIT",
     "architecture": {
         "64bit": {
-            "hash": "8c741d28c3dd7e1e4e97b0b4afc2cfb0660e0c6da376ad518ee1866afb300348",
-            "url": "https://github.com/Ciao1019/ArcMD/releases/download/v0.5.2/arcmd-0.5.2-windows-amd64.zip"
+            "url": "https://github.com/Ciao1019/ArcMD/releases/download/v0.5.2/arcmd-0.5.2-windows-amd64.zip",
+            "hash": "8c741d28c3dd7e1e4e97b0b4afc2cfb0660e0c6da376ad518ee1866afb300348"
         }
+    },
+    "bin": "ArcMD.exe",
+    "shortcuts": [
+        [
+            "ArcMD.exe",
+            "ArcMD"
+        ]
+    ],
+    "persist": "config",
+    "env_set": {
+        "ARCMD_HOME": "$persist_dir"
+    },
+    "notes": [
+        "ArcMD stores its settings in '%APPDATA%\\ArcMD' (spaces.json, prefs.json, plugins, trash) unless ARCMD_HOME is set, which this manifest points at the Scoop persist directory.",
+        "New spaces are created as regular folders under '%USERPROFILE%\\Documents\\ArcMD' by default; those are your own documents and are not managed by Scoop."
+    ],
+    "checkver": {
+        "github": "https://github.com/Ciao1019/ArcMD"
     },
     "autoupdate": {
         "architecture": {
@@ -12,30 +34,8 @@
             }
         },
         "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
+            "url": "$baseurl/SHA256SUMS.txt",
+            "find": "$basename"
         }
-    },
-    "bin": "ArcMD.exe",
-    "checkver": {
-        "github": "https://github.com/Ciao1019/ArcMD"
-    },
-    "description": "A fast, native rich-text editor with colorful spaces, split views, and local-first notes.",
-    "env_set": {
-        "ARCMD_HOME": "$persist_dir\\ArcMD"
-    },
-    "homepage": "https://arcmd.wl.do",
-    "license": "MIT",
-    "notes": "Spaces and settings are kept in the Scoop persist folder (ARCMD_HOME).",
-    "persist": "ArcMD",
-    "pre_install": "Stop-Process -Name ArcMD -Force -ErrorAction SilentlyContinue",
-    "shortcuts": [
-        [
-            "ArcMD.exe",
-            "ArcMD"
-        ]
-    ],
-    "uninstaller": {
-        "script": "Stop-Process -Name ArcMD -Force -ErrorAction SilentlyContinue"
-    },
-    "version": "0.5.2"
+    }
 }
