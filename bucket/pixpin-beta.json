@@ -15,6 +15,7 @@
         "if (-not (Test-Path \"$persist_dir\\Config\\PixPinConfig.json\")) {",
         "    $defaultConfig = @{",
         "        'System.Share Analytics.UploadCrashInformation' = @{ t = 1; v = $false }",
+        "        'System.Explorer Context Menu' = @{ t = 1; v = 0 }",
         "        'System.Update.UpgradeMode#s.win' = @{ t = 1; v = 0 }",
         "        'System.Update.UpgradeMode.UpgradeType#s.win' = @{ t = 1; v = 1 }",
         "    }",
