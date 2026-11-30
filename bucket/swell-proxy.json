@@ -1,8 +1,14 @@
 {
     "version": "5.0.2",
-    "description": "一款使用 WinUI 3 构建的 Windows 原生代理管理客户端",
+    "description": "Native Windows proxy client built with WinUI 3 and sing-box, with rule-based routing, subscriptions, system proxy, TUN and runtime observability.",
     "homepage": "https://github.com/yaog6700-bit/Swell-Proxy",
-    "license": "Freeware",
+    "license": {
+        "identifier": "NOASSERTION"
+    },
+    "notes": [
+        "The sing-box core is bundled in the app folder.",
+        "TUN mode and system proxy takeover may require running Swell Proxy as Administrator."
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/yaog6700-bit/Swell-Proxy/releases/download/v5.0.2/Swell-win-x64.zip",
@@ -13,13 +19,13 @@
             "hash": "c5ad4bf91a25aebc798711c4ebd3461578b85cc9901ed439c6d1e4b1a58bf779"
         }
     },
+    "bin": "Swell Proxy.exe",
     "shortcuts": [
         [
             "Swell Proxy.exe",
             "Swell Proxy"
         ]
     ],
-    "post_install": "Remove-Item \"$dir\\Swell.Updater.exe\" -Force -ErrorAction SilentlyContinue",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
@@ -29,9 +35,6 @@
             "arm64": {
                 "url": "https://github.com/yaog6700-bit/Swell-Proxy/releases/download/v$version/Swell-win-arm64.zip"
             }
-        },
-        "hash": {
-            "url": "$url.sha256"
         }
     }
 }
