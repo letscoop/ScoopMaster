@@ -44,8 +44,9 @@
         "}"
     ],
     "checkver": {
-        "github": "https://github.com/HarbourMasters/2ship2harkinian/",
-        "regex": "(?<majorName>(\\w+))\\s(?<minorName>(\\w+))\\s(?<version>([\\d\\.]+))",
+        "github": "https://api.github.com/repos/HarbourMasters/2ship2harkinian/releases/latest",
+        "jsonpath": "$.name",
+        "regex": "^(?<majorName>\\w+)\\s(?<minorName>\\w+)\\s(?<version>[\\d.]+)$",
         "replace": "${version}"
     },
     "autoupdate": {

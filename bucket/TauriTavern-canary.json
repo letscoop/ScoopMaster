@@ -1,45 +1,45 @@
 {
-  "version": "20261129",
-  "description": "Canary build of the native SillyTavern client for desktop and mobile, built with Tauri and Rust.",
-  "homepage": "https://github.com/Darkatse/TauriTavern",
-  "license": "AGPL-3.0-only",
-  "suggest": {
-    "Microsoft Edge WebView2": "extras/webview2"
-  },
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/Darkatse/TauriTavern/releases/download/Canary/TauriTavern-20261129-canary-windows-x64-portable.exe#/TauriTavern.exe",
-      "hash": "f710c2fbfc2a89c593570cf73291041573548f95df74cb93f972692a0af153a7"
-    }
-  },
-  "pre_install": [
-    "if (!(Test-Path \"$persist_dir\\tauritavern-runtime.json\")) {",
-    "    $runtimeConfig = [ordered]@{ version = 1; data_root = \"$persist_dir\\data\"; migration = $null; migration_error = $null } | ConvertTo-Json -Compress",
-    "    [System.IO.File]::WriteAllText(\"$dir\\tauritavern-runtime.json\", $runtimeConfig)",
-    "}"
-  ],
-  "shortcuts": [
-    [
-      "TauriTavern.exe",
-      "TauriTavern (Canary)"
-    ]
-  ],
-  "persist": [
-    "data",
-    "logs",
-    ".data-archive",
-    "tauritavern-runtime.json"
-  ],
-  "checkver": {
-    "url": "https://api.github.com/repos/Darkatse/TauriTavern/releases/tags/Canary",
-    "jsonpath": "$.assets[*].browser_download_url",
-    "regex": "releases/download/Canary/TauriTavern-([\\d]{8})-canary-windows-x64-portable\\.exe"
-  },
-  "autoupdate": {
+    "version": "20261201",
+    "description": "Canary build of the native SillyTavern client for desktop and mobile, built with Tauri and Rust.",
+    "homepage": "https://github.com/Darkatse/TauriTavern",
+    "license": "AGPL-3.0-only",
+    "suggest": {
+        "Microsoft Edge WebView2": "extras/webview2"
+    },
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/Darkatse/TauriTavern/releases/download/Canary/TauriTavern-$version-canary-windows-x64-portable.exe#/TauriTavern.exe"
-      }
+        "64bit": {
+            "url": "https://github.com/Darkatse/TauriTavern/releases/download/Canary/TauriTavern-20261201-canary-windows-x64-portable.exe#/TauriTavern.exe",
+            "hash": "d2b7d5f90fb1c69829228813a6640a7aaf3c30b43d5d24b643c65e2302b46068"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\tauritavern-runtime.json\")) {",
+        "    $runtimeConfig = [ordered]@{ version = 1; data_root = \"$persist_dir\\data\"; migration = $null; migration_error = $null } | ConvertTo-Json -Compress",
+        "    [System.IO.File]::WriteAllText(\"$dir\\tauritavern-runtime.json\", $runtimeConfig)",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "TauriTavern.exe",
+            "TauriTavern (Canary)"
+        ]
+    ],
+    "persist": [
+        "data",
+        "logs",
+        ".data-archive",
+        "tauritavern-runtime.json"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/Darkatse/TauriTavern/releases/tags/Canary",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "releases/download/Canary/TauriTavern-([\\d]{8})-canary-windows-x64-portable\\.exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Darkatse/TauriTavern/releases/download/Canary/TauriTavern-$version-canary-windows-x64-portable.exe#/TauriTavern.exe"
+            }
+        }
     }
-  }
 }

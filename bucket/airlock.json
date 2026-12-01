@@ -1,19 +1,19 @@
 {
-    "version": "1.39.1",
+    "version": "1.40.1",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/n2jsoft-public-org/airlock/releases/download/v1.39.1/airlock_v1.39.1_windows_amd64.zip",
+            "url": "https://github.com/n2jsoft-public-org/airlock/releases/download/v1.40.1/airlock_v1.40.1_windows_amd64.zip",
             "bin": [
                 "airlock.exe"
             ],
-            "hash": "b8c5ecd622d87b5bef3d8544410a13a84eb419a6fea80c54e21794ed44ce43fc"
+            "hash": "481ebdc7c015e9eff17f80999267576ea41205ab1b6747dbcb4a1a4b5609af58"
         },
         "arm64": {
-            "url": "https://github.com/n2jsoft-public-org/airlock/releases/download/v1.39.1/airlock_v1.39.1_windows_arm64.zip",
+            "url": "https://github.com/n2jsoft-public-org/airlock/releases/download/v1.40.1/airlock_v1.40.1_windows_arm64.zip",
             "bin": [
                 "airlock.exe"
             ],
-            "hash": "d8faa9dea8378f309ace88acab6474fcf10bb43d05d637d791fe00d29c8e06f6"
+            "hash": "a261bccd639be19f69f942d57756c64bc89486c244932894403b1596f8c78780"
         }
     },
     "homepage": "https://github.com/n2jsoft-public-org/airlock",

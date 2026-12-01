@@ -1,15 +1,22 @@
 {
-    "version": "0.4.1354",
-    "description": "Elegant AI Provider Orchestration",
-    "homepage": "https://alma.now/",
+    "version": "0.4.1380",
+    "description": "A powerful harness of its own, and the best herdr GUI.",
+    "homepage": "https://alma.now",
     "license": "Proprietary",
+    "notes": "Please manually disable Alma's auto-update feature in the settings to prevent the updater from installing the program in unintended locations.",
+    "suggest": {
+        "herdr": "herdr"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.1354/alma-0.4.1354-win-x64.zip",
-            "hash": "sha512:5f9362abc9a0de189717798772aae660ab74d9fb141489ddb0abd65099ec616e3bed31602e6897b208b3cad9673dd41be712317db42f6d7d149161fd77d417e6"
+            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.1380/alma-0.4.1380-win-x64.exe#/dl.7z",
+            "hash": "sha512:56525d16390dc45b01f726a7f2c73f54c9ce7b8431197b9d37aa54424314b0abaa386f588fa3608d0e1189004d6afb3a52e0fa6360ccadd90bff06b4182c2074"
         }
     },
-    "extract_dir": "Alma",
+    "pre_install": [
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse",
+        "if (!(Test-Path \"$persist_dir\\ui-prefs.json\")) { New-Item \"$dir\\ui-prefs.json\" | Out-Null }"
+    ],
     "bin": "Alma.exe",
     "shortcuts": [
         [
@@ -17,18 +24,28 @@
             "Alma"
         ]
     ],
+    "env_set": {
+        "ALMA_DATA_DIR": "$dir\\data",
+        "ALMA_PLUGINS_DIR": "$dir\\plugins",
+        "ALMA_NATIVE_PREFS": "$dir\\ui-prefs.json"
+    },
+    "persist": [
+        "data",
+        "plugins",
+        "ui-prefs.json"
+    ],
     "checkver": {
         "github": "https://github.com/yetone/alma-releases"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.zip",
-                "hash": {
-                    "url": "$baseurl/latest.yml",
-                    "find": "alma-$version-win-x64\\.zip\\s+sha512:\\s+([A-Za-z0-9+/=]+)"
-                }
+                "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.exe#/dl.7z"
             }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?s)$basename.*?sha512: $base64"
         }
     }
 }

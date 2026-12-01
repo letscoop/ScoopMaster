@@ -1,30 +1,60 @@
 {
-    "version": "latest",
-    "description": "Manga Downloader is a very simple application written in JAVA to download any chapters of any manga from the supported websites.",
-    "homepage": "http://redsquirrel87.altervista.org/doku.php/manga-downloader",
-    "license": {
-        "identifier": "Proprietary",
-        "url": "http://redsquirrel87.altervista.org/doku.php/license"
+    "version": "27.0.0",
+    "description": "Command-line manga downloader for 593+ sites, with CBZ, CBR, EPUB and PDF output",
+    "homepage": "https://github.com/elboletaire/manga-downloader",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "32bit": {
+            "url": "https://github.com/elboletaire/manga-downloader/releases/download/v27.0.0/manga-downloader-v27.0.0-windows-32bit-legacy.zip",
+            "hash": "4b9cf9857887bf5f2b648bd759a529031fbeb3f1d6348b2e7783a4f9a9563804",
+            "bin": "manga-downloader.exe",
+            "shortcuts": [
+                [
+                    "manga-downloader.exe",
+                    "Manga Downloader CLI"
+                ]
+            ]
+        },
+        "64bit": {
+            "url": "https://github.com/elboletaire/manga-downloader/releases/download/v27.0.0/manga-downloader-v27.0.0-windows-amd64.zip",
+            "hash": "f3ca081b0cc657c86c374809bbdb458726d1e1a8713d9f7ae66c5c1f00ed23e6",
+            "bin": "manga-downloader.exe",
+            "shortcuts": [
+                [
+                    "manga-downloader.exe",
+                    "Manga Downloader CLI"
+                ]
+            ]
+        },
+        "arm64": {
+            "url": "https://github.com/elboletaire/manga-downloader/releases/download/v27.0.0/manga-downloader-v27.0.0-windows-arm64.zip",
+            "hash": "9cc371c25c07653bba643eaa1a6a60d095183225e13fc852d9b1f9d45f7ce5d3",
+            "bin": "manga-downloader.exe",
+            "shortcuts": [
+                [
+                    "manga-downloader.exe",
+                    "Manga Downloader CLI"
+                ]
+            ]
+        }
     },
-    "suggest": {
-        "JRE": "java/adopt8-hotspot-jre"
+    "checkver": {
+        "github": "https://github.com/elboletaire/manga-downloader"
     },
-    "url": [
-        "https://bitbucket.org/Red_Squirrel/manga-downloader/downloads/latest.jar#/MangaDownloader.jar",
-        "https://github.com/nixxo/nixxo-scoop-bucket/raw/main/extras/MangaDownloader.ico"
-    ],
-    "hash": [
-        "",
-        "49464c63be5a8e0bea4db1f56c4db819e72dadc64ce4116ddfb3377864d19a16"
-    ],
-    "pre_install": "Set-Content \"$dir\\MangaDownloader.bat\" @('@echo off', 'start javaw.exe -jar MangaDownloader.jar') -Encoding Ascii",
-    "bin": "MangaDownloader.bat",
-    "shortcuts": [
-        [
-            "MangaDownloader.bat",
-            "MangaDownloader",
-            "",
-            "MangaDownloader.ico"
-        ]
-    ]
+    "autoupdate": {
+        "architecture": {
+            "32bit": {
+                "url": "https://github.com/elboletaire/manga-downloader/releases/download/v$version/manga-downloader-v$version-windows-32bit-legacy.zip"
+            },
+            "64bit": {
+                "url": "https://github.com/elboletaire/manga-downloader/releases/download/v$version/manga-downloader-v$version-windows-amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/elboletaire/manga-downloader/releases/download/v$version/manga-downloader-v$version-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/elboletaire/manga-downloader/releases/download/v$version/manga-downloader-v$version-SHA256SUMS.txt"
+        }
+    }
 }
