@@ -1,46 +1,38 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.31.1",
-    "description": "System-wide ad blocker and privacy guard for Windows, macOS, and Linux.",
-    "homepage": "https://irbis.sh/zen",
+    "version": "0.31.2",
+    "description": "Simple, free and efficient ad-blocker and privacy guard for Windows, macOS and Linux ",
+    "homepage": "https://zenprivacy.net/",
     "license": "MIT",
+    "notes": "",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.31.1/Zen_windows_amd64.zip",
-            "hash": "125cecb1bfc83d32f5f6d4c1855d04ed2e25e09b486665c8579eeb5fbf0a1b9f"
+            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_amd64_noselfupdate.zip",
+            "hash": "9fc54afdbcaa24755fee10289bc833e6374292ec0c792be746ce0401c8f61407"
         },
         "arm64": {
-            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.31.1/Zen_windows_arm64.zip",
-            "hash": "81a1170d3f3a84317f089a64c8809b0fd0c4cf1e8ddf0ad4698b04146d799272"
+            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_arm64_noselfupdate.zip",
+            "hash": "534c06d1be8db4e5485f802bbc96a320f50658313758f734ee8bdcd94559b0c2"
         }
     },
-    "bin": [
-        [
-            "Zen.exe",
-            "zen-desktop"
-        ]
-    ],
+    "bin": "Zen.exe",
+    "checkver": {
+        "github": "https://github.com/ZenPrivacy/zen-desktop/",
+        "regex": "v(?<version>[\\d\\.]+)"
+    },
     "shortcuts": [
         [
             "Zen.exe",
             "Zen Desktop"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/irbis-sh/zen-desktop"
-    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v$version/Zen_windows_amd64.zip"
+                "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v$version/Zen_windows_amd64_noselfupdate.zip"
             },
             "arm64": {
-                "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v$version/Zen_windows_arm64.zip"
+                "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v$version/Zen_windows_arm64_noselfupdate.zip"
             }
         }
-    },
-    "notes": [
-        "On first run, Zen installs a local root certificate for HTTPS filtering and changes the current user's Windows proxy settings.",
-        "Zen's built-in updater can update the executable independently of Scoop."
-    ]
+    }
 }

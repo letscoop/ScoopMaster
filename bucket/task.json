@@ -11,6 +11,10 @@
         "32bit": {
             "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_386.zip",
             "hash": "1eed31587649ad8d0bf11847b263d8dd9193864d1cc7d7507a5a13d6a4e7f837"
+        },
+        "arm64": {
+            "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip",
+            "hash": "ff3c3a8b317c83b44f170a2fedf0eca9968320298b65d256d86c42c061149fa7"
         }
     },
     "bin": "task.exe",
@@ -24,6 +28,9 @@
             },
             "32bit": {
                 "url": "https://github.com/go-task/task/releases/download/v$version/task_windows_386.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/go-task/task/releases/download/v$version/task_windows_arm64.zip"
             }
         },
         "hash": {

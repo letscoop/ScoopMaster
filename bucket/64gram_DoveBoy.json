@@ -1,5 +1,5 @@
 {
-    "version": "1.2.13",
+    "version": "1.2.14",
     "description": "Unofficial Telegram Desktop with some enhancements.",
     "homepage": "https://64gr.am",
     "license": {
@@ -8,32 +8,33 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/TDesktop-x64/tdesktop/releases/download/v1.2.13/64Gram_1.2.13_x64.zip",
-            "hash": "0df47b5f805627ccc0dfba08aa301f4323052fabdd59023e073bbde5aa377382"
+            "url": "https://github.com/TDesktop-x64/tdesktop/releases/download/v1.2.14/64Gram_1.2.14_x64.zip",
+            "hash": "41ac305422022c84cadc36d12139c729cc6fbba1362c2322055a61fb1cb8b48a"
         }
     },
     "pre_install": "if (Test-Path \"$persist_dir\\log.txt\") { Copy-Item \"$persist_dir\\log.txt\" \"$dir\\\" }",
     "pre_uninstall": "if (Test-Path \"$dir\\log.txt\") { Copy-Item \"$dir\\log.txt\" \"$persist_dir\\\" }",
     "bin": [
         [
-            "64Gram.exe",
+            "Telegram.exe",
             "64Gram"
         ]
     ],
     "shortcuts": [
         [
-            "64Gram.exe",
+            "Telegram.exe",
             "64Gram"
         ]
     ],
     "persist": "tdata",
     "checkver": {
-        "github": "https://github.com/TDesktop-x64/tdesktop"
+        "url": "https://api.github.com/repos/TDesktop-x64/tdesktop/releases/latest",
+        "regex": "(?sm)browser_download_url.*?/releases/download/v([\\d.]+)/(?<file>64Gram_([\\d.]+)_x64\\.zip)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/TDesktop-x64/tdesktop/releases/download/v$version/64Gram_$version_x64.zip"
+                "url": "https://github.com/TDesktop-x64/tdesktop/releases/download/v$version/$matchFile"
             }
         }
     }

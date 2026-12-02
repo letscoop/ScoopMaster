@@ -1,18 +1,10 @@
 {
-    "version": "0.11.0",
-    "description": "A file explorer for Windows that never freezes",
     "homepage": "https://github.com/Koimsurai/Arke",
+    "description": "A file explorer for Windows that never freezes",
+    "version": "0.11.0",
     "license": "AGPL-3.0-only",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.11.0/arke-0.11.0.exe#/arke.exe",
-            "hash": "4b59f3ef4b75f913b10405fe4ff59e9224c339e9788703f9a380940d845d9683"
-        },
-        "arm64": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.11.0/arke-0.11.0-arm64.exe#/arke.exe",
-            "hash": "8ad55744d59439d3bdbf3b553a5e0b9e6b4e6819218627fa2dc374c38e2af5f4"
-        }
-    },
+    "url": "https://github.com/Koimsurai/Arke/releases/download/v0.11.0/arke-0.11.0.exe#/arke.exe",
+    "hash": "4b59f3ef4b75f913b10405fe4ff59e9224c339e9788703f9a380940d845d9683",
     "bin": "arke.exe",
     "shortcuts": [
         [
@@ -20,22 +12,24 @@
             "Arke"
         ]
     ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    $arkeArgs = @('--uninstall', '--quiet')",
+        "    $scope = if ($global) { ' --global' } else { '' }",
+        "    $retry = \"scoop uninstall arke$scope\"",
+        "    if ($purge) { $retry += ' --purge' } else { $arkeArgs += '--keep-settings' }",
+        "    $arke = Start-Process \"$dir\\arke.exe\" -ArgumentList $arkeArgs -Wait -PassThru",
+        "    if ($arke.ExitCode -ne 0) {",
+        "        warn 'Arke could not undo everything it set up (for example the search service, if its administrator prompt was declined).'",
+        "        warn \"To finish, run 'scoop install arke$scope', then '$retry' again.\"",
+        "    }",
+        "}"
+    ],
     "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
-                "hash": {
-                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
-                }
-            },
-            "arm64": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
-                "hash": {
-                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
-                }
-            }
+        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
+        "hash": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
         }
-    },
-    "notes": "Installing the optional live-search service (Settings > Search) asks for administrator approval."
+    }
 }

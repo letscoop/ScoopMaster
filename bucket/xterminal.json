@@ -1,18 +1,19 @@
 {
-    "version": "5.12.8",
-    "description": "不仅是强大的SSH工具,更提供本地控制台,以及更多即将推出的开发相关功能,让您专注于创造卓越的代码",
-    "homepage": "https://www.terminal.icu/",
-    "license": "Freeware",
+    "version": "5.12.13",
+    "description": "SSH client and local terminal with file management and AI assistance.",
+    "homepage": "https://www.xterminal.cn/",
+    "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://cdn-cn.xterminal.cn/downloads/XTerminal-5.12.8-win-x64-installer.exe#/dl.7z",
-            "hash": "13d2358102825181a5297acafba8145d47c40b639cb1b8c118cf2ec85f65ec91",
-            "pre_install": [
-                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-                "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse"
-            ]
+            "url": "https://cdn-office.xterminal.cn/downloads/XTerminal-5.12.13-win-x64-portable.exe#/dl.7z",
+            "hash": "4e56e1e254e5cd05c5f62f2b2249719e3138e406902e47e8e37b77c461d61086"
         }
     },
+    "pre_install": [
+        "Expand-7zipArchive -Path \"$dir\\`$PLUGINSDIR\\app-64.7z\" -DestinationPath $dir -Removal",
+        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\" -Recurse -Force"
+    ],
+    "bin": "XTerminal.exe",
     "shortcuts": [
         [
             "XTerminal.exe",
@@ -21,12 +22,12 @@
     ],
     "checkver": {
         "url": "https://api.xterminal.cn/server/electron/version3",
-        "jsonpath": "$.windows.version"
+        "jsonpath": "$.portal.version"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://cdn-cn.xterminal.cn/downloads/XTerminal-$version-win-x64-installer.exe#/dl.7z"
+                "url": "https://cdn-office.xterminal.cn/downloads/XTerminal-$version-win-x64-portable.exe#/dl.7z"
             }
         }
     }

@@ -1,42 +1,42 @@
 {
-    "version": "2026.12.0+247-daily",
-    "homepage": "https://posit.co/products/open-source/rstudio",
-    "description": "An IDE for R, which includes a console, syntax-highlighting editor that supports direct code execution, as well as tools for plotting, history, debugging and workspace management.",
-    "license": "AGPL-3.0-only",
-    "architecture": {
-        "64bit": {
-            "url": "https://s3.amazonaws.com/rstudio-ide-build/electron/windows/RStudio-2026.12.0-daily-247.zip",
-            "hash": "66bc465d248371f3271f166a43360a15233ef4bc39878b2e3af041bd170a2d70"
-        }
-    },
-    "bin": [
-        [
-            "rstudio.exe",
-            "rstudio-daily"
-        ]
-    ],
-    "shortcuts": [
-        [
-            "rstudio.exe",
-            "RStudio Daily"
-        ]
-    ],
-    "checkver": {
-        "url": "https://dailies.rstudio.com/rstudio/latest/index.json",
-        "jsonpath": ".products.electron.platforms['windows-xcopy'].version",
-        "regex": "(?<date>[\\d.]+)(?<type>-(daily|preview))?\\+(?<build>\\d+)",
-        "replace": "${date}+${build}${type}"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://s3.amazonaws.com/rstudio-ide-build/electron/windows/RStudio-$matchDate$matchType-$matchBuild.zip",
-                "hash": {
-                    "mode": "json",
-                    "jsonpath": ".products.electron.platforms['windows-xcopy'].sha256",
-                    "url": "https://dailies.rstudio.com/rstudio/latest/index.json"
-                }
-            }
-        }
+  "version": "2026.12.0+247-daily",
+  "homepage": "https://posit.co/products/open-source/rstudio",
+  "description": "An IDE for R, which includes a console, syntax-highlighting editor that supports direct code execution, as well as tools for plotting, history, debugging and workspace management.",
+  "license": "AGPL-3.0-only",
+  "architecture": {
+    "64bit": {
+      "url": "https://s3.amazonaws.com/rstudio-ide-build/electron/windows/RStudio-2026.12.0-daily-247.zip",
+      "hash": "66bc465d248371f3271f166a43360a15233ef4bc39878b2e3af041bd170a2d70"
     }
+  },
+  "bin": [
+    [
+      "rstudio.exe",
+      "rstudio-daily"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "rstudio.exe",
+      "RStudio Daily"
+    ]
+  ],
+  "checkver": {
+    "url": "https://dailies.rstudio.com/rstudio/latest/index.json",
+    "jsonpath": ".products.electron.platforms['windows-xcopy'].version",
+    "regex": "(?<date>[\\d.]+)(?<type>-(daily|preview))?\\+(?<build>\\d+)",
+    "replace": "${date}+${build}${type}"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://s3.amazonaws.com/rstudio-ide-build/electron/windows/RStudio-$matchDate$matchType-$matchBuild.zip",
+        "hash": {
+          "mode": "json",
+          "jsonpath": ".products.electron.platforms['windows-xcopy'].sha256",
+          "url": "https://dailies.rstudio.com/rstudio/latest/index.json"
+        }
+      }
+    }
+  }
 }
