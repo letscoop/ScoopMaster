@@ -1,22 +1,22 @@
 {
-    "version": "1.20.2",
-    "description": "Mihomo GUI client for Windows, macOS, Linux and Android, rebuilt from an early FlClash version.",
+    "version": "1.20.3",
+    "description": "Another Better Mihomo Client",
     "homepage": "https://github.com/appshubcc/Bettbox",
     "license": {
-        "identifier": "GPL-3.0-only",
-        "url": "https://github.com/appshubcc/Bettbox/blob/main/LICENSE"
+        "identifier": "GPL-3.0 license",
+        "url": "https://github.com/appshubcc/Bettbox#GPL-3.0-1-ov-file"
     },
-    "notes": [
-        "The Mihomo core is bundled in the app folder.",
-        "TUN mode and system proxy takeover may require running Bettbox as Administrator."
-    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.2/Bettbox-1.20.2-windows-amd64-portable.zip",
-            "hash": "a48a0745029d2ab2755c006f869887a0200e85fa4545c8d69d9f1917de7f5a66",
-            "extract_dir": "Bettbox"
+            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.3/Bettbox-1.20.3-windows-amd64-setup.exe",
+            "hash": "ec4598ec6584397274067cd80966d1cd0c076cc7a85d5d512bb353b628523e2c"
+        },
+        "arm64": {
+            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.3/Bettbox-1.20.3-windows-arm64-setup.exe",
+            "hash": "ca88a1ad2d314dd8f4fa211c674aaef4ec945e514f1c4e4faddff98a7ed820d6"
         }
     },
+    "innosetup": true,
     "bin": "Bettbox.exe",
     "shortcuts": [
         [
@@ -24,12 +24,18 @@
             "Bettbox"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://api.github.com/repos/appshubcc/Bettbox/releases/latest",
+        "jp": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-portable.zip",
-                "extract_dir": "Bettbox"
+                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-arm64-setup.exe"
             }
         }
     }

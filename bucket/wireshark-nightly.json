@@ -1,46 +1,46 @@
 {
-    "version": "5.1.0rc0-4355-g2e7c8f50c480",
-    "description": "A network protocol analyzer that lets you see what’s happening on your network at a microscopic level.",
-    "homepage": "https://www.wireshark.org/",
-    "license": "GPL-2.0-or-later",
-    "notes": [
-        "WinPcap was replaced by Npcap.",
-        "Run 'scoop install nmap' (from a elevated shell) to install 'Npcap' automatically,",
-        "or run 'scoop install nmap-portable' and then install the 'npcap-oem.exe' from the 'nmap-portable' directory manually."
-    ],
-    "suggest": {
-        "Nmap (includes Npcap)": "nmap"
-    },
-    "url": "https://www.wireshark.org/download/automated/win64/WiresharkPortable64_5.1.0rc0-4355-g2e7c8f50c480.paf.exe#/dl.7z",
-    "hash": "ce70d456dc7784f386ef652d63fbb87c54b761125b1171db80329b1441bfe07f",
-    "bin": [
-        "App\\Wireshark\\capinfos.exe",
-        "App\\Wireshark\\captype.exe",
-        "App\\Wireshark\\dumpcap.exe",
-        "App\\Wireshark\\editcap.exe",
-        "App\\Wireshark\\mergecap.exe",
-        "App\\Wireshark\\randpkt.exe",
-        "App\\Wireshark\\rawshark.exe",
-        "App\\Wireshark\\reordercap.exe",
-        "App\\Wireshark\\text2pcap.exe",
-        "App\\Wireshark\\tshark.exe",
-        [
-            "WiresharkPortable64.exe",
-            "WiresharkNightly"
-        ]
-    ],
-    "shortcuts": [
-        [
-            "WiresharkPortable64.exe",
-            "Wireshark Nightly"
-        ]
-    ],
-    "persist": "Data",
-    "checkver": {
-        "url": "https://www.wireshark.org/download/automated/win64/?C=M;O=D",
-        "regex": "<a href=\"WiresharkPortable64_(.*?)\\.paf\\.exe\">"
-    },
-    "autoupdate": {
-        "url": "https://www.wireshark.org/download/automated/win64/WiresharkPortable64_$version.paf.exe#/dl.7z"
-    }
+  "version": "5.1.0rc0-4267-ga84d9791a671",
+  "description": "A network protocol analyzer that lets you see what’s happening on your network at a microscopic level.",
+  "homepage": "https://www.wireshark.org/",
+  "license": "GPL-2.0-or-later",
+  "notes": [
+    "WinPcap was replaced by Npcap.",
+    "Run 'scoop install nmap' (from a elevated shell) to install 'Npcap' automatically,",
+    "or run 'scoop install nmap-portable' and then install the 'npcap-oem.exe' from the 'nmap-portable' directory manually."
+  ],
+  "suggest": {
+    "Nmap (includes Npcap)": "nmap"
+  },
+  "url": "https://www.wireshark.org/download/automated/win64/WiresharkPortable64_5.1.0rc0-4267-ga84d9791a671.paf.exe#/dl.7z",
+  "hash": "c8efdff184e1bea71abf266376bdceb22dc336aaf44e80c85d8ab9e44273e1e9",
+  "bin": [
+    "App\\Wireshark\\capinfos.exe",
+    "App\\Wireshark\\captype.exe",
+    "App\\Wireshark\\dumpcap.exe",
+    "App\\Wireshark\\editcap.exe",
+    "App\\Wireshark\\mergecap.exe",
+    "App\\Wireshark\\randpkt.exe",
+    "App\\Wireshark\\rawshark.exe",
+    "App\\Wireshark\\reordercap.exe",
+    "App\\Wireshark\\text2pcap.exe",
+    "App\\Wireshark\\tshark.exe",
+    [
+      "WiresharkPortable64.exe",
+      "WiresharkNightly"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "WiresharkPortable64.exe",
+      "Wireshark Nightly"
+    ]
+  ],
+  "persist": "Data",
+  "checkver": {
+    "url": "https://www.wireshark.org/download/automated/win64/?C=M;O=D",
+    "regex": "<a href=\"WiresharkPortable64_(.*?)\\.paf\\.exe\">"
+  },
+  "autoupdate": {
+    "url": "https://www.wireshark.org/download/automated/win64/WiresharkPortable64_$version.paf.exe#/dl.7z"
+  }
 }

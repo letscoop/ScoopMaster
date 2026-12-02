@@ -1,23 +1,14 @@
 {
     "version": "2.3.1.2781",
-    "description": "A universal clipboard that syncs text, images and files between your devices over the local network.",
-    "homepage": "https://crosspaste.com",
-    "license": {
-        "identifier": "AGPL-3.0-only",
-        "url": "https://github.com/CrossPaste/crosspaste-desktop/blob/main/LICENSE"
-    },
+    "description": "A universal pasteboard across devices.",
+    "homepage": "https://crosspaste.com/",
+    "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
             "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/2.3.1.2781/crosspaste-2.3.1-2781-windows-amd64.zip",
             "hash": "9f80e956560c541d525d3faad94979db5fd1a993832fd3e081583055da87aced"
         }
     },
-    "bin": [
-        [
-            "app\\bin\\crosspaste-cli.exe",
-            "crosspaste"
-        ]
-    ],
     "shortcuts": [
         [
             "bin\\CrossPaste.exe",
@@ -27,11 +18,15 @@
     "checkver": {
         "github": "https://github.com/CrossPaste/crosspaste-desktop"
     },
+    "notes": "CrossPaste is NOT portable.",
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/CrossPaste/crosspaste-desktop/releases/download/$version/crosspaste-$matchHead-$buildVersion-windows-amd64.zip"
             }
+        },
+        "hash": {
+            "url": "$baseurl/checksum.txt"
         }
     }
 }
