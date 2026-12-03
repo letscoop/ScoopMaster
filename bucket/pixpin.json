@@ -1,8 +1,11 @@
 {
     "version": "3.6.7.0",
-    "homepage": "https://pixpin.com/",
-    "description": "截图、录屏、OCR - 一款快速灵活的工具",
-    "license": "Freeware",
+    "description": "强大且免费的截图贴图工具。",
+    "homepage": "https://pixpin.cn/",
+    "license": {
+        "identifier": "Unknown",
+        "url": "https://pixpin.cn/docs/policy/tos_zh_CN.html"
+    },
     "architecture": {
         "64bit": {
             "url": "https://down.pixpin.cn/PixPin_win_3.6.7.0.zip",
@@ -10,7 +13,6 @@
         }
     },
     "extract_dir": "PixPin",
-    "bin": "PixPin.exe",
     "shortcuts": [
         [
             "PixPin.exe",
@@ -18,19 +20,15 @@
         ]
     ],
     "persist": [
-        "Config",
+        "History",
         "Data",
-        "History"
+        "Config"
     ],
     "checkver": {
-        "url": "https://pixpin.com/download/",
-        "regex": "PixPin_win_([\\d\\.]+)\\.zip"
+        "url": "https://pixpin.cn/download/",
+        "regex": "PixPin_win_([\\d.]+)\\.zip"
     },
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://down.pixpin.cn/PixPin_win_$version.zip"
-            }
-        }
+        "url": "https://down.pixpin.cn/PixPin_win_$version.zip"
     }
 }

@@ -1,14 +1,10 @@
 {
     "version": "0.1.7",
-    "description": "A lightweight Windows file manager built with Rust and Slint",
+    "description": "一个 Windows 文件管理器。",
     "homepage": "https://github.com/cap153/rove",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/cap153/rove/releases/download/v0.1.7/rove.exe",
-            "hash": "2a7e147e0e3abf1aa6ebfe284e07169773ef4931d284accdbb67b4e43b54f819"
-        }
-    },
+    "license": "Unknown",
+    "url": "https://github.com/cap153/rove/releases/download/v0.1.7/rove.exe",
+    "hash": "2a7e147e0e3abf1aa6ebfe284e07169773ef4931d284accdbb67b4e43b54f819",
     "bin": "rove.exe",
     "shortcuts": [
         [
@@ -16,14 +12,8 @@
             "Rove"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/cap153/rove"
-    },
+    "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/cap153/rove/releases/download/v$version/rove.exe"
-            }
-        }
+        "url": "https://github.com/cap153/rove/releases/download/v$version/rove.exe"
     }
 }

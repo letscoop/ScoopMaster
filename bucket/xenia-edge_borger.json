@@ -1,57 +1,57 @@
 {
-  "version": "20261201.4",
-  "description": "Microsoft Xbox 360 emulator",
-  "homepage": "https://github.com/has207/xenia-edge/",
-  "license": {
-    "identifier": "BSD-3-Clause",
-    "url": "https://github.com/has207/xenia-edge/blob/edge/LICENSE"
-  },
-  "suggest": {
-    "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
-  },
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/has207/xenia-edge/releases/download/20261201.4/xenia_edge_20261201.4_windows.zip",
-      "hash": "88efa64f912114c4efd37707fc73cfb01b6b898ab5ba88d5caba7c2f2786a13e"
-    }
-  },
-  "pre_install": [
-    "if (!(Test-Path \"$persist_dir\")) {",
-    "   New-Item \"$persist_dir\" -ItemType Directory | Out-Null",
-    "   if (Test-Path \"$env:USERPROFILE\\Documents\\Xenia\") {",
-    "       Write-Host \"Migrating AppData...\" -ForegroundColor yellow",
-    "       Copy-Item -Path \"$env:USERPROFILE\\Documents\\Xenia\\*\" -Destination \"$persist_dir\" -Recurse",
-    "       Remove-Item -Path \"$env:USERPROFILE\\Documents\\Xenia\" -Recurse",
-    "   } else {",
-    "       New-Item \"$dir\\xenia-edge.config.toml\" -ItemType File | Out-Null",
-    "   }",
-    "}"
-  ],
-  "post_install": "New-Item \"$dir\\portable.txt\" -ItemType File | Out-Null",
-  "shortcuts": [
-    [
-      "xenia_edge.exe",
-      "Microsoft Xbox 360 [x360][xenia] (edge)"
-    ]
-  ],
-  "persist": [
-    "cache",
-    "cache_host",
-    "config",
-    "content",
-    "library",
-    "patches",
-    "screenshots",
-    "xenia-edge.config.toml"
-  ],
-  "checkver": {
-    "github": "https://github.com/has207/xenia-edge"
-  },
-  "autoupdate": {
+    "version": "20261203.0",
+    "description": "Microsoft Xbox 360 emulator",
+    "homepage": "https://github.com/has207/xenia-edge/",
+    "license": {
+        "identifier": "BSD-3-Clause",
+        "url": "https://github.com/has207/xenia-edge/blob/edge/LICENSE"
+    },
+    "suggest": {
+        "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
+    },
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/has207/xenia-edge/releases/download/$version/xenia_edge_$version_windows.zip"
-      }
+        "64bit": {
+            "url": "https://github.com/has207/xenia-edge/releases/download/20261203.0/xenia_edge_20261203.0_linux.AppImage",
+            "hash": "bdc66478eff8aeeac1e29e0c2de5051894b3a63db2ebf7360449c87fb93264c8"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\")) {",
+        "   New-Item \"$persist_dir\" -ItemType Directory | Out-Null",
+        "   if (Test-Path \"$env:USERPROFILE\\Documents\\Xenia\") {",
+        "       Write-Host \"Migrating AppData...\" -ForegroundColor yellow",
+        "       Copy-Item -Path \"$env:USERPROFILE\\Documents\\Xenia\\*\" -Destination \"$persist_dir\" -Recurse",
+        "       Remove-Item -Path \"$env:USERPROFILE\\Documents\\Xenia\" -Recurse",
+        "   } else {",
+        "       New-Item \"$dir\\xenia-edge.config.toml\" -ItemType File | Out-Null",
+        "   }",
+        "}"
+    ],
+    "post_install": "New-Item \"$dir\\portable.txt\" -ItemType File | Out-Null",
+    "shortcuts": [
+        [
+            "xenia_edge.exe",
+            "Microsoft Xbox 360 [x360][xenia] (edge)"
+        ]
+    ],
+    "persist": [
+        "cache",
+        "cache_host",
+        "config",
+        "content",
+        "library",
+        "patches",
+        "screenshots",
+        "xenia-edge.config.toml"
+    ],
+    "checkver": {
+        "github": "https://github.com/has207/xenia-edge"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/has207/xenia-edge/releases/download/$version/xenia_edge_$version_windows.zip"
+            }
+        }
     }
-  }
 }

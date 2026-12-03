@@ -1,10 +1,10 @@
 {
-    "version": "2.6.1",
+    "version": "2.6.3",
     "description": "Morphe Desktop is a command-line and GUI application that uses Morphe Patcher to patch Android apps.",
     "homepage": "https://github.com/MorpheApp/morphe-desktop",
     "license": "GPL-3.0-only",
-    "url": "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.6.1/morphe-desktop-2.6.1-all.jar#/morphe-desktop.jar",
-    "hash": "acf9a0e8bf446500456a8225de638eedff7771177032181e0e1e4174f7633a12",
+    "url": "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.6.3/morphe-desktop-2.6.3-all.jar#/morphe-desktop.jar",
+    "hash": "21f8c7a3f92a809d1d0f1927e6cd132eb3c0b5cc044341f55a3892ae90254628",
     "pre_install": [
         "Set-Content -Encoding ASCII -Path \"$dir\\morphe-desktop.bat\" -Value '@start javaw.exe -jar \"%~dp0morphe-desktop.jar\"'",
         "Set-Content -Encoding ASCII -Path \"$dir\\morphe-cli.bat\" -Value \"@java -jar `\"%~dp0morphe-desktop.jar`\" %*\""
@@ -18,13 +18,15 @@
     ],
     "persist": "morphe-data",
     "suggest": {
-        "JDK 21+": [
-            "java/temurin-jre",
-            "java/temurin-jdk"
+        "JDK 11+": [
+            "java/temurin17-jdk",
+            "java/temurin11-jdk",
+            "java/zulu17-jdk",
+            "java/zulu11-jdk"
         ],
         "Android Debug Bridge": "main/adb"
     },
-    "notes": "You need to have JRE/JDK 21 installed on your computer to use Morphe Desktop/CLI.",
+    "notes": "You need to have JRE 11 installed on your computer to use Morphe CLI.",
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/MorpheApp/morphe-desktop/releases/download/v$version/morphe-desktop-$version-all.jar#/morphe-desktop.jar"

@@ -1,38 +1,38 @@
 {
-  "version": "5.3.1184.63",
-  "description": "The Most Feature Rich Chromium",
-  "license": "GPL",
-  "notes": "Based on the prominent web browser project - Chromium, Cent Browser inherits all its advantages.",
-  "architecture": {
-    "64bit": {
-      "url": "http://static.centbrowser.com/win_stable/5.3.1184.63/centbrowser_5.3.1184.63_x64_portable.exe#/dl.7z",
-      "hash": "096c3476cb14425b553519e042ad84c2fc744292e03ec884ff2f68cf515cbe27"
-    },
-    "32bit": {
-      "url": "http://static.centbrowser.com/win_stable/5.3.1184.63/centbrowser_5.3.1184.63_portable.exe#/dl.zip",
-      "hash": "b1554df2445e6ba2ce8dc645ba873f9ff543f42098680e1b5ff32b08016f63ca"
-    }
-  },
-  "shortcuts": [
-    [
-      "chrome.exe",
-      "CentBrowser"
-    ]
-  ],
-  "persist": "User Data",
-  "homepage": "https://www.centbrowser.com/",
-  "checkver": {
-    "url": "https://www.centbrowser.com/index.html",
-    "regex": "Version: ([\\d.]+)"
-  },
-  "autoupdate": {
+    "version": "5.3.1184.63",
+    "description": "The Most Feature Rich Chromium",
+    "license": "GPL",
+    "notes": "Based on the prominent web browser project - Chromium, Cent Browser inherits all its advantages.",
     "architecture": {
-      "64bit": {
-        "url": "http://static.centbrowser.com/win_stable/$version/centbrowser_$version_x64_portable.exe#/dl.7z"
-      },
-      "32bit": {
-        "url": "http://static.centbrowser.com/win_stable/$version/centbrowser_$version_portable.exe#/dl.zip"
-      }
+        "64bit": {
+            "url": "http://static.centbrowser.com/win_stable/5.3.1184.63/centbrowser_5.3.1184.63_x64_portable.exe#/dl.7z",
+            "hash": "096c3476cb14425b553519e042ad84c2fc744292e03ec884ff2f68cf515cbe27"
+        },
+        "32bit": {
+            "url": "http://static.centbrowser.com/win_stable/5.3.1184.63/centbrowser_5.3.1184.63_portable.exe#/dl.zip",
+            "hash": "b1554df2445e6ba2ce8dc645ba873f9ff543f42098680e1b5ff32b08016f63ca"
+        }
+    },
+    "shortcuts": [
+        [
+            "chrome.exe",
+            "CentBrowser"
+        ]
+    ],
+    "persist": "User Data",
+    "homepage": "https://www.centbrowser.com/",
+    "checkver": {
+        "url": "https://www.centbrowser.com/index.html",
+        "regex": "Version: ([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "http://static.centbrowser.com/win_stable/$version/centbrowser_$version_x64_portable.exe#/dl.7z"
+            },
+            "32bit": {
+                "url": "http://static.centbrowser.com/win_stable/$version/centbrowser_$version_portable.exe#/dl.zip"
+            }
+        }
     }
-  }
 }
