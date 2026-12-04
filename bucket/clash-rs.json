@@ -1,39 +1,39 @@
 {
-    "version": "0.10.12",
-    "description": "A custom protocol, rule based network proxy software.",
-    "homepage": "https://github.com/ibigbug/clash-rs",
-    "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/ibigbug/clash-rs/releases/download/v0.10.12/clash-rs-x86_64-pc-windows-msvc.exe#/clash-rs.exe",
-            "hash": "f240565b4f96e1bece427af88b4436149b9858005a2b4e87db943cf0405cb2a0"
-        },
-        "32bit": {
-            "url": "https://github.com/ibigbug/clash-rs/releases/download/v0.10.12/clash-rs-i686-pc-windows-msvc.exe#/clash-rs.exe",
-            "hash": "ed75bcab40455e3023c92e9a5f061ec836c99693e200ab8b987b0634c6124455"
-        },
-        "arm64": {
-            "url": "https://github.com/ibigbug/clash-rs/releases/download/v0.10.12/clash-rs-aarch64-pc-windows-msvc.exe#/clash-rs.exe",
-            "hash": "c415a5d9a1e1604089d95744474db0efc44fdfc61937e1477abef0dbb3883270"
-        }
-    },
-    "bin": "clash-rs.exe",
-    "suggest": {
-        "wintun-libs": "lemon/wintun-libs"
-    },
-    "post_install": "if (installed 'wintun-libs' $global) {Copy-Item \"$(appdir wintun-libs $global)\\current\\wintun.dll\" \"$dir\\\" } else { error 'It is recommended to install `lemon/wintun-libs` first, then reinstall `lemon/clash-rs`.'}",
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/ibigbug/clash-rs/releases/download/v$version/clash-rs-x86_64-pc-windows-msvc.exe#/clash-rs.exe"
-            },
-            "32bit": {
-                "url": "https://github.com/ibigbug/clash-rs/releases/download/v$version/clash-rs-i686-pc-windows-msvc.exe#/clash-rs.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/ibigbug/clash-rs/releases/download/v$version/clash-rs-aarch64-pc-windows-msvc.exe#/clash-rs.exe"
-            }
-        }
-    }
+	"version": "0.11.0",
+	"description": "Custom protocol network proxy",
+	"homepage": "https://github.com/Watfaq/clash-rs",
+	"license": {
+		"identifier": "Apache-2.0",
+		"url": "https://github.com/Watfaq/clash-rs/blob/master/LICENSE"
+	},
+	"architecture": {
+		"64bit": {
+			"url": "https://github.com/Watfaq/clash-rs/releases/download/v0.11.0/clash-rs-x86_64-pc-windows-msvc-static-crt.exe#/clash-rs.exe",
+			"hash": "55cd756fd606203cba3b33da1cb4c70a2bcb39ef34a16b54f0af53a6482c049f"
+		},
+		"32bit": {
+			"url": "https://github.com/Watfaq/clash-rs/releases/download/v0.11.0/clash-rs-i686-pc-windows-msvc-static-crt.exe#/clash-rs.exe",
+			"hash": "f38f8fd189e16946c1422fe3157dd49c41cda0f0d1617abbcce0b75c652d6980"
+		},
+		"arm64": {
+			"url": "https://github.com/Watfaq/clash-rs/releases/download/v0.11.0/clash-rs-aarch64-pc-windows-msvc-static-crt.exe#/clash-rs.exe",
+			"hash": "aa7615749bc387ab1cd9f90b4aedaaed05d2b56157c43d9cb414306346ef047f"
+		}
+	},
+	"checkver": "github",
+	"autoupdate": {
+		"architecture": {
+			"64bit": {
+				"url": "https://github.com/Watfaq/clash-rs/releases/download/v$version/clash-rs-x86_64-pc-windows-msvc-static-crt.exe#/clash-rs.exe"
+			},
+			"32bit": {
+				"url": "https://github.com/Watfaq/clash-rs/releases/download/v$version/clash-rs-i686-pc-windows-msvc-static-crt.exe#/clash-rs.exe"
+			},
+			"arm64": {
+				"url": "https://github.com/Watfaq/clash-rs/releases/download/v$version/clash-rs-aarch64-pc-windows-msvc-static-crt.exe#/clash-rs.exe"
+			}
+		}
+	},
+	"bin": "clash-rs.exe",
+	"depends": "wintun"
 }

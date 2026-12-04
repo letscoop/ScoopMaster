@@ -1,6 +1,6 @@
 {
-    "version": "5.11.7.44923190",
-    "description": "A full-scenario AI workbench from Tencent.",
+    "version": "5.12.3.45607466",
+    "description": "AI Agent office workbench from Tencent Cloud CodeBuddy.",
     "homepage": "https://www.workbuddy.ai",
     "license": {
         "identifier": "Proprietary",
@@ -8,30 +8,32 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://codebuddy-1328495429.cos.accelerate.myqcloud.com/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.11.7.44923190-525fde10.exe#/dl.7z",
-            "hash": "bc55e0249e4beb95f5676859f5c74088fbe8c41076a8963c3808c0c8610a5343"
+            "url": "https://download.codebuddy.ai/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.12.3.45607466-0c00400a.exe#/dl.7z",
+            "hash": "fd51dec34c8ee42dae0d6bf62e40c1a7ba2e2cf72f3eaf4ff95f4580d46f338f"
         }
     },
     "installer": {
         "script": [
-            "Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" | Select-Object -First 1 | Expand-7zipArchive -DestinationPath $dir",
+            "$inner = Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" -ErrorAction Ignore | Sort-Object Name | Select-Object -First 1",
+            "if (!$inner) { throw 'NSIS inner package app*.7z not found under $PLUGINSDIR' }",
+            "Expand-7zipArchive -Path $inner.FullName -DestinationPath $dir",
             "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
         ]
     },
     "shortcuts": [
         [
             "WorkBuddyAI.exe",
-            "WorkBuddyAI"
+            "WorkBuddy AI"
         ]
     ],
     "checkver": {
         "url": "https://www.workbuddy.ai/v2/update?platform=workbuddy-win32-x64-user",
-        "regex": "WorkBuddy-win32-x64-user-(?<version>\\d+(?:\\.\\d+)+)-(?<sha>[0-9a-f]+).exe"
+        "regex": "\"version\":\"(?<version>[\\d.]+)\"[\\s\\S]*?\"url\":\"(?<url>[^\"]+)\""
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://codebuddy-1328495429.cos.accelerate.myqcloud.com/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-$version-$matchSha.exe#/dl.7z"
+                "url": "$matchUrl#/dl.7z"
             }
         }
     }

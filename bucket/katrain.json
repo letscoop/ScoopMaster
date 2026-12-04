@@ -1,20 +1,22 @@
 {
-    "homepage": "https://github.com/sanderland/katrain",
-    "description": "Improve your Baduk skills by training with KataGo.",
-    "license": {
-        "url": "https://github.com/sanderland/katrain/blob/master/LICENSE"
-    },
     "version": "1.20.1",
+    "description": "A tool for analyzing and playing go with AI feedback from KataGo",
+    "homepage": "https://github.com/sanderland/katrain",
+    "license": "MIT",
+    "notes": [
+        "KaTrain config is stored in C:\\Users\\[USERNAME]\\.katrain",
+        "Kivy config is stored C:\\Users\\[USERNAME]\\.kivy"
+    ],
     "url": "https://github.com/sanderland/katrain/releases/download/v1.20.1/KaTrain.zip",
     "hash": "cc516d862561d3a69e48897f9d029b18a6e1c4bfbc39cf713f9b2830e2c315c4",
     "extract_dir": "KaTrain",
-    "bin": "KaTrain.exe",
     "shortcuts": [
         [
             "KaTrain.exe",
             "KaTrain"
         ]
     ],
+    "persist": "sgfout",
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/sanderland/katrain/releases/download/v$version/KaTrain.zip"

@@ -1,19 +1,19 @@
 {
-    "version": "0.2.5",
+    "version": "0.2.6",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AttackScout/attackscout-agent/releases/download/v0.2.5/attackscout-agent_0.2.5_windows_amd64.zip",
+            "url": "https://github.com/AttackScout/attackscout-agent/releases/download/v0.2.6/attackscout-agent_0.2.6_windows_amd64.zip",
             "bin": [
                 "attackscout-agent.exe"
             ],
-            "hash": "3a119c3b4bb7fce69ddf3efc7a02ac17cc6844573fb8e6ac59641bdbac121d63"
+            "hash": "747ecd8f2f9ca5bab4992eb7e5a4206f9e1d9eaae190c87475101f17c6f8efe9"
         },
         "arm64": {
-            "url": "https://github.com/AttackScout/attackscout-agent/releases/download/v0.2.5/attackscout-agent_0.2.5_windows_arm64.zip",
+            "url": "https://github.com/AttackScout/attackscout-agent/releases/download/v0.2.6/attackscout-agent_0.2.6_windows_arm64.zip",
             "bin": [
                 "attackscout-agent.exe"
             ],
-            "hash": "e79c5a78aa463f19286e6387905b4e42ba10c35fe06eee9698fe9324211babda"
+            "hash": "56c49642083c302e61aa6328939b100db533bea0f76b887517054dfd1d4af6a2"
         }
     },
     "homepage": "https://github.com/AttackScout/attackscout-agent",
