@@ -1,38 +1,38 @@
 {
-    "version": "0.4.17",
-    "description": "Bring your agent companion into the chat apps you already use. Runs on your machine, no server.",
-    "homepage": "https://mingle.build",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/earayu/Mingle/releases/download/v0.4.17/mingle-0.4.17-windows-amd64.tar.gz",
-            "hash": "165647b71f187150f8bfc650eddddcd7cd39d1ded2a790c187fe1af7adf1b22b"
-        },
-        "arm64": {
-            "url": "https://github.com/earayu/Mingle/releases/download/v0.4.17/mingle-0.4.17-windows-arm64.tar.gz",
-            "hash": "060fac608e12cf0a3adcd89eea444f26d590d0f0dc871b478a338b5a7206b555"
-        }
+  "version": "0.4.17",
+  "description": "Bring your agent companion into the chat apps you already use. Runs on your machine, no server.",
+  "homepage": "https://mingle.build",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/earayu/Mingle/releases/download/v0.4.17/mingle-0.4.17-windows-amd64.tar.gz",
+      "hash": "165647b71f187150f8bfc650eddddcd7cd39d1ded2a790c187fe1af7adf1b22b"
     },
-    "shortcuts": [
-        [
-            "Mingle.exe",
-            "Mingle"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/earayu/Mingle"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/earayu/Mingle/releases/download/v$version/mingle-$version-windows-amd64.tar.gz"
-            },
-            "arm64": {
-                "url": "https://github.com/earayu/Mingle/releases/download/v$version/mingle-$version-windows-arm64.tar.gz"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS"
-        }
+    "arm64": {
+      "url": "https://github.com/earayu/Mingle/releases/download/v0.4.17/mingle-0.4.17-windows-arm64.tar.gz",
+      "hash": "060fac608e12cf0a3adcd89eea444f26d590d0f0dc871b478a338b5a7206b555"
     }
+  },
+  "shortcuts": [
+    [
+      "Mingle.exe",
+      "Mingle"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/earayu/Mingle"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/earayu/Mingle/releases/download/v$version/mingle-$version-windows-amd64.tar.gz"
+      },
+      "arm64": {
+        "url": "https://github.com/earayu/Mingle/releases/download/v$version/mingle-$version-windows-arm64.tar.gz"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS"
+    }
+  }
 }
