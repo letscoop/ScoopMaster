@@ -1,28 +1,26 @@
 {
-    "version": "2.38.2",
-    "description": "Lightweight open-source screen annotation tool with click-through mode.",
-    "homepage": "https://markeron.cn",
+    "version": "2.40.0",
+    "description": "轻量级（约 1.5MB）开源屏幕标注工具，支持点击穿透模式与键盘优先快捷键，适用于演示、教学、会议与录屏",
+    "homepage": "https://github.com/ifer47/markeron",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ifer47/markeron/releases/download/v2.38.2/MarkerOn_2.38.2_x64-setup.exe#/dl.7z",
-            "hash": "daad11807ecd25b6dc77c10d948242431e23f263b69e4aa7f5d5028b5dc588a4"
+            "url": "https://github.com/ifer47/markeron/releases/download/v2.40.0/MarkerOn_2.40.0_x64_portable.zip",
+            "hash": "d0fb56b02370a8649923fbd3ee4202fdc6fc6473bbcac30c574ffd5c57450946"
         }
     },
-    "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore",
+    "bin": "MarkerOn.exe",
     "shortcuts": [
         [
             "MarkerOn.exe",
             "MarkerOn"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/ifer47/markeron"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/ifer47/markeron/releases/download/v$version/MarkerOn_$version_x64-setup.exe#/dl.7z"
+                "url": "https://github.com/ifer47/markeron/releases/download/v$version/MarkerOn_$version_x64_portable.zip"
             }
         }
     }
