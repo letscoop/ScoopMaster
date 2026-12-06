@@ -1,17 +1,17 @@
 {
-    "version": "0.20.0",
+    "version": "0.21.0",
     "description": "Light, private, open source replacement for the apps of OneDrive, Dropbox, Box, and more. Built on rclone.",
     "homepage": "https://drivecraft.fabrizioballiano.com/",
     "license": "MIT|Apache-2.0",
     "notes": "DriveCraft syncs to %USERPROFILE%\\DriveCraft. Its settings are in %APPDATA%\\drivecraft.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/fballiano/drivecraft/releases/download/v0.20.0/DriveCraft-0.20.0-windows-x64.zip",
-            "hash": "edd31ede0e44b3ada6a0400ca7e31630774d19ef3fb2f2fd6aa0ce67c3cfd0aa"
+            "url": "https://github.com/fballiano/drivecraft/releases/download/v0.21.0/DriveCraft-0.21.0-windows-x64.zip",
+            "hash": "d2c9a88a3e876eccb6ec21c27c874d5334cf95629b6bfca4c793da921809eee8"
         },
         "arm64": {
-            "url": "https://github.com/fballiano/drivecraft/releases/download/v0.20.0/DriveCraft-0.20.0-windows-arm64.zip",
-            "hash": "3dc912106aab2dfd58dad901ddf832c28e6ca56ecb329621bdf128132d2c11cb"
+            "url": "https://github.com/fballiano/drivecraft/releases/download/v0.21.0/DriveCraft-0.21.0-windows-arm64.zip",
+            "hash": "ae17b168bd613a5226f25a40ca782dbfece7bb52b322c13705dbabed22611f26"
         }
     },
     "extract_dir": "DriveCraft",
