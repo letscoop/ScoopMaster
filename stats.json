@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-07T00:40:39Z",
-  "prevDate": "2026-12-06T18:17:38Z",
-  "manifests": 251278,
-  "buckets": 3368,
-  "appsDeleted": 4,
-  "appsNew": 16,
-  "appsUpdated": 7805,
-  "badManifests": 42,
   "downloads": 0,
-  "totalDownloads": 98567,
-  "apps": 63752,
   "totalBuckets": 3795,
-  "badBuckets": 427
+  "prevDate": "2026-12-07T00:40:39Z",
+  "apps": 63770,
+  "totalDownloads": 98567,
+  "appsNew": 30,
+  "badBuckets": 428,
+  "badManifests": 42,
+  "date": "2026-12-07T08:59:47Z",
+  "appsUpdated": 7857,
+  "appsDeleted": 12,
+  "buckets": 3367,
+  "manifests": 251368
 }

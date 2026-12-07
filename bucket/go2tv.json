@@ -9,12 +9,6 @@
             "hash": "d46092cd3b32058928b275eff11616a42efd570ffe9a628b982600e95bd6a62c"
         }
     },
-    "shortcuts": [
-        [
-            "go2tv.exe",
-            "Go2TV"
-        ]
-    ],
     "bin": "go2tv.exe",
     "checkver": "github",
     "autoupdate": {
