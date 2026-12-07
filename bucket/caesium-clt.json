@@ -1,9 +1,11 @@
 {
-    "##": "Why here? Testing.",
     "version": "1.5.0",
-    "description": "Caesium Command Line Tool - Lossy/lossless image compression",
+    "description": "Compress and convert JPEG, PNG and WebP images from the command line.",
     "homepage": "https://saerasoft.com/caesiumclt/",
     "license": "Apache-2.0",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/Lymphatus/caesium-clt/releases/download/v1.5.0/caesiumclt-v1.5.0-x86_64-pc-windows-msvc.zip",

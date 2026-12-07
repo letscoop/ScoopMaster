@@ -1,28 +1,28 @@
 {
-  "homepage": "https://github.com/mvdctop/Movie_Data_Capture",
-  "description": "Movie Metadata Crawler | Scraper",
-  "version": "8.2.7",
-  "license": "GNU General Public License v3.0",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/mvdctop/Movie_Data_Capture/releases/download/8.2.7/MDC-8.2.7-Windows-x86_64.exe#/MDC.exe",
-      "hash": "bc84a74939e8a79d7e928682506eb7a859a10c72bab520730fdb0d671c408114"
-    }
-  },
-  "bin": "MDC.exe",
-  "shortcuts": [
-    [
-      "MDC.exe",
-      "Movie Data Capture"
-    ]
-  ],
-  "persist": "config.ini",
-  "checkver": "github",
-  "autoupdate": {
+    "homepage": "https://github.com/mvdctop/Movie_Data_Capture",
+    "description": "Movie Metadata Crawler | Scraper",
+    "version": "8.2.7",
+    "license": "GNU General Public License v3.0",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/mvdctop/Movie_Data_Capture/releases/download/$version/MDC-$version-Windows-x86_64.exe#/MDC.exe"
-      }
+        "64bit": {
+            "url": "https://github.com/mvdctop/Movie_Data_Capture/releases/download/8.2.7/MDC-8.2.7-Windows-x86_64.exe#/MDC.exe",
+            "hash": "392836142b6cce542e3123625a180bdbeef8514a70e1e804a27c6723a38edd70"
+        }
+    },
+    "bin": "MDC.exe",
+    "shortcuts": [
+        [
+            "MDC.exe",
+            "Movie Data Capture"
+        ]
+    ],
+    "persist": "config.ini",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mvdctop/Movie_Data_Capture/releases/download/$version/MDC-$version-Windows-x86_64.exe#/MDC.exe"
+            }
+        }
     }
-  }
 }

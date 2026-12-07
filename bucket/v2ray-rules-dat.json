@@ -1,24 +1,28 @@
 {
     "version": "202612062204",
-    "description": "Enhanced ruleset for V2Ray (unofficial)",
+    "description": "Data files from Loyalsoldier/v2ray-rules-dat, works for v2ray, Xray and v2rayA.",
     "homepage": "https://github.com/Loyalsoldier/v2ray-rules-dat",
-    "license": "GPL-3.0-only",
-    "depends": "v2ray",
-    "url": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612062204/rules.zip",
-    "hash": "b6478bc0ea4029af4dc7cd6c6ac02ac159daf64080ab368b521239e3411ce6ed",
-    "installer": {
-        "script": [
-            "function LinkFile([String] $file, [String] $source = $file) {",
-            "    Write-Host \"Creating SymbolicLink for $file\"",
-            "    New-Item -Force -ItemType SymbolicLink -Path \"$(appdir v2ray $global)\\current\" -Name $file -Target \"$dir\\$source\" | Out-Null",
-            "}",
-            "LinkFile 'geoip.dat'",
-            "LinkFile 'geosite.dat'"
-        ]
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/Loyalsoldier/v2ray-rules-dat/raw/master/LICENSE"
+    },
+    "url": [
+        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612062204/geoip.dat",
+        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612062204/geosite.dat"
+    ],
+    "hash": [
+        "00e3003d790c8e28cc5a177d296226dc0f630c296382abd00e6222064ecdc5a0",
+        "74b9bfa22098c8a248e20870cf7f2a720d30e6fb778a93a9dfeb57ddd2b2c450"
+    ],
+    "env_set": {
+        "V2RAYA_V2RAY_ASSETSDIR": "$dir"
     },
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/$version/rules.zip",
+        "url": [
+            "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/$version/geoip.dat",
+            "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/$version/geosite.dat"
+        ],
         "hash": {
             "url": "$url.sha256sum"
         }
