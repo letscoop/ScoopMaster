@@ -1,24 +1,24 @@
 {
-    "version": "0.1.10",
+    "version": "0.1.11",
     "description": "Fast radial (pie) menu launcher for Windows, written in Rust. A native rewrite of Kando.",
     "homepage": "https://github.com/Goldingeng/Orbit-Actions",
     "license": "MIT",
     "notes": [
-        "Start the menu: orbit-actions. Open it with Ctrl+Space or Alt + left click.",
+        "Start the menu: orbit-actions. Open it with Ctrl+Space (Alt + left click can be turned on in Settings → General).",
         "To start it with Windows, put a shortcut to $dir\\orbit-actions.exe into shell:startup."
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Goldingeng/Orbit-Actions/releases/download/v0.1.10/Orbit-Actions-0.1.10-windows-x64.zip",
-            "hash": "32ee9868d766878cadef73fd8676eb4f50211c8e98877806191ee3ae4f9c2340"
+            "url": "https://github.com/Goldingeng/Orbit-Actions/releases/download/v0.1.11/Orbit-Actions-0.1.11-windows-x64.zip",
+            "hash": "5678d47987d2ccab07d0ba3b149d2abf6ca4ad1e4a22daf8f41bdc3ea92f28ba"
         },
         "32bit": {
-            "url": "https://github.com/Goldingeng/Orbit-Actions/releases/download/v0.1.10/Orbit-Actions-0.1.10-windows-x86.zip",
-            "hash": "7744a02fa1454c3ff068a6f166d6716b850616598615fec1a1fda18538d1284b"
+            "url": "https://github.com/Goldingeng/Orbit-Actions/releases/download/v0.1.11/Orbit-Actions-0.1.11-windows-x86.zip",
+            "hash": "c719833de2168eaa1584b24b5f45050e685489e32b7b9a061df35f9d8cb6bd78"
         },
         "arm64": {
-            "url": "https://github.com/Goldingeng/Orbit-Actions/releases/download/v0.1.10/Orbit-Actions-0.1.10-windows-arm64.zip",
-            "hash": "6e7fa2011c66c205a68658cea135872d163f543b7cc94fba006a4b8a2b68bf85"
+            "url": "https://github.com/Goldingeng/Orbit-Actions/releases/download/v0.1.11/Orbit-Actions-0.1.11-windows-arm64.zip",
+            "hash": "7352d295767aff1db67128e0d56f18f2329a66d1f0a4047c2ae551a1aeda438c"
         }
     },
     "pre_install": [
