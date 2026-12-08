@@ -1,34 +1,53 @@
 {
-    "version": "20261207-gf6c6ae1",
-    "description": "Sony PlayStation 1 emulator",
-    "homepage": "https://github.com/stenzek/duckstation/",
+    "version": "20261208-g9b77245",
+    "description": "Fast PlayStation 1 emulator (preview build)",
+    "homepage": "https://www.duckstation.org/",
     "license": {
         "identifier": "CC-BY-NC-ND-4.0",
         "url": "https://github.com/stenzek/duckstation/blob/master/LICENSE"
     },
     "notes": [
         "ATTENTION: Duckstation requires a PSX BIOS to function.",
-        "Place the BIOS file in $persist_dir\\bios"
+        "Place the BIOS file in $persist_dir\\bios",
+        "Learn more at: https://web.archive.org/web/20210620033009/https://www.duckstation.org/wiki/BIOS"
     ],
     "suggest": {
         "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
     },
-    "shortcuts": [
-        [
-            "duckstation-qt-x64-ReleaseLTCG.exe",
-            "Sony PlayStation [ps1][duckstation] (preview)"
-        ]
-    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-x64-release.zip",
-            "hash": "835b5a3e01161da06222d77cd550b0eb3773ec1823536eb575a822268acbd756",
-            "post_install": "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null"
+            "hash": "c8b8bfc5a3c49b4f84b023505de9c5bfe7bfb3d8d605acf456e28c70f1853496",
+            "post_install": "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
+            "shortcuts": [
+                [
+                    "duckstation-qt-x64-ReleaseLTCG.exe",
+                    "DuckStation (preview)"
+                ]
+            ],
+            "bin": [
+                [
+                    "duckstation-qt-x64-ReleaseLTCG.exe",
+                    "duckstation"
+                ]
+            ]
         },
         "arm64": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-arm64-release.zip",
-            "hash": "c6924f486abf38dad6cd99bef99119d8b57791aefe93f55bf0052e7fb7fe9098",
-            "post_install": "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null"
+            "hash": "e01422900d0d5f250e65fa20ff2b26d814d2201a1ae90aa7056116ed3a0a800d",
+            "post_install": "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
+            "shortcuts": [
+                [
+                    "duckstation-qt-ARM64-ReleaseLTCG.exe",
+                    "DuckStation (preview)"
+                ]
+            ],
+            "bin": [
+                [
+                    "duckstation-qt-ARM64-ReleaseLTCG.exe",
+                    "duckstation"
+                ]
+            ]
         }
     },
     "pre_install": [
