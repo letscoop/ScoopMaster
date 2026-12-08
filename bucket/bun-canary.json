@@ -1,5 +1,5 @@
 {
-    "version": "1.4.6-canary.1+b3072c3a4",
+    "version": "1.4.6-canary.1+ff812d420",
     "description": "Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.",
     "homepage": "https://bun.sh/",
     "license": "MIT",
@@ -9,17 +9,17 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://gh-proxy.org/https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64.zip",
-                "https://gh-proxy.org/https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64-baseline.zip"
+                "https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64.zip",
+                "https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64-baseline.zip"
             ],
             "hash": [
-                "459b0300fbbf745b4bb6c3bccebe2bd7b1581b7a6cf6d6156ea464e8a28a3f67",
-                "0e593600498b83c2c6a4a57b793afb8c074a1f638182e68f3a6329223c15b1d6"
+                "3462e6db4a6e331a5510efd14223e091cd4dcade56ce4e4a1afee72ce210b5e1",
+                "c42c60cf8937daa6b27212d40795fbd9ab3a35a61521c7984107a4c9b3970c6a"
             ]
         },
         "arm64": {
-            "url": "https://gh-proxy.org/https://github.com/oven-sh/bun/releases/download/canary/bun-windows-aarch64.zip",
-            "hash": "4c1c5633dda3214e9dec0fb56a412005cb875b324c727b5d3ae954497b8c5f2c"
+            "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-windows-aarch64.zip",
+            "hash": "ef76c394faa55e514ea0de62385d50dfbaffd31e96b0c8e039709b13353530cd"
         }
     },
     "pre_install": [
@@ -73,7 +73,7 @@
     },
     "checkver": {
         "script": [
-            "$dl_url = 'https://gh-proxy.org/https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64.zip'",
+            "$dl_url = 'https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64.zip'",
             "$dl_path = cache_path 'bun-canary' 'unknown' $dl_url",
             "$dl_dir = Split-Path -Path $dl_path -Parent",
             "Invoke-WebRequest -Uri $dl_url -OutFile $dl_path",
@@ -88,12 +88,12 @@
         "architecture": {
             "64bit": {
                 "url": [
-                    "https://gh-proxy.org/https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64.zip",
-                    "https://gh-proxy.org/https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64-baseline.zip"
+                    "https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64.zip",
+                    "https://github.com/oven-sh/bun/releases/download/canary/bun-windows-x64-baseline.zip"
                 ]
             },
             "arm64": {
-                "url": "https://gh-proxy.org/https://github.com/oven-sh/bun/releases/download/canary/bun-windows-aarch64.zip"
+                "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-windows-aarch64.zip"
             }
         },
         "hash": {

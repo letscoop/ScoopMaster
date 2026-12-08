@@ -1,20 +1,19 @@
 {
-    "version": "6.1.0",
+    "version": "6.2.0",
     "description": "A lightweight free Spotify client, which handles playback manually, streams music using Youtube & no Spotify premium account is needed.",
     "homepage": "https://spotube.krtirtho.dev/",
     "license": "BSD-4-Clause",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/KRTirtho/spotube/releases/download/v6.1.0/Spotube-windows-x86_64-setup.exe#/dl.7z",
-            "hash": "40aef249fb5d5a6d0ac5ea40a6942b547b808af9466dbf15bb14c1ea6b3fbb1b"
+            "url": "https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-windows-x86_64-setup.exe#/dl.7z",
+            "hash": "003fc818f71cec6dc3322f0e811460cc549760e95762cc9e3bf0accce56220ca"
         }
     },
-    "installer": {
-        "script": [
-            "Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" | Select-Object -First 1 | Expand-7zipArchive -DestinationPath $dir",
-            "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
-        ]
-    },
+    "pre_install": [
+        "if (!(Test-Path \"$dir\\`$PLUGINSDIR\\app-64.7z\" -PathType Leaf)) { throw 'Spotube app payload archive is missing.' }",
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+    ],
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse -Force -ErrorAction SilentlyContinue",
     "shortcuts": [
         [
             "spotube.exe",
@@ -22,12 +21,12 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/KRTirtho/spotube"
+        "github": "https://github.com/team-spotube/spotube"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/KRTirtho/spotube/releases/download/v$version/Spotube-windows-x86_64-setup.exe#/dl.7z"
+                "url": "https://github.com/team-spotube/spotube/releases/download/v$version/Spotube-windows-x86_64-setup.exe#/dl.7z"
             }
         }
     }
