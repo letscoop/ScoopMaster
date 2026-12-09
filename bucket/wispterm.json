@@ -1,27 +1,27 @@
 {
-    "version": "1.47.3",
-    "description": "A fast, minimal terminal emulator",
-    "homepage": "https://github.com/xuzhougeng/wispterm",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/xuzhougeng/wispterm/releases/download/v1.47.3/wispterm-windows-portable-v1.47.3.zip",
-            "hash": "8a4210238533d3ea38523b276f35d68221196d2c47a8447bf9d808b2a0198f3c"
-        }
-    },
-    "bin": "WispTerm.exe",
-    "shortcuts": [
-        [
-            "WispTerm.exe",
-            "WispTerm"
-        ]
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/xuzhougeng/wispterm/releases/download/v$version/wispterm-windows-portable-v$version.zip"
-            }
-        }
+  "version": "1.47.3",
+  "description": "A fast, minimal terminal emulator",
+  "homepage": "https://github.com/xuzhougeng/wispterm",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/xuzhougeng/wispterm/releases/download/v1.47.3/wispterm-windows-portable-v1.47.3.zip",
+      "hash": "8a4210238533d3ea38523b276f35d68221196d2c47a8447bf9d808b2a0198f3c"
     }
+  },
+  "bin": "WispTerm.exe",
+  "shortcuts": [
+    [
+      "WispTerm.exe",
+      "WispTerm"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/xuzhougeng/wispterm/releases/download/v$version/wispterm-windows-portable-v$version.zip"
+      }
+    }
+  }
 }
