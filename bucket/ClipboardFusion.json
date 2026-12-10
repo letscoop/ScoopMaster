@@ -1,16 +1,15 @@
 {
-    "version": "6.4",
-    "description": "ClipboardFusion makes it easy to remove clipboard text formatting, replace clipboard text or run powerful macros on your clipboard contents!",
-    "homepage": "https://www.clipboardfusion.com/",
-    "license": "None",
+    "version": "6.4.1",
+    "description": "ClipboardFusion makes it easy to remove clipboard text formatting, replace clipboard text or run powerful macros on your clipboard contents.",
+    "homepage": "https://www.clipboardfusion.com",
+    "license": "Liteware",
     "architecture": {
         "64bit": {
-            "url": "https://www.binaryfortress.com/Data/Download/?Package=clipboardfusion&noinstall=1&Log=104#/dl.7z",
-            "hash": "sha1:1e0a076f1c606b8cc126c71132dd31c5f2a40e1b"
+            "extract_dir": "ClipboardFusion64",
+            "url": "https://binaryfortressdownloads.com/Download/BFSFiles/104/ClipboardFusion-6.4.1-x64.zip",
+            "hash": "a4d456de8e748ae7e8de6a6a2c19abfec87197cb4f2fe8f41398197fe444014a"
         }
     },
-    "extract_dir": "ClipboardFusion64",
-    "bin": "ClipboardFusion.exe",
     "shortcuts": [
         [
             "ClipboardFusion.exe",
@@ -19,17 +18,12 @@
     ],
     "checkver": {
         "url": "https://www.clipboardfusion.com/Download/",
-        "regex": "Latest Version:</b>\\sv([\\d.]+)"
+        "regex": "Latest Version:</b>\\s*v([\\d.]+)"
     },
     "autoupdate": {
-        "note": "Thanks for using autoupdate, please test your updates!",
         "architecture": {
             "64bit": {
-                "url": "https://www.binaryfortress.com/Data/Download/?Package=clipboardfusion&noinstall=1&Log=104#/dl.7z",
-                "hash": {
-                    "url": "https://www.clipboardfusion.com/Download/",
-                    "regex": "Without Installer \\(ZIP\\) SHA1:</b>.*$sha1"
-                }
+                "url": "https://binaryfortressdownloads.com/Download/BFSFiles/104/ClipboardFusion-$version-x64.zip"
             }
         }
     }

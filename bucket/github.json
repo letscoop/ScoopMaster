@@ -1,11 +1,11 @@
 {
     "version": "4.0.0",
     "description": "Extend your GitHub workflow beyond your browser.",
-    "homepage": "https://desktop.github.com/",
+    "homepage": "https://desktop.github.com",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://central.github.com/deployments/desktop/desktop/latest/win32#/dl.7z_",
+            "url": "https://central.github.com/deployments/desktop/desktop/latest/win32#/dl.7z",
             "hash": "83b52decb7be64eac69e8ed641b320c1f26ad5b4958923411c8744e1f3b7886a"
         }
     },
@@ -19,18 +19,18 @@
     "shortcuts": [
         [
             "GitHubDesktop.exe",
-            "GitHub Desktop"
+            "GitHub Desktop",
+            "--user-data-dir=\"$persist_dir\\User Data\""
         ]
     ],
     "checkver": {
-        "github": "https://api.github.com/repos/desktop/desktop/tags",
-        "jp": "$[*].zipball_url",
+        "url": "https://api.github.com/repositories/58559694/tags",
         "regex": "tags/release-([\\d.]+)\""
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://central.github.com/deployments/desktop/desktop/latest/win32#/dl.7z_"
+                "url": "https://central.github.com/deployments/desktop/desktop/latest/win32#/dl.7z"
             }
         }
     }
