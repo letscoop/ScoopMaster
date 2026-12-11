@@ -1,7 +1,7 @@
 {
     "version": "0.4.72",
     "description": "SSH client with terminal, SFTP, port forwarding and an AI assistant",
-    "homepage": "https://motty.page/",
+    "homepage": "https://motty.page",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
@@ -13,6 +13,7 @@
             "hash": "fcae104ecb5c142d4406ed8b79e99345505bfa64f317f55c2fc5758b9a3ea502"
         }
     },
+    "bin": "motty.exe",
     "shortcuts": [
         [
             "motty.exe",
@@ -33,8 +34,7 @@
             }
         },
         "hash": {
-            "url": "https://github.com/t8y2/motty/releases/download/v$version/SHA256SUMS",
-            "find": "$basename"
+            "url": "$baseurl/SHA256SUMS"
         }
     }
 }
