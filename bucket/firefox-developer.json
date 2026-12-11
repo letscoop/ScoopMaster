@@ -1,61 +1,129 @@
 {
-    "version": "163.0b2",
-    "description": "Developer builds of Firefox: the popular open source web browser",
-    "homepage": "https://www.firefox.com/en-US/channel/desktop/developer",
+    "version": "163.0b3",
+    "description": "Firefox Developer Edition: Mozilla's web browser, the beta-based edition for web developers. English (en-US); profile in Scoop's persist folder.",
+    "homepage": "https://github.com/ges4/bucket/blob/HEAD/docs/packages/firefox-developer.md",
     "license": "MPL-2.0",
     "notes": [
-        "To set profile 'Scoop-Dev' as *DEFAULT*, or profiles/settings was lost after update:",
-        "  - Run 'Firefox Dev Profile Manager', choose 'Scoop-Dev' then click 'Start Firefox Developer Edition'.",
-        "  - Visit 'about:profiles' page in Firefox Dev to check *DEFAULT* profile.",
-        "For details: https://support.mozilla.org/en-US/kb/profile-manager-create-remove-switch-firefox-profiles"
+        "Firefox Developer Edition's profile (bookmarks, history, tabs, extensions, passwords, settings) is kept in",
+        "%USERPROFILE%\\scoop\\persist\\Firefox-Developer\\profile and survives updates; the shortcut and the",
+        "'firefox-dev' command open it directly. On the first install the profile 'dev-edition-default' of",
+        "Firefox Developer Edition installed by Mozilla (%APPDATA%\\Mozilla\\Firefox\\profiles.ini) is copied there; the",
+        "installed Firefox and its profile are not touched.",
+        "Coming from Scoop's Extras or Versions bucket: same app name and persist folder, nothing to move.",
+        "",
+        "Firefox's own updater is off (distribution\\policies.json): update with 'scoop update Firefox-Developer'.",
+        "",
+        "To open links from other programs in this profile, register it as a browser:",
+        "In cmd:",
+        "  reg import \"%USERPROFILE%\\scoop\\apps\\Firefox-Developer\\current\\install-default-browser.reg\"",
+        "In PowerShell:",
+        "  reg import \"$env:USERPROFILE\\scoop\\apps\\Firefox-Developer\\current\\install-default-browser.reg\"",
+        "then pick 'Firefox Developer Edition (Scoop)' in Settings > Apps > Default apps. Do not use the browser's own",
+        "'Make default' button: it registers the browser without the profile folder."
     ],
     "architecture": {
         "64bit": {
-            "url": "https://archive.mozilla.org/pub/devedition/releases/163.0b2/win64/en-US/Firefox%20Setup%20163.0b2.exe#/dl.7z",
-            "hash": "sha512:02028d8d002508104ff2537eb7fded6dba95096e9d071131bd398d27e077ba272871f9df499cd7d51f96103414d1d83a7b6e6dbdb5aeaa72d4164521af1f65dd"
+            "url": "https://archive.mozilla.org/pub/devedition/releases/163.0b3/win64/en-US/Firefox%20Setup%20163.0b3.exe#/dl.7z",
+            "hash": "sha512:3687854cd61d519de25c421bc345a602f04b22db4df05535b5f6549bec27957213a79f12d5de2bb9041411137301255e31280f4f639b9ab51dc9127031c773b5"
         },
         "32bit": {
-            "url": "https://archive.mozilla.org/pub/devedition/releases/163.0b2/win32/en-US/Firefox%20Setup%20163.0b2.exe#/dl.7z",
-            "hash": "sha512:0ab90166cf0e450fb1ac61a42a07281d71f89b024a3d16e2c59d59379b3a1b334d74e187d9b499a319ce7e5c36f4411f1dcb228652aa842a5dc892b76b27613f"
+            "url": "https://archive.mozilla.org/pub/devedition/releases/163.0b3/win32/en-US/Firefox%20Setup%20163.0b3.exe#/dl.7z",
+            "hash": "sha512:00d2974f52eaa11da3ec22dac061af5b83ad8bd0b6e8cbb65c92e0dc3d1f0e2fcd1d84bcad6ee41f09abeb636b3515e44000fd9807a368bc00d9494d9395c8a3"
+        },
+        "arm64": {
+            "url": "https://archive.mozilla.org/pub/devedition/releases/163.0b3/win64-aarch64/en-US/Firefox%20Setup%20163.0b3.exe#/dl.7z",
+            "hash": "sha512:e0d634dfca128582cfbbd91a6692cba246207f36cb0fb8b10f7711b84acc71650f75f3a88a19fd6ef1ed09be2f3ad886a82de0307475c801fc2caea84ca990d0"
         }
     },
     "extract_dir": "core",
     "post_install": [
-        "firefox-dev -CreateProfile \"Scoop-Dev $persist_dir\\profile\"",
+        "# Write the browser registration files from the bucket's templates, with this install's folder",
+        "$templates = Join-Path (Find-BucketDirectory -Name $bucket -Root) \"scripts\\$($app.ToLowerInvariant())\"",
+        "if (Test-Path -LiteralPath $templates -PathType Container) {",
+        "  $app_dir = $dir -replace '\\\\', '\\\\'",
+        "  Get-ChildItem -Path $templates -Filter '*.reg' -File | ForEach-Object {",
+        "    $content = Get-Content -Path $_.FullName -Encoding utf8",
+        "    if ($global) { $content = $content -replace 'HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE' }",
+        "    $content -replace '{{app_dir}}', $app_dir | Set-Content -Path \"$dir\\$($_.Name)\" -Encoding unicode",
+        "  }",
+        "} else {",
+        "  warn \"Registry templates not found in '$($templates -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')', registering Firefox Developer Edition as a browser is unavailable.\"",
+        "}",
+        "",
+        "# Scoop updates this copy: Firefox's own updater would change files inside the version folder.",
+        "$policies = \"$persist_dir\\distribution\\policies.json\"",
+        "if (!(Test-Path -LiteralPath $policies -PathType Leaf)) {",
+        "  New-Item -ItemType Directory -Force -Path (Split-Path $policies) | Out-Null",
+        "  Set-Content -LiteralPath $policies -Value '{ \"policies\": { \"DisableAppUpdate\": true } }' -Encoding ascii",
+        "}",
+        "",
         "$Addition = \"$persist_dir\\addition\"",
-        "if (Test-Path $Addition) {",
+        "if (Test-Path -LiteralPath $Addition) {",
         "  info 'Copying additional items...'",
-        "  Copy-Item -Path $Addition\\* -Destination $dir -Force -Recurse -ErrorAction SilentlyContinue",
+        "  Copy-Item -Path \"$Addition\\*\" -Destination $dir -Force -Recurse -ErrorAction SilentlyContinue",
+        "}",
+        "",
+        "# Copy the profile of Firefox Developer Edition installed by Mozilla into the empty persist folder; the original stays.",
+        "$data = \"$persist_dir\\profile\"",
+        "$root = \"$env:APPDATA\\Mozilla\\Firefox\"",
+        "$empty = !(Get-ChildItem -LiteralPath $data -Force -ErrorAction SilentlyContinue | Select-Object -First 1)",
+        "if (!$global -and $empty -and (Test-Path -LiteralPath \"$root\\profiles.ini\" -PathType Leaf)) {",
+        "  $profiles = @(); $section = $null",
+        "  foreach ($line in Get-Content -LiteralPath \"$root\\profiles.ini\") {",
+        "    if ($line -match '^\\[(.+)\\]$') { $section = @{ Section = $Matches[1] }; $profiles += $section }",
+        "    elseif ($section -and $line -match '^([^=]+)=(.*)$') { $section[$Matches[1]] = $Matches[2] }",
+        "  }",
+        "  $profiles = $profiles | Where-Object { $_.Section -like 'Profile*' -and $_.Path }",
+        "  $p = $profiles | Where-Object { $_.Name -eq 'dev-edition-default' } | Select-Object -First 1",
+        "  if ($p) {",
+        "    $old = if ($p.IsRelative -eq '1') { Join-Path $root ($p.Path -replace '/', '\\') } else { $p.Path }",
+        "    $old_shown = $old -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%'",
+        "    if (!(Test-Path -LiteralPath $old -PathType Container)) {",
+        "    } elseif (Get-Process -Name 'firefox' -ErrorAction SilentlyContinue) {",
+        "      warn \"Firefox is running, so the profile in '$old_shown' was not copied. Close every Firefox and run: scoop update $app -f\"",
+        "    } else {",
+        "      info \"Copying the profile '$($p.Name)' from '$old_shown' (the original stays in place)...\"",
+        "      robocopy $old $data /E /XF 'parent.lock' 'lock' /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null",
+        "      if ($LASTEXITCODE -ge 8) { warn \"Copying the profile failed (robocopy exit code $LASTEXITCODE); the original is untouched.\" }",
+        "      else { info 'Copied: bookmarks, history, open tabs, extensions, passwords and settings.' }",
+        "    }",
+        "  }",
         "}"
     ],
     "bin": [
         [
             "firefox.exe",
-            "firefox-dev"
-        ],
-        [
-            "firefox.exe",
-            "firefox-developer"
+            "firefox-dev",
+            "-profile \"$dir\\profile\""
         ]
     ],
     "shortcuts": [
         [
             "firefox.exe",
-            "Firefox Dev"
+            "Firefox Developer Edition",
+            "-profile \"$dir\\profile\""
         ],
         [
             "firefox.exe",
-            "Firefox Dev Profile Manager",
-            "-P"
+            "Firefox Developer Edition Profile Manager",
+            "-P -no-remote"
         ]
     ],
     "persist": [
         "distribution",
         "profile"
     ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "  reg import \"$dir\\uninstall-default-browser.reg\" *> $null",
+            "}"
+        ]
+    },
     "checkver": {
         "url": "https://product-details.mozilla.org/1.0/firefox_versions.json",
-        "jsonpath": "$.FIREFOX_DEVEDITION"
+        "jsonpath": "$.FIREFOX_DEVEDITION",
+        "regex": "([\\d.]+(?:b\\d+)?)"
     },
     "autoupdate": {
         "architecture": {
@@ -71,6 +139,13 @@
                 "hash": {
                     "url": "https://archive.mozilla.org/pub/devedition/releases/$version/SHA512SUMS",
                     "regex": "$sha512\\s+win32/en-US/$basename"
+                }
+            },
+            "arm64": {
+                "url": "https://archive.mozilla.org/pub/devedition/releases/$version/win64-aarch64/en-US/Firefox%20Setup%20$version.exe#/dl.7z",
+                "hash": {
+                    "url": "https://archive.mozilla.org/pub/devedition/releases/$version/SHA512SUMS",
+                    "regex": "$sha512\\s+win64-aarch64/en-US/$basename"
                 }
             }
         }

@@ -1,24 +1,28 @@
 {
-    "version": "202612092204",
-    "description": "Enhanced ruleset for V2Ray (unofficial)",
+    "version": "202612102204",
+    "description": "Data files from Loyalsoldier/v2ray-rules-dat, works for v2ray, Xray and v2rayA.",
     "homepage": "https://github.com/Loyalsoldier/v2ray-rules-dat",
-    "license": "GPL-3.0-only",
-    "depends": "v2ray",
-    "url": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612092204/rules.zip",
-    "hash": "582847be9a0fdda6cd91a43500473b7bad461fa31759dc9ffbded9f9612ac11c",
-    "installer": {
-        "script": [
-            "function LinkFile([String] $file, [String] $source = $file) {",
-            "    Write-Host \"Creating SymbolicLink for $file\"",
-            "    New-Item -Force -ItemType SymbolicLink -Path \"$(appdir v2ray $global)\\current\" -Name $file -Target \"$dir\\$source\" | Out-Null",
-            "}",
-            "LinkFile 'geoip.dat'",
-            "LinkFile 'geosite.dat'"
-        ]
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/Loyalsoldier/v2ray-rules-dat/raw/master/LICENSE"
+    },
+    "url": [
+        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612102204/geoip.dat",
+        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612102204/geosite.dat"
+    ],
+    "hash": [
+        "ac3e7bb90566c300e97c7f24028636391726958ee0d566410d7db27310517f68",
+        "47af8437698219b249a615e2397a812b7845200a163a24ed866abd6fc264b155"
+    ],
+    "env_set": {
+        "V2RAYA_V2RAY_ASSETSDIR": "$dir"
     },
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/$version/rules.zip",
+        "url": [
+            "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/$version/geoip.dat",
+            "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/$version/geosite.dat"
+        ],
         "hash": {
             "url": "$url.sha256sum"
         }

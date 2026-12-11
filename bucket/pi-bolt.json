@@ -1,7 +1,7 @@
 {
     "version": "1.4.1",
-    "description": "Pi, the coding agent, compiled ahead of time to native code. Starts 3x sooner than Pi on Bun and uses about a third of its CPU.",
-    "homepage": "https://github.com/opensec-git/Pi-Bolt",
+    "description": "Pi coding agent compiled ahead of time to one native executable (faster startup, lower CPU/memory than Pi on Node).",
+    "homepage": "https://pi-bolt.opensec.in",
     "license": "MIT",
     "architecture": {
         "64bit": {
@@ -9,10 +9,10 @@
             "hash": "310e2e66649585339f0c8fff0c6456472b132a04e3313eefb1f500b15efd481a"
         }
     },
-    "extract_dir": "pi-bolt-win32-x64",
     "bin": "pi-bolt.exe",
     "checkver": {
-        "github": "https://github.com/opensec-git/Pi-Bolt",
+        "url": "https://api.github.com/repos/opensec-git/Pi-Bolt/releases/latest",
+        "jsonpath": "$.tag_name",
         "regex": "bolt-v([\\d.]+)"
     },
     "autoupdate": {
