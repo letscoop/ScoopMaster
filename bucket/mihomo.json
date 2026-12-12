@@ -1,44 +1,26 @@
 {
-    "version": "1.19.34",
-    "description": "A simple Python Pydantic model for Honkai: Star Rail parsed data from the Mihomo API.",
-    "homepage": "https://wiki.metacubex.one",
+    "version": "1.19.35",
+    "description": "A rule based proxy in Go, formerly known as Clash.Meta.",
+    "homepage": "https://github.com/MetaCubeX/mihomo",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-windows-amd64-v1.19.34.zip",
-            "hash": "f6b855de8722781caea62686f0301f89625fc558d48c1103ffdd98dad7f7f488"
-        },
-        "32bit": {
-            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-windows-386-v1.19.34.zip",
-            "hash": "af003e9d42dd19724cabb8c1acc7cd9315406b09abc6e92d6f274fbdccffff4d"
-        },
-        "arm64": {
-            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-windows-arm64-v1.19.34.zip",
-            "hash": "076cb04a21377675bcf009b8d1dd83006ce2464aa537e37bce1faf6d3504f554"
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-windows-amd64-v3-go125-v1.19.35.zip",
+            "hash": "bf6e714667fa1c51bb78a5e44c126441191e87098c349fb1464de15556b72757"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\\mihomo*.exe\" | Rename-Item -NewName 'mihomo.exe'",
-    "bin": [
-        "mihomo.exe",
-        [
-            "mihomo.exe",
-            "clash"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/MetaCubeX/mihomo"
-    },
+    "bin": "mihomo.exe",
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/MetaCubeX/mihomo/releases/download/v$version/mihomo-windows-amd64-v$version.zip"
-            },
-            "32bit": {
-                "url": "https://github.com/MetaCubeX/mihomo/releases/download/v$version/mihomo-windows-386-v$version.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/MetaCubeX/mihomo/releases/download/v$version/mihomo-windows-arm64-v$version.zip"
+                "url": "https://github.com/MetaCubeX/mihomo/releases/download/v$version/mihomo-windows-amd64-v3-go125-v$version.zip"
             }
         }
-    }
+    },
+    "notes": [
+        "If you want to use TUN mode, please run mihomo with administrator privileges.",
+        "The default config and cached files are stored in $HOME\\.config\\mihomo."
+    ]
 }

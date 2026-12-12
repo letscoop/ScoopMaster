@@ -1,31 +1,31 @@
 {
-  "version": "1.52.0",
-  "description": "CLI for Yandex Cloud",
-  "homepage": "https://yandex.cloud/en/docs/cli/",
-  "architecture": {
-    "64bit": {
-      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.52.0/windows/amd64/yc.exe",
-      "hash": "f9349adc5a3f4898631f65086a6b25b969e7a8b5bfbb3c2958fa30f75cac99e1"
-    },
-    "32bit": {
-      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.52.0/windows/386/yc.exe",
-      "hash": "1dc43d1eeacd8585b48a0147ca7306ffa44ffb8bfecb4234c50b54672118ffab"
-    }
-  },
-  "post_install": "yc init",
-  "bin": "yc.exe",
-  "checkver": {
-    "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/stable",
-    "regex": "([\\d.]+)"
-  },
-  "autoupdate": {
+    "version": "1.52.0",
+    "description": "CLI for Yandex Cloud",
+    "homepage": "https://yandex.cloud/en/docs/cli/",
     "architecture": {
-      "64bit": {
-        "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/$version/windows/amd64/yc.exe"
-      },
-      "32bit": {
-        "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/$version/windows/386/yc.exe"
-      }
+        "64bit": {
+            "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.52.0/windows/amd64/yc.exe",
+            "hash": "f9349adc5a3f4898631f65086a6b25b969e7a8b5bfbb3c2958fa30f75cac99e1"
+        },
+        "32bit": {
+            "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.52.0/windows/386/yc.exe",
+            "hash": "1dc43d1eeacd8585b48a0147ca7306ffa44ffb8bfecb4234c50b54672118ffab"
+        }
+    },
+    "post_install": "yc init",
+    "bin": "yc.exe",
+    "checkver": {
+        "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/stable",
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/$version/windows/amd64/yc.exe"
+            },
+            "32bit": {
+                "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/$version/windows/386/yc.exe"
+            }
+        }
     }
-  }
 }

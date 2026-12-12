@@ -1,19 +1,41 @@
 {
+    "version": "1.2.2-beta.2",
+    "description": "跨平台桌面音乐播放器，支持丰富歌词与多种音频格式 | A desktop music player with rich lyric support and wide audio format compatibility.",
     "homepage": "https://github.com/SPlayer-Dev/SPlayer-Next",
-    "description": "跨平台桌面音乐播放器，支持丰富歌词与多种音频格式。",
-    "version": "1.2.1",
     "license": "AGPL-3.0-only",
-    "url": "https://github.com/SPlayer-Dev/SPlayer-Next/releases/download/v1.2.1/SPlayer-Next-1.2.1-x64-portable.zip",
-    "hash": "4c029e915d0b1a15c78683f05679b3985015c8c7e9314a22725701d4f800e79c",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/SPlayer-Dev/SPlayer-Next/releases/download/v1.2.2-beta.2/SPlayer-Next-1.2.2-beta.2-x64-setup.exe#/dl.7z",
+            "hash": "d4dae268a52511a48a001ac7c63d2c87109590378fc585d2b034ee9a1466a0f4",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+        },
+        "arm64": {
+            "url": "https://github.com/SPlayer-Dev/SPlayer-Next/releases/download/v1.2.2-beta.2/SPlayer-Next-1.2.2-beta.2-arm64-setup.exe#/dl.7z",
+            "hash": "be4859320bcf815b23642389428834328a696bb4c52f7de9765be71f3bc7daad",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\""
+        }
+    },
     "shortcuts": [
         [
             "SPlayer-Next.exe",
-            "SPlayer Next"
+            "SPlayer Next",
+            "--user-data-dir=\"User Data\""
         ]
     ],
-    "persist": "UserData/app-data",
-    "checkver": "github",
+    "persist": "User Data",
+    "post_install": "Remove-Item \"$dir\\uninstall*\", \"$dir\\`$*\", \"$dir\\resources\\app-update.yml\" -Force -Recurse -ErrorAction SilentlyContinue",
+    "checkver": {
+        "url": "https://github.com/SPlayer-Dev/SPlayer-Next/releases.atom",
+        "regex": "Repository/\\d+/v(.+?)<"
+    },
     "autoupdate": {
-        "url": "https://github.com/SPlayer-Dev/SPlayer-Next/releases/download/v$version/SPlayer-Next-$version-x64-portable.zip"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/SPlayer-Dev/SPlayer-Next/releases/download/v$version/SPlayer-Next-$version-x64-setup.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/SPlayer-Dev/SPlayer-Next/releases/download/v$version/SPlayer-Next-$version-arm64-setup.exe#/dl.7z"
+            }
+        }
     }
 }
