@@ -1,16 +1,16 @@
 {
-    "version": "1.49.4",
+    "version": "1.51.1",
     "description": "Unified IMAP and SMTP email MCP server and CLI",
     "homepage": "https://github.com/n24q02m/email",
     "license": "Apache-2.0",
     "depends": "nodejs",
     "url": [
-        "https://registry.npmjs.org/@n24q02m/email/-/email-1.49.4.tgz",
-        "https://raw.githubusercontent.com/n24q02m/scoop-bucket/main/locks/email-1.49.4.package-lock.json#/package-lock.json"
+        "https://registry.npmjs.org/@n24q02m/email/-/email-1.51.1.tgz",
+        "https://raw.githubusercontent.com/n24q02m/scoop-bucket/main/locks/email-1.51.1.package-lock.json#/package-lock.json"
     ],
     "hash": [
-        "3e834eb2dbc68456d34cc677da597bfeef77191be94fd84a9d743fd8fdad6232",
-        "23f4960ae8347843d339766dfcc1d4b7a843c7c6ca17b8a1efaa6befc2df6c4f"
+        "d735167ad010e8f85fd14364f327f6a0b45e4f8bc08472d4306eb9c21c300dae",
+        "3de6929f8b8946a974989e0f4b1a32fdbe6b50fb4316535f154c4607b59204f9"
     ],
     "extract_dir": "package",
     "installer": {

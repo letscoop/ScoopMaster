@@ -1,34 +1,41 @@
 {
+    "version": "0.14.5",
+    "description": "TidGi is an auto-git-backup, privatcy-in-mind, freely-deployed Tiddlywiki knowledgement Desktop app, with local REST API.",
     "homepage": "https://github.com/tiddly-gittly/TidGi-Desktop",
-    "description": "An auto-git-backup, freely-deployed Tiddlywiki knowledge management Desktop note app",
     "license": "MPL-2.0",
-    "version": "0.14.4",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.14.4/Install-TidGi-Windows-x64.exe#/dl.7z",
-            "hash": "c6ffa89e18c3808b5468ebfb992c1098d55916d69c539fa5fa312839489bb73e"
+            "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.14.5/Install-TidGi-Windows-x64.exe#/dl.7z",
+            "hash": "76000c3d7e374a1c82569f0c32122f537f84d4a5a422277e89767c66d4fb19ef"
+        },
+        "arm64": {
+            "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.14.5/Install-TidGi-Windows-arm64.exe#/dl.7z",
+            "hash": "4d9ce0af813cdc33a8ed851c191807c5080f112564d277f7ae181ee0049d6f7f"
         }
     },
-    "installer": {
-        "script": [
-            "$pkgfile = (Get-ChildItem \"$dir\" '*.nupkg' | Select-Object -First 1).FullName",
-            "Expand-7ZipArchive \"$pkgfile\" \"$dir\" -Removal",
-            "Move-Item \"$dir\\lib\\net45\\*\" \"$dir\""
-        ]
-    },
-    "extract_dir": "TiddlyWiki",
-    "bin": "TidGi.exe",
+    "pre_install": [
+        "Get-ChildItem -Path \"$dir\" | Where-Object { $_.Name -NotLike 'TidGi-*-full.nupkg' } | Remove-Item",
+        "Expand-7zipArchive -Path \"$dir\\tidgi-*-full.nupkg\" -DestinationPath \"$dir\" -ExtractDir \"lib\\net45\" -Removal"
+    ],
     "shortcuts": [
         [
-            "TidGi.exe",
-            "TidGi"
+            "tidgi.exe",
+            "TidGi",
+            "--user-data-dir=\"User Data\""
         ]
     ],
-    "checkver": "github",
+    "persist": "User Data",
+    "checkver": {
+        "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/latest",
+        "regex": "/tiddly-gittly/TidGi-Desktop/tree/v(.+?)\""
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v$version/Install-TidGi-Windows-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v$version/Install-TidGi-Windows-arm64.exe#/dl.7z"
             }
         }
     }
