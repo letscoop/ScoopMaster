@@ -1,5 +1,5 @@
 {
-    "version": "0.2.10",
+    "version": "0.2.11",
     "description": "Blazing-fast native notes app and rich-text editor built with Rust + GPUI. Local-first and beautifully designed.",
     "homepage": "https://github.com/s1dashu/quiet-md",
     "license": "MIT",
@@ -7,8 +7,8 @@
         "上游只发 Inno Setup 安装器（7-Zip 26.06 解不开 Inno 7.1 的格式），所以用静默安装把文件铺进 Scoop 的版本目录，再当便携包用。",
         "安装与卸载都在当前用户下完成，不需要管理员；卸载走安装器自带的 unins000.exe /SILENT。"
     ],
-    "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.10/quiet-md-0.2.10-windows-x64-setup.exe#/quiet-md-setup.exe",
-    "hash": "58b4f62778b711376c5829461ab83accd3343966bea0e78f875cc8d5679c1c75",
+    "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.11/quiet-md-0.2.11-windows-x64-setup.exe#/quiet-md-setup.exe",
+    "hash": "a2201d09fba3b5590e259181cf5bba3556b79e312555df99e77716148b8efaad",
     "installer": {
         "script": [
             "$installer = \"$dir\\quiet-md-setup.exe\"",
