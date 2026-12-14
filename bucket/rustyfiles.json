@@ -1,22 +1,15 @@
 {
-    "version": "1.2.1",
-    "description": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews.",
+    "version": "1.2.2",
+    "description": "A fast file manager for Windows, written in Rust.",
     "homepage": "https://rustyfiles.com",
     "license": "MIT",
-    "notes": "Settings live in the data folder, which Scoop keeps across updates (persist).",
+    "notes": "Settings live in %APPDATA%\\rustyfiles and stay when the app is updated or removed.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.2.1/rustyfiles-win-Portable.zip",
-            "hash": "25a7b3d2fd244d265f34578fc21fc4a5cc7861b6c1c9ec3a3542b80dd61bbe2c"
-        },
-        "arm64": {
-            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.2.1/rustyfiles-win-arm64-Portable.zip",
-            "hash": "d1317d306f15acb1a3de142c2bfab3b774088ecf1b241e7d4a32b158b44e55cf"
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.2.2/rustyfiles-win-Portable.zip",
+            "hash": "712cb569a2acb63660fe49b4ccf4b6dcffb14174b0bc92ea2c56c2ee91f311f7"
         }
     },
-    "pre_install": "if (!(Test-Path \"$dir\\data\")) { New-Item -ItemType Directory -Path \"$dir\\data\" | Out-Null }",
-    "persist": "data",
-    "bin": "rustyfiles.exe",
     "shortcuts": [
         [
             "rustyfiles.exe",
@@ -30,10 +23,10 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v$version/rustyfiles-win-Portable.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v$version/rustyfiles-win-arm64-Portable.zip"
             }
+        },
+        "hash": {
+            "mode": "download"
         }
     }
 }

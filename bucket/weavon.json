@@ -1,8 +1,7 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "version": "0.3.1",
-    "description": "Drop-in Pandoc 3.14 replacement in safe Rust. 56 input and 83 output formats, Lua 5.4, citeproc, built-in PDF engine, RAG chunker, diff, lint, and WebAssembly",
-    "homepage": "https://weavon.org",
+    "description": "Convert documents between formats, compatible with Pandoc 3.14.",
+    "homepage": "https://weavon.org/",
     "license": "MIT|Apache-2.0",
     "architecture": {
         "64bit": {
@@ -19,6 +18,9 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/weavon/weavon/releases/download/v$version/weavon-v$version-x86_64-pc-windows-msvc.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                },
                 "extract_dir": "weavon-v$version-x86_64-pc-windows-msvc"
             }
         }
