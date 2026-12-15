@@ -1,35 +1,33 @@
 {
-    "version": "3.7.0-beta.4",
-    "description": "Supabase CLI (beta channel).",
-    "homepage": "https://supabase.com",
+    "version": "3.7.0-beta.16",
+    "description": "Supabase CLI",
+    "homepage": "https://supabase.com/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/supabase/cli/releases/download/v3.7.0-beta.4/supabase_3.7.0-beta.4_windows_amd64.zip",
-            "hash": "dc2f7ff2ad0b3924fa5ac80d551a611011f44bb62b0bb03da43dfbcba3b24157"
+            "url": "https://github.com/supabase/cli/releases/download/v3.7.0-beta.16/supabase_windows_amd64.tar.gz",
+            "hash": "b585837c8afd597ad106b8651ec4844e57e648629a914bf7fa2d11cb8fbd5c97"
         },
         "arm64": {
-            "url": "https://github.com/supabase/cli/releases/download/v3.7.0-beta.4/supabase_3.7.0-beta.4_windows_arm64.zip",
-            "hash": "a6b589d0a50af71a8b5d9aff89b97cc6fe57091ed2baedc36a85426b1dd09424"
+            "url": "https://github.com/supabase/cli/releases/download/v3.7.0-beta.16/supabase_windows_arm64.tar.gz",
+            "hash": "632a6a9324b6b8b5d1a2427d1611264d7d10c117b715750083dc880a52ceda92"
         }
     },
     "bin": "supabase.exe",
     "checkver": {
-        "github": "https://api.github.com/repos/supabase/cli/releases",
-        "jsonpath": "$[*].tag_name",
-        "regex": "\"v([\\d.]+-beta\\.\\d+)\""
+        "github": "https://github.com/supabase/cli"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_$version_windows_amd64.zip"
+                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_windows_amd64.tar.gz"
             },
             "arm64": {
-                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_$version_windows_arm64.zip"
+                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_windows_arm64.tar.gz"
             }
         },
         "hash": {
-            "url": "$baseurl/checksums.txt"
+            "url": "$baseurl/supabase_$version_checksums.txt"
         }
     }
 }

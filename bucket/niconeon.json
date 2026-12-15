@@ -1,0 +1,32 @@
+{
+    "version": "0.0.21",
+    "description": "Play local videos with synchronized scrolling Niconico comments.",
+    "homepage": "https://github.com/sh4869221b/niconeon",
+    "license": "GPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/sh4869221b/niconeon/releases/download/v0.0.21/niconeon-0.0.21-windows-x86_64-binaries.zip",
+            "hash": "ecbcfc457add0f82492f3dafa8b7942a307c076d5a8fe22544a483afb3af8e74"
+        }
+    },
+    "extract_dir": "niconeon-windows-x86_64",
+    "bin": "niconeon.exe",
+    "shortcuts": [
+        [
+            "niconeon.exe",
+            "Niconeon"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/sh4869221b/niconeon/releases/download/v$version/niconeon-$version-windows-x86_64-binaries.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/sh4869221b/niconeon/releases/download/v$version/niconeon-$version-sha256sums.txt",
+            "regex": "(?m)^$sha256[ \\t]+\\*?(?:[^\\r\\n]*/)?$basename\\r?$"
+        }
+    }
+}

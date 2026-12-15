@@ -1,28 +1,41 @@
 {
-    "version": "25.1",
-    "description": "A brand-new shell connection hub and remote file manager",
+    "version": "25.2",
+    "description": "A connection hub and remote file manager to access your entire server infrastructure from your local desktop",
+    "homepage": "https://xpipe.io/",
     "license": "Apache-2.0",
-    "homepage": "https://github.com/xpipe-io/xpipe",
-    "url": "https://github.com/xpipe-io/xpipe/releases/download/25.1/xpipe-portable-windows-x86_64.zip",
-    "hash": "45cf05139fdb84179dd543bcf6f8de03993117d670b735ff5aef759c4427bb46",
-    "extract_dir": "xpipe-25.1",
-    "bin": [
-        [
-            "cli\\bin\\xpipe.exe",
-            "xpipe",
-            "open"
-        ]
-    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/xpipe-io/xpipe/releases/download/25.2/xpipe-portable-windows-x86_64.zip",
+            "hash": "2b7acbe0461cd226985b3718a870bc309057a59c3ec59fbf80ddc863908f9da6"
+        },
+        "arm64": {
+            "url": "https://github.com/xpipe-io/xpipe/releases/download/25.2/xpipe-portable-windows-arm64.zip",
+            "hash": "0f75a36cc9dc71538ccdb1820d8d86fc63c9f3d6c19582f923dfbec56f306a17"
+        }
+    },
+    "extract_dir": "xpipe-25.2",
+    "bin": "xpipe.exe",
     "shortcuts": [
         [
-            "cli\\bin\\xpipe.exe",
-            "XPipe",
-            "open"
+            "xpiped.exe",
+            "XPipe"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/xpipe-io/xpipe"
+    },
     "autoupdate": {
-        "url": "https://github.com/xpipe-io/xpipe/releases/download/$version/xpipe-portable-windows-x86_64.zip",
-        "extract_dir": "xpipe-$version"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/xpipe-io/xpipe/releases/download/$version/xpipe-portable-windows-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/xpipe-io/xpipe/releases/download/$version/xpipe-portable-windows-arm64.zip"
+            }
+        },
+        "extract_dir": "xpipe-$version",
+        "hash": {
+            "url": "$baseurl/sha256sums.txt"
+        }
     }
 }
