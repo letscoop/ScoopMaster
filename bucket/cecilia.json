@@ -1,12 +1,12 @@
 {
-    "version": "0.19.1",
+    "version": "0.20.0",
     "license": "GPL-3.0-only",
     "description": "基于 Electron 和 acidify 的第三方 QQ 桌面客户端",
     "homepage": "https://github.com/Wesley-Young/Cecilia",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Wesley-Young/Cecilia/releases/download/v0.19.1/Cecilia-win-x64-Portable.zip",
-            "hash": "88e2cbd88df5112a2c6a286bbbe668cba59508fb82049e57457bcce627fe5c00"
+            "url": "https://github.com/Wesley-Young/Cecilia/releases/download/v0.20.0/Cecilia-win-x64-Portable.zip",
+            "hash": "e2ef2db9e9f9a01562be0d78a675154c51addfd9f04b0d29074ff6171e847475"
         }
     },
     "extract_dir": "current",

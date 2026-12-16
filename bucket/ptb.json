@@ -1,19 +1,19 @@
 {
-    "version": "0.5.0",
+    "version": "0.6.1",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ealfarozi/ptb-cli/releases/download/v0.5.0/ptb_0.5.0_windows_amd64.zip",
+            "url": "https://github.com/ealfarozi/ptb-cli/releases/download/v0.6.1/ptb_0.6.1_windows_amd64.zip",
             "bin": [
                 "ptb.exe"
             ],
-            "hash": "0c8872879242c890e2460539a2d698e3f784892ce2eb7e8008363a5febdcd5b0"
+            "hash": "52305d4b19073380351f8e2cbc5d121a0e5a4bfd3f5ecd467238218c18e621bf"
         },
         "arm64": {
-            "url": "https://github.com/ealfarozi/ptb-cli/releases/download/v0.5.0/ptb_0.5.0_windows_arm64.zip",
+            "url": "https://github.com/ealfarozi/ptb-cli/releases/download/v0.6.1/ptb_0.6.1_windows_arm64.zip",
             "bin": [
                 "ptb.exe"
             ],
-            "hash": "f68726de4edbc738fa0d78d1d340b27330581e61e5c53a270cef40a13a3a054e"
+            "hash": "35397bfc48a80d884f8fca799fd0993e36c0257b7dc32bbcc8bf71e7e876b1d2"
         }
     },
     "homepage": "https://papertobillion.com/help?feature=ai-mcp",

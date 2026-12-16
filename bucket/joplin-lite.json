@@ -1,39 +1,39 @@
 {
-    "version": "0.8.0",
-    "description": "A quiet, native desktop home for your Joplin notes",
-    "homepage": "https://github.com/lsj5031/joplin-lite",
-    "license": "AGPL-3.0-or-later",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/lsj5031/joplin-lite/releases/download/v0.8.0/Joplin-Lite-0.8.0-windows-amd64.zip",
-            "hash": "14806d80d0835cb45482731900a5620fb3620f1e1f9c069b7da26d84b7caf1fb"
-        }
-    },
-    "bin": "Joplin Lite.exe",
-    "shortcuts": [
-        [
-            "Joplin Lite.exe",
-            "Joplin Lite"
-        ]
-    ],
-    "notes": [
-        "Joplin Lite is portable by design; it writes nothing next to the executable.",
-        "Settings are stored in %APPDATA%\\joplin-lite\\config.json, an optional remembered launch file in %APPDATA%\\joplin-lite\\launch.json, and notes in %USERPROFILE%\\.local\\share\\gojoplin.",
-        "These locations are outside the Scoop directory, so they are not removed on uninstall.",
-        "The gojoplin CLI (sync, export, import, serve) is not included in the prebuilt package; build it from source if you need it."
-    ],
-    "checkver": {
-        "github": "https://github.com/lsj5031/joplin-lite"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/lsj5031/joplin-lite/releases/download/v$version/Joplin-Lite-$version-windows-amd64.zip"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt",
-            "regex": "(?m)^([a-fA-F0-9]{64})\\s+$basename$"
-        }
+  "version": "0.8.0",
+  "description": "A quiet, native desktop home for your Joplin notes",
+  "homepage": "https://github.com/lsj5031/joplin-lite",
+  "license": "AGPL-3.0-or-later",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/lsj5031/joplin-lite/releases/download/v0.8.0/Joplin-Lite-0.8.0-windows-amd64.zip",
+      "hash": "14806d80d0835cb45482731900a5620fb3620f1e1f9c069b7da26d84b7caf1fb"
     }
+  },
+  "bin": "Joplin Lite.exe",
+  "shortcuts": [
+    [
+      "Joplin Lite.exe",
+      "Joplin Lite"
+    ]
+  ],
+  "notes": [
+    "Joplin Lite is portable by design; it writes nothing next to the executable.",
+    "Settings are stored in %APPDATA%\\joplin-lite\\config.json, an optional remembered launch file in %APPDATA%\\joplin-lite\\launch.json, and notes in %USERPROFILE%\\.local\\share\\gojoplin.",
+    "These locations are outside the Scoop directory, so they are not removed on uninstall.",
+    "The gojoplin CLI (sync, export, import, serve) is not included in the prebuilt package; build it from source if you need it."
+  ],
+  "checkver": {
+    "github": "https://github.com/lsj5031/joplin-lite"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/lsj5031/joplin-lite/releases/download/v$version/Joplin-Lite-$version-windows-amd64.zip"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS.txt",
+      "regex": "(?m)^([a-fA-F0-9]{64})\\s+$basename$"
+    }
+  }
 }
