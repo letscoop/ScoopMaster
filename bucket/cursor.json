@@ -1,77 +1,52 @@
 {
-    "version": "3.34.23",
-    "description": "The AI Code Editor",
+    "version": "3.35.2",
+    "description": "Built to make you extraordinarily productive, Cursor is the best way to code with AI.",
     "homepage": "https://www.cursor.com/",
     "license": {
         "identifier": "Proprietary",
         "url": "https://www.cursor.com/terms-of-service"
     },
-    "innosetup": true,
     "architecture": {
         "64bit": {
-            "url": "https://downloads.cursor.com/production/33714e40ca193af7d35bce37ea8f21bc8f26ec32/win32/x64/user-setup/CursorUserSetup-x64-3.34.23.exe",
-            "hash": "451b23bf60fdaa4c73aeaa07a13922216439c186ca14d06fa9f0b07f52a61178"
-        },
-        "arm64": {
-            "url": "https://downloads.cursor.com/production/33714e40ca193af7d35bce37ea8f21bc8f26ec32/win32/arm64/user-setup/CursorUserSetup-arm64-3.34.23.exe",
-            "hash": "91665f65c9e7c352c738170109b0ec2d5ce5c4d44c30ada2ed04da13fcd05857"
+            "url": "https://downloads.cursor.com/production/bf57e92d402eec10a6feed2465f869170b46445e/win32/x64/user-setup/CursorUserSetup-x64-3.35.2.exe",
+            "hash": "00252dc9492c89fc57e2a4c0797b6c0149118022e53f09f0a2387d83e1c63792"
         }
     },
+    "innosetup": true,
     "extract_dir": "{code_GetDestDir}",
-    "post_install": [
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Recurse",
-        "if (!(Test-Path \"$dir\\data\\extensions\") -and (Test-Path \"$env:USERPROFILE\\.cursor\\extensions\")) {",
-        "    info '[Portable Mode] Copying extensions...'",
-        "    Copy-Item \"$env:USERPROFILE\\.cursor\\extensions\" \"$dir\\data\" -Recurse",
-        "}",
-        "if (!(Test-Path \"$dir\\data\\user-data\") -and (Test-Path \"$env:AppData\\Cursor\")) {",
-        "    info '[Portable Mode] Copying user data...'",
-        "    Copy-Item \"$env:AppData\\Cursor\" \"$dir\\data\\user-data\" -Recurse",
-        "}",
-        "$extensions_file = \"$dir\\data\\extensions\\extensions.json\"",
-        "if ((Test-Path \"$extensions_file\")) {",
-        "    info 'Adjusting path in extensions file...'",
-        "    (Get-Content \"$extensions_file\") -replace '(?<=cursor(/|\\\\\\\\)).*?(?=(/|\\\\\\\\)data(/|\\\\\\\\)extensions)', $version | Set-Content \"$extensions_file\"",
-        "}",
-        "$product_path = \"$dir\\resources\\app\\product.json\"",
-        "$product_text = [System.IO.File]::ReadAllText($product_path)",
-        "$product_patched = [regex]::Replace($product_text, ',\\s*\\r?\\n\\s*\"target\"\\s*:\\s*\"user\"(?=\\s*\\r?\\n\\})', '')",
-        "if ($product_patched -ne $product_text) {",
-        "    info '[Portable Mode] Removing \"target\" from product.json...'",
-        "    [System.IO.File]::WriteAllText($product_path, $product_patched, (New-Object System.Text.UTF8Encoding($false)))",
-        "} elseif (($product_text | ConvertFrom-Json).PSObject.Properties.Name -contains 'target') {",
-        "    warn 'Portable mode is not enabled: unexpected product.json layout.'",
-        "}",
-        "$argv_file = \"$dir\\data\\argv.json\"",
-        "if (!(Test-Path $argv_file) -and (Test-Path \"$env:USERPROFILE\\.cursor\\argv.json\")) {",
-        "    info '[Portable Mode] Copying argv.json...'",
-        "    Copy-Item \"$env:USERPROFILE\\.cursor\\argv.json\" $argv_file",
-        "}"
-    ],
-    "bin": [
-        [
-            "resources\\app\\bin\\cursor.cmd",
-            "cursor"
-        ]
-    ],
     "shortcuts": [
         [
             "Cursor.exe",
-            "Cursor"
+            "Cursor",
+            "--user-data-dir=\"%SCOOP%\\apps\\cursor\\current\\data\\user-data\" --extensions-dir=\"%SCOOP%\\apps\\cursor\\current\\data\\extensions\""
         ]
+    ],
+    "post_install": [
+        "if (!(Test-Path \"$dir\\data\\extensions\") -and (Test-Path \"$env:USERPROFILE\\.cursor\\extensions\")) {",
+        "  info '[Portable Mode] Copying extensions...'",
+        "  Copy-Item \"$env:USERPROFILE\\.cursor\\extensions\" \"$dir\\data\" -Recurse",
+        "}",
+        "if (!(Test-Path \"$dir\\data\\user-data\") -and (Test-Path \"$env:AppData\\Cursor\")) {",
+        "  info '[Portable Mode] Copying user data...'",
+        "  Copy-Item \"$env:AppData\\Cursor\" \"$dir\\data\\user-data\" -Recurse",
+        "}",
+        "$extensions_file = \"$dir\\data\\extensions\\extensions.json\"",
+        "if ((Test-Path \"$extensions_file\")) {",
+        "  info 'Adjusting path in extensions file...'",
+        "    (Get-Content \"$extensions_file\") -replace '(?<=cursor(/|\\\\\\\\)).*?(?=(/|\\\\\\\\)data(/|\\\\\\\\)extensions)', $version | Set-Content \"$extensions_file\"",
+        "}"
     ],
     "persist": "data",
     "checkver": {
-        "url": "https://www.cursor.com/api/download?platform=win32-x64-user&releaseTrack=stable",
-        "regex": "production/(?<Code>[\\w]+)/win32.*-([\\d.]+)\\.exe"
+        "url": "https://api2.cursor.sh/updates/api/update/win32-x64-archive/cursor/0.0.0/stable",
+        "jsonpath": "$.url",
+        "regex": "(?<url>.*CursorUserSetup-x64-(?<version>[\\d.]+)\\.exe)",
+        "replace": "${version}"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://downloads.cursor.com/production/$matchCode/win32/x64/user-setup/CursorUserSetup-x64-$version.exe"
-            },
-            "arm64": {
-                "url": "https://downloads.cursor.com/production/$matchCode/win32/arm64/user-setup/CursorUserSetup-arm64-$version.exe"
+                "url": "$matchUrl"
             }
         }
     }

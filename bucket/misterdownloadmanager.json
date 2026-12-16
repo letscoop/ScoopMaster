@@ -1,8 +1,13 @@
 {
     "version": "0.6.0",
-    "description": "Open-source, clean-room download manager written in Rust — downloads, videos and torrents",
+    "description": "开源下载管理器 — 多连接加速、断点续传、视频与图库抓取、种子下载",
     "homepage": "https://misterdownloadmanager.com",
-    "license": "GPL-3.0-only",
+    "license": "GPL-3.0-or-later",
+    "notes": [
+        "仅支持 Windows 10 及以上的 64 位系统",
+        "程序未签名，首次运行可能触发 Windows SmartScreen，选择“更多信息”→“仍要运行”即可",
+        "请使用 scoop update misterdownloadmanager 更新；使用软件内的检查更新会让 Scoop 记录的版本和实际文件不一致"
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-x64.zip",
@@ -10,37 +15,16 @@
             "extract_dir": "MisterDownloadManager-0.6.0-x64"
         }
     },
-    "bin": "misterdownloadmanager-cli.exe",
+    "bin": [
+        "misterdownloadmanager.exe",
+        "misterdownloadmanager-cli.exe",
+        "misterdownloadmanager-mcp.exe"
+    ],
     "shortcuts": [
         [
             "misterdownloadmanager.exe",
             "Mister Download Manager"
         ]
-    ],
-    "post_install": [
-        "$nmhost = \"$dir\\misterdownloadmanager-nmhost.exe\"",
-        "if (Test-Path $nmhost) {",
-        "    Push-Location $dir",
-        "    try { & $nmhost --register | Out-Null } finally { Pop-Location }",
-        "    if ($LASTEXITCODE -ne 0) { warn 'Browser integration was not registered, see notes.' }",
-        "}"
-    ],
-    "uninstaller": {
-        "script": [
-            "$nmhost = \"$dir\\misterdownloadmanager-nmhost.exe\"",
-            "if (Test-Path $nmhost) { Push-Location $dir; & $nmhost --unregister | Out-Null; Pop-Location }"
-        ]
-    },
-    "notes": [
-        "Browser integration is registered by this manifest for Chrome, Chromium, Edge, Brave and Firefox,",
-        "and removed again on uninstall. To finish the setup:",
-        "  1. Load the extension from '$dir\\extension\\chromium' via chrome://extensions (Developer mode -> Load unpacked),",
-        "     or install it from the browser's add-on store as 'Mister Download Manager'.",
-        "  2. In the app enable Options -> General -> 'Use advanced browser integration' and tick the browsers to capture from.",
-        "Undo the registration manually with: & \"$dir\\misterdownloadmanager-nmhost.exe\" --unregister",
-        "Settings are kept in %APPDATA%\\misterdownloadmanager. The portable zip is not used here: its 'data' folder",
-        "next to misterdownloadmanager.exe puts MDM in portable mode, which refuses to register browser integration.",
-        "Docs: https://misterdownloadmanager.com/zh-hans/help/portable.html"
     ],
     "checkver": {
         "github": "https://github.com/anefzaoui/misterdownloadmanager"
@@ -51,9 +35,6 @@
                 "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-x64.zip",
                 "extract_dir": "MisterDownloadManager-$version-x64"
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

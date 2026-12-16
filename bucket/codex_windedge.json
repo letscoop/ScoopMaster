@@ -1,42 +1,42 @@
 {
-    "version": "0.177.4",
-    "description": "Codex CLI tool for AI code generation",
-    "homepage": "https://github.com/openai/codex",
-    "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-x86_64-pc-windows-msvc.exe.zip",
-            "hash": "f981b85130babc82ad8618d4c132639e082574ce2efbe4ce4b941f44e4628f3b",
-            "bin": [
-                [
-                    "codex-x86_64-pc-windows-msvc.exe",
-                    "codex"
-                ]
-            ]
-        },
-        "arm64": {
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-aarch64-pc-windows-msvc.exe.zip",
-            "hash": "28563750fdc2401c404f49a887afa6d35cef05d8521dd827ccc3bef3ee511670",
-            "bin": [
-                [
-                    "codex-aarch64-pc-windows-msvc.exe",
-                    "codex"
-                ]
-            ]
-        }
+  "version": "0.177.4",
+  "description": "Codex CLI tool for AI code generation",
+  "homepage": "https://github.com/openai/codex",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-x86_64-pc-windows-msvc.exe.zip",
+      "hash": "f981b85130babc82ad8618d4c132639e082574ce2efbe4ce4b941f44e4628f3b",
+      "bin": [
+        [
+          "codex-x86_64-pc-windows-msvc.exe",
+          "codex"
+        ]
+      ]
     },
-    "checkver": {
-        "github": "https://github.com/openai/codex",
-        "regex": "rust-v([\\d.]+)"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/openai/codex/releases/download/rust-v$version/codex-x86_64-pc-windows-msvc.exe.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/openai/codex/releases/download/rust-v$version/codex-aarch64-pc-windows-msvc.exe.zip"
-            }
-        }
+    "arm64": {
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-aarch64-pc-windows-msvc.exe.zip",
+      "hash": "28563750fdc2401c404f49a887afa6d35cef05d8521dd827ccc3bef3ee511670",
+      "bin": [
+        [
+          "codex-aarch64-pc-windows-msvc.exe",
+          "codex"
+        ]
+      ]
     }
+  },
+  "checkver": {
+    "github": "https://github.com/openai/codex",
+    "regex": "rust-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/openai/codex/releases/download/rust-v$version/codex-x86_64-pc-windows-msvc.exe.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/openai/codex/releases/download/rust-v$version/codex-aarch64-pc-windows-msvc.exe.zip"
+      }
+    }
+  }
 }

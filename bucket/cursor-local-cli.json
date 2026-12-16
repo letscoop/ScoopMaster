@@ -1,5 +1,5 @@
 {
-    "version": "2026.12.10-bbb5732",
+    "version": "2026.12.15-99da7c2",
     "description": "Cursor CLI (private inference build) - run Cursor agents against your own model gateway",
     "homepage": "https://cursor.com/cli",
     "license": {
@@ -15,12 +15,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://downloads.cursor.com/lab/2026.12.10-bbb5732/windows/x64/agent-cli-local-package.zip",
-            "hash": "36841484558895ebb8a712e336199867e3386f2af6651d0125933822583b7c51"
+            "url": "https://downloads.cursor.com/lab/2026.12.15-99da7c2/windows/x64/agent-cli-local-package.zip",
+            "hash": "d1da234eb5171d4bdc11d2479344030422f5adec760e5bbbd5a2082b134c6f59"
         },
         "arm64": {
-            "url": "https://downloads.cursor.com/lab/2026.12.10-bbb5732/windows/arm64/agent-cli-local-package.zip",
-            "hash": "55ab5e43641f5349362d609de7021b0385f2e98a7fc17fdb2c20e435ce7c8951"
+            "url": "https://downloads.cursor.com/lab/2026.12.15-99da7c2/windows/arm64/agent-cli-local-package.zip",
+            "hash": "80b7ad50fb32218a48f828f6d66071108b85509533f7206f2a2c08fb3a9e7c20"
         }
     },
     "extract_dir": "dist-package",
