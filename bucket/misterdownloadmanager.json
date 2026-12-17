@@ -1,28 +1,27 @@
 {
     "version": "0.6.0",
-    "description": "开源下载管理器（Rust 编写，支持 HTTP/FTP/BT/磁力/m3u8/网页视频）",
+    "description": "用 Rust 从零编写的开源下载管理器，支持多线程分段下载、浏览器扩展与 MCP 接口",
     "homepage": "https://misterdownloadmanager.com/",
     "license": "GPL-3.0-only",
     "notes": [
-        "便携版，无需安装器。",
-        "运行数据写在 `%APPDATA%\\misterdownloadmanager`，不在 Scoop 目录内，卸载后仍保留；要清干净需手动删除该目录。",
-        "命令行版本：`misterdownloadmanager-cli`。"
+        "使用安装版：配置与下载记录位于 %APPDATA%\\misterdownloadmanager\\，本包通过 Junction 持久化到 Scoop persist",
+        "安装时会调用 misterdownloadmanager-nmhost.exe --register，注册 Chromium 与 Firefox 系列浏览器的本机消息宿主",
+        "浏览器扩展在安装目录的 extension\\ 下，需要时在浏览器里加载已解压的扩展即可联动",
+        "卸载时会调用 --unregister 移除该宿主注册",
+        "附带命令行工具 misterdownloadmanager-cli 与 MCP 服务 misterdownloadmanager-mcp",
+        "命令行可输入 misterdownloadmanager 启动"
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-portable.zip",
-            "hash": "dc854808602f54776d2e479b3093751d79c81e573283c25b8fe61a342fad854c"
+            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-setup.exe",
+            "hash": "2d5d2f248ac9f36abbaf8d42ae269538e7cef14cdb09e4700917e1a6d39911b3"
         }
     },
-    "pre_install": [
-        "# 打包目录名带版本号，extract_dir 无法用 $version 展开；升级时靠这里自动把内层内容提上来",
-        "$inner = Get-ChildItem -Path $dir -Directory -ErrorAction SilentlyContinue | Select-Object -First 1",
-        "if ($inner -and $inner.Name -like 'MisterDownloadManager-*-portable') { Get-ChildItem -Path $inner.FullName -Force | Move-Item -Destination $dir -Force; Remove-Item $inner.FullName -Recurse -Force }"
-    ],
+    "innosetup": true,
     "bin": [
         [
             "misterdownloadmanager.exe",
-            "MisterDownloadManager"
+            "misterdownloadmanager"
         ],
         [
             "misterdownloadmanager-cli.exe",
@@ -32,23 +31,38 @@
     "shortcuts": [
         [
             "misterdownloadmanager.exe",
-            "MisterDownloadManager"
+            "Mister Download Manager"
         ]
     ],
+    "installer": {
+        "script": [
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name mqbucket) scripts/AppsUtils.psm1)",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\misterdownloadmanager\"",
+            "Remove-Module -Name AppsUtils",
+            "& \"$dir\\misterdownloadmanager-nmhost.exe\" --register | Out-Null"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if (Test-Path \"$dir\\misterdownloadmanager-nmhost.exe\") { & \"$dir\\misterdownloadmanager-nmhost.exe\" --unregister | Out-Null }",
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name mqbucket) scripts/AppsUtils.psm1)",
+            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\misterdownloadmanager\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
     "checkver": {
-        "url": "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=1",
+        "github": "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases",
         "jsonpath": "$[0].tag_name",
         "regex": "v([\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-portable.zip"
+                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-setup.exe"
             }
         },
         "hash": {
-            "url": "$baseurl/SHA256SUMS.txt",
-            "regex": "([a-fA-F0-9]{64})\\s+\\*?MisterDownloadManager-$version-portable\\.zip"
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }
