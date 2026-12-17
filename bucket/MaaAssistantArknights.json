@@ -1,26 +1,26 @@
 {
-  "version": "6.23.4",
-  "description": "An Arknights assistant, supports ZH and EN client",
-  "homepage": "https://www.maa.plus/",
-  "license": "AGPL-3.0",
-  "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.23.4/MAA-v6.23.4-win-x64.zip",
-  "hash": "00089f458e63ec3da139e4d651bef0b8492c5315e0d2f6f742fa49a6cef5007f",
-  "bin": "MAA.exe",
-  "shortcuts": [
-    [
-      "MAA.exe",
-      "MAA Assistant Arknights"
-    ]
-  ],
-  "persist": [
-    "config",
-    "debug"
-  ],
-  "checkver": {
-    "url": "https://api.github.com/repos/MaaAssistantArknights/MaaAssistantArknights/releases",
-    "regex": "/releases/tag/v([\\d.]+(-alpha|-beta|-rc)?(\\.\\d+)?)"
-  },
-  "autoupdate": {
-    "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v$version/MAA-v$version-win-x64.zip"
-  }
+    "version": "6.23.4",
+    "description": "An Arknights assistant, supports ZH and EN client",
+    "homepage": "https://www.maa.plus/",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.23.4/MAA-v6.23.4-win-x64.zip",
+    "hash": "00089f458e63ec3da139e4d651bef0b8492c5315e0d2f6f742fa49a6cef5007f",
+    "bin": "MAA.exe",
+    "shortcuts": [
+        [
+            "MAA.exe",
+            "MAA Assistant Arknights"
+        ]
+    ],
+    "persist": [
+        "config",
+        "debug"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/MaaAssistantArknights/MaaAssistantArknights/releases",
+        "regex": "/releases/tag/v([\\d.]+(-alpha|-beta|-rc)?(\\.\\d+)?)"
+    },
+    "autoupdate": {
+        "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v$version/MAA-v$version-win-x64.zip"
+    }
 }

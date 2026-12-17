@@ -1,32 +1,19 @@
 {
     "version": "0.6.0",
-    "description": "用 Rust 从零编写的开源下载管理器，支持多线程分段下载、浏览器扩展与 MCP 接口",
-    "homepage": "https://misterdownloadmanager.com/",
-    "license": "GPL-3.0-only",
-    "notes": [
-        "使用安装版：配置与下载记录位于 %APPDATA%\\misterdownloadmanager\\，本包通过 Junction 持久化到 Scoop persist",
-        "安装时会调用 misterdownloadmanager-nmhost.exe --register，注册 Chromium 与 Firefox 系列浏览器的本机消息宿主",
-        "浏览器扩展在安装目录的 extension\\ 下，需要时在浏览器里加载已解压的扩展即可联动",
-        "卸载时会调用 --unregister 移除该宿主注册",
-        "附带命令行工具 misterdownloadmanager-cli 与 MCP 服务 misterdownloadmanager-mcp",
-        "命令行可输入 misterdownloadmanager 启动"
-    ],
+    "description": "用纯 Rust 编写的开源下载管理器，支持多线程下载、视频与图库抓取、BitTorrent，并附带浏览器扩展与命令行工具。",
+    "homepage": "https://github.com/anefzaoui/misterdownloadmanager",
+    "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-setup.exe",
-            "hash": "2d5d2f248ac9f36abbaf8d42ae269538e7cef14cdb09e4700917e1a6d39911b3"
+            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-portable.zip",
+            "hash": "dc854808602f54776d2e479b3093751d79c81e573283c25b8fe61a342fad854c",
+            "extract_dir": "MisterDownloadManager-0.6.0-portable"
         }
     },
-    "innosetup": true,
+    "persist": "data",
     "bin": [
-        [
-            "misterdownloadmanager.exe",
-            "misterdownloadmanager"
-        ],
-        [
-            "misterdownloadmanager-cli.exe",
-            "misterdownloadmanager-cli"
-        ]
+        "misterdownloadmanager-cli.exe",
+        "misterdownloadmanager-mcp.exe"
     ],
     "shortcuts": [
         [
@@ -34,35 +21,18 @@
             "Mister Download Manager"
         ]
     ],
-    "installer": {
-        "script": [
-            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name mqbucket) scripts/AppsUtils.psm1)",
-            "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\misterdownloadmanager\"",
-            "Remove-Module -Name AppsUtils",
-            "& \"$dir\\misterdownloadmanager-nmhost.exe\" --register | Out-Null"
-        ]
-    },
-    "uninstaller": {
-        "script": [
-            "if (Test-Path \"$dir\\misterdownloadmanager-nmhost.exe\") { & \"$dir\\misterdownloadmanager-nmhost.exe\" --unregister | Out-Null }",
-            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name mqbucket) scripts/AppsUtils.psm1)",
-            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\misterdownloadmanager\"",
-            "Remove-Module -Name AppsUtils"
-        ]
-    },
-    "checkver": {
-        "github": "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases",
-        "jsonpath": "$[0].tag_name",
-        "regex": "v([\\d.]+)"
-    },
+    "notes": "便携版把下载列表与设置保存在 data 目录（已由 Scoop 持久化到 persist\\misterdownloadmanager），不会写入注册表。浏览器扩展集成仅安装版支持，此版本不可用。",
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-setup.exe"
+                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-portable.zip",
+                "extract_dir": "MisterDownloadManager-$version-portable",
+                "hash": {
+                    "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+MisterDownloadManager-$version-portable\\.zip"
+                }
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

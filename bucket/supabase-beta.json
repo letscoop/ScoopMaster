@@ -1,33 +1,35 @@
 {
     "version": "3.8.0-beta.2",
-    "description": "Supabase CLI",
-    "homepage": "https://supabase.com/",
+    "description": "Supabase CLI (beta channel).",
+    "homepage": "https://supabase.com",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/supabase/cli/releases/download/v3.8.0-beta.2/supabase_windows_amd64.tar.gz",
-            "hash": "4044c877de7e22052de7a55cbca0fb9f0463fad333076b7ede6d635878dbe108"
+            "url": "https://github.com/supabase/cli/releases/download/v3.8.0-beta.2/supabase_3.8.0-beta.2_windows_amd64.zip",
+            "hash": "c27fbcbe6b076e496fc3f8da0751f677281935eb4843e8a6f8d2513728641091"
         },
         "arm64": {
-            "url": "https://github.com/supabase/cli/releases/download/v3.8.0-beta.2/supabase_windows_arm64.tar.gz",
-            "hash": "c72b176d9c6b9cc130ae88e5be214395cc7cc46fa8367acba41ef05358cb1276"
+            "url": "https://github.com/supabase/cli/releases/download/v3.8.0-beta.2/supabase_3.8.0-beta.2_windows_arm64.zip",
+            "hash": "528553c01fb98e187dea9886903e8a4b90c57fc698e6dbd041a7bee5394ad0a7"
         }
     },
     "bin": "supabase.exe",
     "checkver": {
-        "github": "https://github.com/supabase/cli"
+        "github": "https://api.github.com/repos/supabase/cli/releases",
+        "jsonpath": "$[*].tag_name",
+        "regex": "\"v([\\d.]+-beta\\.\\d+)\""
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_windows_amd64.tar.gz"
+                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_$version_windows_amd64.zip"
             },
             "arm64": {
-                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_windows_arm64.tar.gz"
+                "url": "https://github.com/supabase/cli/releases/download/v$version/supabase_$version_windows_arm64.zip"
             }
         },
         "hash": {
-            "url": "$baseurl/supabase_$version_checksums.txt"
+            "url": "$baseurl/checksums.txt"
         }
     }
 }
