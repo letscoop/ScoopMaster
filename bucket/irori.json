@@ -1,20 +1,11 @@
 {
-    "version": "1.6.5",
+    "homepage": "https://github.com/irori-app/irori",
     "description": "Every game you own, around one fire: Epic Games, GOG, Amazon Games, itch.io and emulators",
-    "homepage": "https://irori.app",
+    "version": "1.6.5",
     "license": "GPL-3.0-or-later",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/irori-app/irori/releases/download/v1.6.5/Irori-1.6.5-windows.zip",
-            "hash": "b91d8e7426ba0cd97b2d08928d5d326dafa0ebb2ce7fc851cbaae54cbc6d3901",
-            "extract_dir": "Irori"
-        },
-        "arm64": {
-            "url": "https://github.com/irori-app/irori/releases/download/v1.6.5/Irori-1.6.5-windows-arm64.zip",
-            "hash": "3a9a63aafdbdbd63dc52a2f30ce955e1008a46158e2224d88eca17c335c53dbc",
-            "extract_dir": "Irori"
-        }
-    },
+    "url": "https://github.com/irori-app/irori/releases/download/v1.6.5/Irori-1.6.5-windows.zip",
+    "hash": "b91d8e7426ba0cd97b2d08928d5d326dafa0ebb2ce7fc851cbaae54cbc6d3901",
+    "extract_dir": "Irori",
     "bin": "irori.exe",
     "shortcuts": [
         [
@@ -22,19 +13,8 @@
             "Irori"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/irori-app/irori"
-    },
+    "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/irori-app/irori/releases/download/v$version/Irori-$version-windows.zip",
-                "extract_dir": "Irori"
-            },
-            "arm64": {
-                "url": "https://github.com/irori-app/irori/releases/download/v$version/Irori-$version-windows-arm64.zip",
-                "extract_dir": "Irori"
-            }
-        }
+        "url": "https://github.com/irori-app/irori/releases/download/v$version/Irori-$version-windows.zip"
     }
 }
