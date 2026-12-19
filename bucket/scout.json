@@ -1,0 +1,22 @@
+{
+    "version": "0.1.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/adrianliechti/scout/releases/download/v0.1.0/scout_0.1.0_windows_amd64.zip",
+            "bin": [
+                "scout.exe"
+            ],
+            "hash": "76897d98c0a43da596aa15e9b8658ca523397f2bea61ae4847542d5e01acf7e5"
+        },
+        "arm64": {
+            "url": "https://github.com/adrianliechti/scout/releases/download/v0.1.0/scout_0.1.0_windows_arm64.zip",
+            "bin": [
+                "scout.exe"
+            ],
+            "hash": "d58c115e242d2423390d2086a6af2586664723039104a9ba7fdf00d3a6151a4a"
+        }
+    },
+    "homepage": "https://github.com/adrianliechti/scout",
+    "license": "MIT",
+    "description": "Headless browser for AI agents"
+}
