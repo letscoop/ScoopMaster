@@ -11,8 +11,13 @@
         "arm64": {
             "url": "https://github.com/jpillora/chisel/releases/download/v1.13.1/chisel_1.13.1_windows_arm64.zip",
             "hash": "9d800d72f1f1e3ba0bca4497a5b952123f12f3dc1db63881c8562685a5be90b1"
+        },
+        "32bit": {
+            "url": "https://github.com/jpillora/chisel/releases/download/v1.13.1/chisel_1.13.1_windows_386.zip",
+            "hash": "1d8ea16f93be582719d85a65f7dbaffad76427260d9b69c1a2e679210776ccc3"
         }
     },
+    "bin": "chisel.exe",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
@@ -21,11 +26,13 @@
             },
             "arm64": {
                 "url": "https://github.com/jpillora/chisel/releases/download/v$version/chisel_$version_windows_arm64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/jpillora/chisel/releases/download/v$version/chisel_$version_windows_386.zip"
             }
         },
         "hash": {
             "url": "$baseurl/chisel_$version_checksums.txt"
         }
-    },
-    "bin": "chisel.exe"
+    }
 }
