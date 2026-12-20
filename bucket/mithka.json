@@ -1,57 +1,57 @@
 {
-    "version": "1.15.9",
-    "description": "A Telegram client, but déjà vu",
-    "homepage": "https://mithka.ieb.app/",
-    "license": {
-        "identifier": "BSD-3-Clause license",
-        "url": "https://github.com/iebb/mithka#BSD-3-Clause-1-ov-file"
+  "version": "1.15.9",
+  "description": "A Telegram client, but déjà vu",
+  "homepage": "https://mithka.ieb.app/",
+  "license": {
+    "identifier": "BSD-3-Clause license",
+    "url": "https://github.com/iebb/mithka#BSD-3-Clause-1-ov-file"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/iebb/mithka/releases/download/v1.15.9/mithka-1.15.9-20261210-windows-x64-setup.exe",
+      "hash": "77689866277492780d49185adb046c2f29b287cb5406e488aca90cea84fceffd"
     },
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/iebb/mithka/releases/download/v1.15.9/mithka-1.15.9-20261210-windows-x64-setup.exe",
-            "hash": "77689866277492780d49185adb046c2f29b287cb5406e488aca90cea84fceffd"
-        },
-        "arm64": {
-            "url": "https://github.com/iebb/mithka/releases/download/v1.15.9/mithka-1.15.9-20261210-windows-arm64-setup.exe",
-            "hash": "c03d7cab56fd2b3c4e68ab3642a9bbd7a97578e4384533c77b776c29878c227a"
-        }
-    },
-    "innosetup": true,
-    "installer": {
-        "script": [
-            "# handle runtime cache",
-            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
-            "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\ad.neko\"",
-            "Remove-Module -Name AppsUtils"
-        ]
-    },
-    "uninstaller": {
-        "script": [
-            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
-            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\ad.neko\"",
-            "Remove-Module -Name AppsUtils"
-        ]
-    },
-    "bin": "mithka.exe",
-    "shortcuts": [
-        [
-            "mithka.exe",
-            "Mithka"
-        ]
-    ],
-    "checkver": {
-        "github": "https://api.github.com/repos/iebb/mithka/releases",
-        "jp": "$[*].assets[*].browser_download_url",
-        "regex": "/releases/download/v([\\d.]+)/mithka-([\\d.]+)-(?<date>[\\d]+)-windows"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/iebb/mithka/releases/download/v$version/mithka-$version-$matchDate-windows-x64-setup.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/iebb/mithka/releases/download/v$version/mithka-$version-$matchDate-windows-arm64-setup.exe"
-            }
-        }
+    "arm64": {
+      "url": "https://github.com/iebb/mithka/releases/download/v1.15.9/mithka-1.15.9-20261210-windows-arm64-setup.exe",
+      "hash": "c03d7cab56fd2b3c4e68ab3642a9bbd7a97578e4384533c77b776c29878c227a"
     }
+  },
+  "innosetup": true,
+  "installer": {
+    "script": [
+      "# handle runtime cache",
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
+      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\ad.neko\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
+      "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\ad.neko\"",
+      "Remove-Module -Name AppsUtils"
+    ]
+  },
+  "bin": "mithka.exe",
+  "shortcuts": [
+    [
+      "mithka.exe",
+      "Mithka"
+    ]
+  ],
+  "checkver": {
+    "github": "https://api.github.com/repos/iebb/mithka/releases",
+    "jp": "$[*].assets[*].browser_download_url",
+    "regex": "/releases/download/v([\\d.]+)/mithka-([\\d.]+)-(?<date>[\\d]+)-windows"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/iebb/mithka/releases/download/v$version/mithka-$version-$matchDate-windows-x64-setup.exe"
+      },
+      "arm64": {
+        "url": "https://github.com/iebb/mithka/releases/download/v$version/mithka-$version-$matchDate-windows-arm64-setup.exe"
+      }
+    }
+  }
 }
