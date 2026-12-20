@@ -1,19 +1,19 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/adrianliechti/scout/releases/download/v0.1.0/scout_0.1.0_windows_amd64.zip",
+            "url": "https://github.com/adrianliechti/scout/releases/download/v0.1.1/scout_0.1.1_windows_amd64.zip",
             "bin": [
                 "scout.exe"
             ],
-            "hash": "76897d98c0a43da596aa15e9b8658ca523397f2bea61ae4847542d5e01acf7e5"
+            "hash": "ad5cc82d4f6cad0250ddc13e96575cb0907613709b36a6a63ea2cb93ca9b76be"
         },
         "arm64": {
-            "url": "https://github.com/adrianliechti/scout/releases/download/v0.1.0/scout_0.1.0_windows_arm64.zip",
+            "url": "https://github.com/adrianliechti/scout/releases/download/v0.1.1/scout_0.1.1_windows_arm64.zip",
             "bin": [
                 "scout.exe"
             ],
-            "hash": "d58c115e242d2423390d2086a6af2586664723039104a9ba7fdf00d3a6151a4a"
+            "hash": "e0f60d1e8f7be6ec601d2e8f7b6e31c6b1bc7a227b74e945cead16309a5d5a51"
         }
     },
     "homepage": "https://github.com/adrianliechti/scout",
