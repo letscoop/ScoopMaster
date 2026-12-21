@@ -1,10 +1,11 @@
 {
     "version": "143.791",
-    "description": "A tool to read RAM timings on AMD Zen CPUs",
-    "homepage": "https://github.com/irusanov/ZenTimings",
+    "description": "A free, simple and lightweight app for monitoring memory timings on Ryzen platform",
+    "homepage": "https://zentimings.protonrom.com/",
     "license": "GPL-3.0-only",
     "url": "https://github.com/irusanov/ZenTimings/releases/download/v143.791/ZenTimings_v143.791.zip",
     "hash": "e3ba2ff40d2bf66680d974158842a3682a8b22256e11433225ee72102e1b3968",
+    "persist": "ZenTimings.exe.config",
     "bin": "ZenTimings.exe",
     "shortcuts": [
         [
@@ -12,9 +13,15 @@
             "ZenTimings"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://api.github.com/repos/irusanov/ZenTimings/releases",
+        "jsonpath": "$[?(@.prerelease == false)].name",
+        "regex": "(?i)\"v?([\\d.]+)(?![^\"]*(?:alpha|beta))"
+    },
     "autoupdate": {
         "url": "https://github.com/irusanov/ZenTimings/releases/download/v$version/ZenTimings_v$version.zip",
-        "extract_dir": "ZenTimings_v$version"
+        "hash": {
+            "url": "$url.sha256"
+        }
     }
 }
