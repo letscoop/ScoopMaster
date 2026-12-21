@@ -1,30 +1,41 @@
 {
-    "version": "1.5.3",
-    "description": "A GUI app for installing Vencord, a Discord client mod",
-    "homepage": "https://vencord.dev/",
+    "version": "1.6.1",
+    "description": "A cross platform gui app for installing Vencord",
+    "homepage": "https://github.com/Vencord/Installer",
     "license": "GPL-3.0-only",
-    "suggest": {
-        "discord": "extras/discord"
-    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Vencord/Installer/releases/download/v1.5.3/VencordInstaller.exe",
-            "hash": "3f69db301275cae3e3930db27630ceae0c54662f04fc4bcbce3aa544e5fa91cf"
+            "url": [
+                "https://github.com/Vencord/Installer/releases/download/v1.6.1/VencordInstaller.exe",
+                "https://github.com/Vencord/Installer/releases/download/v1.6.1/VencordInstallerCli.exe"
+            ],
+            "hash": [
+                "9f6bb593befd6765af62806fe1081787e02ca9a03597b7c3661b3384f6132b1b",
+                "289b1ee0131f7fc07f335b00113c5a88086e0f6039670f068f0580257a18ad48"
+            ]
         }
     },
+    "bin": "VencordInstallerCli.exe",
     "shortcuts": [
         [
             "VencordInstaller.exe",
             "Vencord Installer"
         ]
     ],
+    "persist": "data",
+    "env_set": {
+        "VENCORD_USER_DATA_DIR": "$dir\\data"
+    },
     "checkver": {
         "github": "https://github.com/Vencord/Installer"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Vencord/Installer/releases/download/v$version/VencordInstaller.exe"
+                "url": [
+                    "https://github.com/Vencord/Installer/releases/download/v$version/VencordInstaller.exe",
+                    "https://github.com/Vencord/Installer/releases/download/v$version/VencordInstallerCli.exe"
+                ]
             }
         }
     }
