@@ -1,23 +1,27 @@
 {
-    "homepage": "https://pixpin.cn/",
-    "license": "unknown",
+    "homepage": "https://pixpinapp.com/",
+    "description": "功能强大、简单易用的截图与贴图工具，帮你提高效率",
     "version": "3.7.4.8",
-    "url": "https://download.pixpin.cn/PixPin_win_3.7.4.8.zip",
-    "hash": "8b7dc241811cc79013dc0802571fc016b8a151c81a90c7990a3cf2696344a67a",
-    "extract_dir": "PixPin",
-    "bin": "PixPin.exe",
+    "license": "Freeware",
+    "url": "https://down.pixpin.cn/PixPin_win_3.7.4.8.exe",
+    "hash": "5bcee84ea53835ec0bf7e7a7f03275b451802ac898ef1a9561d005afc2bb7e47",
+    "innosetup": true,
     "shortcuts": [
         [
             "PixPin.exe",
             "PixPin"
         ]
     ],
-    "persist": "config",
+    "persist": [
+        "Config",
+        "Data",
+        "History"
+    ],
     "checkver": {
         "url": "https://pixpin.cn/download/",
-        "regex": "PixPin_win_([\\d.]+).zip"
+        "regex": "down\\.pixpin\\.cn/PixPin_win_([\\d.]+)\\.exe"
     },
     "autoupdate": {
-        "url": "https://download.pixpin.cn/PixPin_win_$version.zip"
+        "url": "https://down.pixpin.cn/PixPin_win_$version.exe"
     }
 }
