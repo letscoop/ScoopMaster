@@ -1,6 +1,7 @@
 {
     "version": "1.55.1",
-    "homepage": "https://cloud.yandex.ru/docs/cli/",
+    "description": "CLI for Yandex Cloud",
+    "homepage": "https://yandex.cloud/en/docs/cli/",
     "architecture": {
         "64bit": {
             "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.55.1/windows/amd64/yc.exe",
@@ -11,8 +12,8 @@
             "hash": "77188c3e3a73cd1da8117dfe69a2ecb7fd4739a1b8f935259570d60c7ccec5e7"
         }
     },
-    "bin": "yc.exe",
     "post_install": "yc init",
+    "bin": "yc.exe",
     "checkver": {
         "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/stable",
         "regex": "([\\d.]+)"
