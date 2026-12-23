@@ -1,22 +1,22 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.3.0-rc.4",
-    "description": "DeepSeek official desktop client for the Harness agent runtime, supporting background tasks, local file access and plugin management.",
-    "homepage": "https://www.deepseek.com/download",
+    "version": "0.4.0-alpha.1.20261223.51294296173001",
+    "description": "Unofficial portable Windows build of DeepSeek Harness, an Electron AI coding workspace.",
+    "homepage": "https://github.com/LeeXieXie/deepseek-harness",
     "license": "MIT",
+    "notes": [
+        "Unofficial, unsigned community build, not an official DeepSeek distribution. May include upstream prerelease code. Exact upstream version and commit are recorded in the release build-source.json.",
+        "Uses a bundled Node/Python runtime. No separate dsh CLI installation is required or registered by this manifest.",
+        "The reviewed community patch omits mandatory update-policy metadata for unsigned builds. No official updater feed is configured. Use Scoop for updates.",
+        "User data stays in upstream default locations. No existing configuration is migrated or removed. Do not run concurrently with an official installation sharing that data.",
+        "Build-time runtime/ASAR/ConPTY/Host checks and isolated Windows process startup passed. Account sign-in, model sessions and full GUI interaction were not tested.",
+        "Unsigned binaries may trigger SmartScreen. Review the release notes, build-source.json and retained licenses before installation."
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe#/dl.7z",
-            "hash": "3fecf421897df50603e2a559ca900212b5274d629ab2621dba8c64478a5d2e0f",
-            "installer": {
-                "script": [
-                    "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
-                    "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall DeepSeek Harness.exe\" -Recurse -Force -ErrorAction SilentlyContinue"
-                ]
-            }
+            "url": "https://github.com/LeeXieXie/deepseek-harness/releases/download/v0.4.0-alpha.1.20261223.51294296173001/dshdesktop-0.4.0-alpha.1.20261223.51294296173001-windows-x64.zip",
+            "hash": "bee9d54f80eb6a53b4a0bbd83763789b3d51002aac7209d717551b3828b2e2bc"
         }
     },
-    "bin": "resources/runtime/cli/bin/dsh.cmd",
     "shortcuts": [
         [
             "DeepSeek Harness.exe",
@@ -24,14 +24,17 @@
         ]
     ],
     "checkver": {
-        "url": "https://github.com/deepseek-ai/deepseek-harness/releases",
-        "regex": "(?:/releases/tag/|^)dsh-v([\\d.]+(?:-rc\\.\\d+)?)(?![\\w.-])"
+        "url": "https://github.com/LeeXieXie/deepseek-harness/releases/latest",
+        "regex": "/releases/tag/v(\\d+(?:\\.\\d+)+(?:-[0-9A-Za-z.-]+)?)[\"/<>]"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe#/dl.7z"
+                "url": "https://github.com/LeeXieXie/deepseek-harness/releases/download/v$version/dshdesktop-$version-windows-x64.zip"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
         }
     }
 }

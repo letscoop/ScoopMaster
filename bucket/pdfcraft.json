@@ -1,10 +1,10 @@
 {
-    "version": "2026.12.23-94489b0",
+    "version": "2026.12.23-702960e",
     "description": "A free, privacy-focused PDF toolkit that runs entirely in your browser.",
     "homepage": "https://github.com/PDFCraftTool/pdfcraft",
     "license": "AGPL-3.0",
-    "url": "https://github.com/PDFCraftTool/pdfcraft/releases/download/v2026.12.23-94489b0/PDFCraft-Windows-x64-Portable.zip",
-    "hash": "a5d9b3a5b752819121da5ebc8bdf7e9f56377e6d00a95ac6ecd6d6d137236c9d",
+    "url": "https://github.com/PDFCraftTool/pdfcraft/releases/download/v2026.12.23-702960e/PDFCraft-Windows-x64-Portable.zip",
+    "hash": "54f0e8af7b9ca65cbc253ef571e629487ddc2ca99e141e1ab5faec555251b130",
     "bin": "PDFCraft-Portable.exe",
     "shortcuts": [
         [

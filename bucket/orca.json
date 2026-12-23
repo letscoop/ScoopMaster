@@ -1,12 +1,12 @@
 {
-    "version": "1.4.319",
-    "description": "Orca is the ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription.",
-    "homepage": "https://onOrca.dev",
+    "version": "1.4.320",
+    "description": "Orca - an AI-native desktop IDE that turns natural language into full-stack applications. Build, run, and ship apps with an agentic interface.",
+    "homepage": "https://github.com/stablyai/orca",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/stablyai/orca/releases/download/v1.4.319/orca-windows-setup.exe#/dl.7z",
-            "hash": "a372fca8ba0885e0924b8f317ec6be43cefffc4b1b1f6884311f103360433187"
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.320/orca-windows-setup.exe#/dl.7z",
+            "hash": "69a4555a8378e3efa8a2e4c6afdf79b1e78ea5e1a501fffff5878a7d469a1575"
         }
     },
     "pre_install": [
@@ -14,8 +14,9 @@
         "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
     ],
     "bin": [
+        "Orca.exe",
         [
-            "resources\\bin\\orca.cmd",
+            "resources\\bin\\orca.exe",
             "orca"
         ]
     ],
@@ -31,11 +32,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/stablyai/orca/releases/download/v$version/orca-windows-setup.exe#/dl.7z",
-                "hash": {
-                    "url": "https://api.github.com/repos/stablyai/orca/releases/tags/v$version",
-                    "regex": "\\\"name\\\":\\s*\\\"orca-windows-setup\\.exe\\\"[\\s\\S]*?\\\"digest\\\":\\s*\\\"sha256:([a-fA-F0-9]{64})\\\""
-                }
+                "url": "https://github.com/stablyai/orca/releases/download/v$version/orca-windows-setup.exe#/dl.7z"
             }
         }
     }
