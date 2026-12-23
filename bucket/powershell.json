@@ -17,8 +17,6 @@
             "hash": "b0717912547d5ec7c1cf02ab61543fe1034ac6d1e91a4bba96d317cab5b9fe42"
         }
     },
-    "persist_link": "$env:UserProfile\\Documents\\PowerShell",
-    "pre_install": "ensure $persist_dir | Out-Null",
     "bin": "pwsh.exe",
     "shortcuts": [
         [

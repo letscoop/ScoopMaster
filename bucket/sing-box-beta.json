@@ -1,32 +1,48 @@
 {
-    "version": "1.15.0-beta.4",
-    "description": "The universal proxy platform",
+    "version": "1.15.0-beta.5",
+    "description": "The universal proxy platform.",
     "homepage": "https://sing-box.sagernet.org",
-    "license": "GPL-3.0-or-later",
+    "license": {
+        "identifier": "GPLv3 or later",
+        "url": "https://github.com/SagerNet/sing-box/blob/main/LICENSE"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.4/sing-box-1.15.0-beta.4-windows-amd64.zip",
-            "hash": "a0503c39f7a873322f4ecb053a74e18465bbc1fa13a397df2824dd984adea994",
-            "extract_dir": "sing-box-1.15.0-beta.4-windows-amd64"
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.5/sing-box-1.15.0-beta.5-windows-amd64.zip",
+            "extract_dir": "sing-box-1.15.0-beta.5-windows-amd64",
+            "hash": "d89037311b08bd5e0901cca084bd9e613f4b5d30f4289eb1ecc8071170afd9cc"
+        },
+        "32bit": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.5/sing-box-1.15.0-beta.5-windows-386.zip",
+            "extract_dir": "sing-box-1.15.0-beta.5-windows-386",
+            "hash": "71a56856ec87941105b9b430ac34900113cc3ff34cf70f152c86a75301149b3a"
+        },
+        "arm64": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.5/sing-box-1.15.0-beta.5-windows-arm64.zip",
+            "extract_dir": "sing-box-1.15.0-beta.5-windows-arm64",
+            "hash": "f1fc668247974b206aebe830f30d0cb0dbfb03f814cf14fb9a44010f0fd3c298"
         }
     },
-    "bin": [
-        [
-            "sing-box.exe",
-            "sing-box-beta"
-        ]
-    ],
-    "persist": "config.json",
+    "bin": "sing-box.exe",
+    "persist": "config",
     "checkver": {
-        "url": "https://api.github.com/repos/SagerNet/sing-box/releases",
-        "jsonpath": "$.[?(@.prerelease==true)].tag_name",
-        "regex": "v([-\\d.\\w]+)"
+        "github": "https://api.github.com/repos/SagerNet/sing-box/releases",
+        "jp": "$[*].tag_name",
+        "regex": "v(([\\d.]+)-([\\w.]+))"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/SagerNet/sing-box/releases/download/v$version/sing-box-$version-windows-amd64.zip",
                 "extract_dir": "sing-box-$version-windows-amd64"
+            },
+            "32bit": {
+                "url": "https://github.com/SagerNet/sing-box/releases/download/v$version/sing-box-$version-windows-386.zip",
+                "extract_dir": "sing-box-$version-windows-386"
+            },
+            "arm64": {
+                "url": "https://github.com/SagerNet/sing-box/releases/download/v$version/sing-box-$version-windows-arm64.zip",
+                "extract_dir": "sing-box-$version-windows-arm64"
             }
         }
     }
