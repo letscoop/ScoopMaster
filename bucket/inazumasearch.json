@@ -1,13 +1,13 @@
 {
-    "version": "1.4.3",
+    "version": "1.4.4",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/inazumaapps/inazumasearch/releases/download/v1.4.3/InazumaSearch-1.4.3-Portable-x64.zip",
-            "hash": "fe5d0619611c9b6bb947f6f58b59b3933b779637677d2985897e7876bfc3d312"
+            "url": "https://github.com/inazumaapps/inazumasearch/releases/download/v1.4.4/InazumaSearch-1.4.4-Portable-x64.zip",
+            "hash": "f5aad12a0e51175bafaf4d1c45084961b394d48251255484e430db05dd119473"
         },
         "32bit": {
-            "url": "https://github.com/inazumaapps/inazumasearch/releases/download/v1.4.3/InazumaSearch-1.4.3-Portable-x86.zip",
-            "hash": "8603e066e2b1b779de5c0d2d3e47a5f64f62b630b727eb5811dee56b03eebfed"
+            "url": "https://github.com/inazumaapps/inazumasearch/releases/download/v1.4.4/InazumaSearch-1.4.4-Portable-x86.zip",
+            "hash": "b55ebc4a913b16acd017089626c71207ebeeeed953122c0a4c8c2577a1dc26cf"
         }
     },
     "homepage": "https://inazumaapps.info/inazumasearch/",
