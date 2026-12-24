@@ -1,25 +1,25 @@
 {
-  "version": "6.3",
-  "description": "Scoop Super Search, instantaneous results, UTF-8 and regex compatible. The fastest search engine for Scoop.",
-  "homepage": "https://github.com/Virakal/ss",
-  "license": "GPL-3.0-only",
-  "notes": [
-    "Type ss -h before using it for the first time to learn how it works.",
-    "Visit https://github.com/Virakal/ss for more information."
-  ],
-  "url": "https://github.com/Virakal/ss/releases/download/6.3/ss-v6.3.7z",
-  "hash": "4ed0dc4b607444cb6d0f5bbd90b22f26a9a40a36e9440f72bd1eff2a6fccbc0b",
-  "depends": ["7zip", "aria2"],
-  "bin": "ss.ps1",
-  "pre_install": [
-    "Move-Item \"$dir/ss/*\" $dir -Force",
-    "Remove-Item \"$dir/ss\" -Recurse -Force"
-  ],
-  "checkver": {
-    "github": "https://api.github.com/repos/Virakal/ss",
-    "regex": "v([\\d\\.\\-]+)\\.7z"
-  },
-  "autoupdate": {
-    "url": "https://github.com/Virakal/ss/releases/download/$version/ss-v$version.7z"
-  }
+    "version": "6.3",
+    "description": "Scoop Super Search, instantaneous results, UTF-8 and regex compatible. The fastest search engine for Scoop.",
+    "homepage": "https://github.com/Virakal/ss",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "Type ss -h before using it for the first time to learn how it works.",
+        "Visit https://github.com/Virakal/ss for more information."
+    ],
+    "url": "https://github.com/Virakal/ss/releases/download/6.3/ss-v6.3.7z",
+    "hash": "4ed0dc4b607444cb6d0f5bbd90b22f26a9a40a36e9440f72bd1eff2a6fccbc0b",
+    "depends": [
+        "7zip",
+        "aria2"
+    ],
+    "bin": "ss.ps1",
+    "pre_install": [
+        "Move-Item \"$dir/ss/*\" $dir -Force",
+        "Remove-Item \"$dir/ss\" -Recurse -Force"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/Virakal/ss/releases/download/$version/ss-v$version.7z"
+    }
 }
