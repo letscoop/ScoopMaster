@@ -1,51 +1,62 @@
 {
-  "version": "5.5.3.0",
-  "description": "A unlimited speed multifunctional remote control software",
-  "homepage": "https://www.todesk.com/",
-  "license": {
-    "identifier": "Proprietary",
-    "url": "https://www.todesk.com/licence.html"
-  },
-  "architecture": {
-    "64bit": {
-      "url": "https://update.todesk.com/irrigation/ToDesk_Setup_5.5.3.0_x64.exe#/dl.7z",
-      "hash": "6169ad702598b1418835d8bb2f927cc01b924da03d6fdaaad8ca7ba70157177e",
-      "installer": {
-        "script": "Expand-7ZipArchive \"$dir\\app64.7z\" \"$dir\" -Removal"
-      }
-    }
-  },
-  "pre_install": [
-    "if (!(Test-Path \"$persist_dir\\config.ini\")) {",
-    "    New-Item -Force -Path \"$persist_dir\\config.ini\" -ItemType File -Value \"[ConfigInfo]`nautoStart=0\" | Out-Null",
-    "}"
-  ],
-  "post_install": "Remove-Item -Path \"$dir\\`$PLUGINSDIR\",\"$dir\\app*.7z\",\"$dir\\uninst.exe\" -Force -Recurse",
-  "shortcuts": [
-    [
-      "ToDesk.exe",
-      "ToDesk"
-    ]
-  ],
-  "persist": [
-    "Logs",
-    "config.ini"
-  ],
-  "pre_uninstall": [
-    "if ($cmd -eq 'uninstall') {",
-    "    # -RunAs 在已经提权时不会再弹 UAC",
-    "    Invoke-ExternalCommand -FilePath sc.exe -ArgumentList @('delete', 'ToDesk_Service') -Quiet -RunAs",
-    "}"
-  ],
-  "checkver": {
-    "url": "https://www.todesk.com/download.html",
-    "regex": "win_link_gray:\"[^\"]*ToDesk_([\\d.]+)\\.exe\""
-  },
-  "autoupdate": {
+    "version": "5.5.3.0",
+    "description": "用于远程控制计算机、提供远程支持和传输文件。",
+    "homepage": "https://www.todesk.com/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.todesk.com/licence.html"
+    },
     "architecture": {
-      "64bit": {
-        "url": "https://update.todesk.com/irrigation/ToDesk_Setup_$version_x64.exe#/dl.7z"
-      }
-    }
-  }
+        "32bit": {
+            "url": "https://dl.todesk.com/windows/ToDesk_Setup.exe#/dl.7z",
+            "hash": "a7d868210e6568619c508f87419ceef360be2891c659d73a0bbe24c939424771"
+        },
+        "64bit": {
+            "url": "https://dl.todesk.com/windows/ToDesk_Setup.exe#/dl.7z",
+            "hash": "a7d868210e6568619c508f87419ceef360be2891c659d73a0bbe24c939424771"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\config.ini\")) {",
+        "    New-Item -Force -Path \"$persist_dir\\config.ini\" -ItemType File -Value \"[ConfigInfo]\" | Out-Null",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "$package_archive = if ($architecture -eq '64bit') { 'app64.7z' } else { 'app32.7z' }",
+            "Expand-7zipArchive -Path \"$dir\\$package_archive\" -DestinationPath \"$dir\"",
+            "Remove-Item -Path \"$dir\\`$PLUGINSDIR\", \"$dir\\app*.7z\", \"$dir\\uninst.exe\" -Force -Recurse"
+        ]
+    },
+    "shortcuts": [
+        [
+            "ToDesk.exe",
+            "ToDesk"
+        ]
+    ],
+    "persist": [
+        "Logs",
+        "config.ini"
+    ],
+    "checkver": {
+        "url": "https://update.todesk.com/windows/uplog.html",
+        "regex": ">([\\d.]+)</div>"
+    },
+    "autoupdate": {
+        "architecture": {
+            "32bit": {
+                "url": "https://dl.todesk.com/windows/ToDesk_Setup.exe#/dl.7z"
+            },
+            "64bit": {
+                "url": "https://dl.todesk.com/windows/ToDesk_Setup.exe#/dl.7z"
+            }
+        }
+    },
+    "notes": [
+        "配置和日志会保存在 Scoop 持久目录中，更新和卸载时会保留。",
+        "ToDesk 官方说明客户端正常运行需要管理员权限；Scoop 安装不会自动提权。若启动遇到权限问题，请尝试以管理员身份运行。",
+        "为避免应用内更新绕过 Scoop 管理，建议关闭 ToDesk 自动更新，并通过 scoop update todesk 更新。",
+        "The upstream agreement limits the Personal Edition to noncommercial use on personally owned devices. Commercial use or use on devices owned by an organization requires an appropriately licensed paid edition.",
+        "The upstream agreement restricts use through unauthorized third-party compatible software. This manifest fetches and unpacks the official signed release, but ToDesk has not confirmed whether Scoop package management is an authorized integration."
+    ]
 }
