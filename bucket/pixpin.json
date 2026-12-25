@@ -1,23 +1,34 @@
 {
     "version": "3.7.4.8",
-    "description": "A powerful and easy-to-use screenshot, pinning, OCR, and screen recording tool.",
+    "description": "强大且免费的截图贴图工具。",
     "homepage": "https://pixpin.cn/",
-    "license": "Proprietary",
-    "url": "https://download.pixpinapp.com/PixPin_win_3.7.4.8.exe",
-    "hash": "5bcee84ea53835ec0bf7e7a7f03275b451802ac898ef1a9561d005afc2bb7e47",
-    "innosetup": true,
-    "bin": "PixPin.exe",
+    "license": {
+        "identifier": "Unknown",
+        "url": "https://pixpin.cn/docs/policy/tos_zh_CN.html"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://down.pixpin.cn/PixPin_win_3.7.4.8.zip",
+            "hash": "8b7dc241811cc79013dc0802571fc016b8a151c81a90c7990a3cf2696344a67a"
+        }
+    },
+    "extract_dir": "PixPin",
     "shortcuts": [
         [
             "PixPin.exe",
             "PixPin"
         ]
     ],
+    "persist": [
+        "History",
+        "Data",
+        "Config"
+    ],
     "checkver": {
-        "url": "https://pixpin.cn/changelog/summary/",
-        "regex": "([\\d.]+)"
+        "url": "https://pixpin.cn/download/",
+        "regex": "PixPin_win_([\\d.]+)\\.zip"
     },
     "autoupdate": {
-        "url": "https://download.pixpinapp.com/PixPin_win_$version.exe"
+        "url": "https://down.pixpin.cn/PixPin_win_$version.zip"
     }
 }

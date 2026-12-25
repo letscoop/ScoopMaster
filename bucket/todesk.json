@@ -4,13 +4,16 @@
     "version": "5.5.3.0",
     "license": "Proprietary",
     "url": "https://dl.todesk.com/irrigation/ToDesk_5.5.3.0.exe#/dl.7z",
-    "hash": "9e8c8c6544f29e81766bb9aefbf915009cbbdc43e00a38a1671803ad2d37cfaf",
+    "hash": "1978a8b4205d25076339452276d5b6ee5e7b9fad212968635fb84b80fadc8850",
     "pre_install": [
         "if (!(Test-Path \"$persist_dir\\config.ini\")) {",
-        "    New-Item -Force -Path \"$persist_dir\\config.ini\" -ItemType File -Value \"[ConfigInfo]`nautoStart=0\" | Out-Null",
+        "    New-Item -Force -Path \"$persist_dir\\config.ini\" -ItemType File -Value \"[ConfigInfo]`nautoStart=0`nautoupdate=0\" | Out-Null",
         "}"
     ],
-    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\",\"$dir\\uninst.exe\" -Force -Recurse",
+    "installer": {
+        "script": "Expand-7zipArchive -Path \"$dir\\app64.7z\" -DestinationPath $dir"
+    },
+    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\",\"$dir\\uninst.exe\", \"$dir\\app32.7z\", \"$dir\\app64.7z\" -Force -Recurse",
     "shortcuts": [
         [
             "ToDesk.exe",

@@ -1,14 +1,14 @@
 {
     "architecture": {
         "64bit": {
-            "url": "https://github.com/christiankakesa/kitnix/releases/download/v0.6.8/kx-v0.6.8-windows-amd64.zip",
-            "hash": "6eebe0bc0deb8a4fb61a1adfdbb371e9e6b80c22b237eba48077a2d19fb715ff",
-            "extract_dir": "kx-v0.6.8-windows-amd64"
+            "url": "https://github.com/christiankakesa/kitnix/releases/download/v0.6.9/kx-v0.6.9-windows-amd64.zip",
+            "hash": "0b291836a12eadef699fd05b6717f6b6e84ba2bd049be401cdbfe503159c8680",
+            "extract_dir": "kx-v0.6.9-windows-amd64"
         },
         "arm64": {
-            "url": "https://github.com/christiankakesa/kitnix/releases/download/v0.6.8/kx-v0.6.8-windows-arm64.zip",
-            "hash": "7078a59f860ac060ddebede0c115f077a49b92ecb6256ea61261e70a700439fc",
-            "extract_dir": "kx-v0.6.8-windows-arm64"
+            "url": "https://github.com/christiankakesa/kitnix/releases/download/v0.6.9/kx-v0.6.9-windows-arm64.zip",
+            "hash": "5a454b20f44829350398057bc3f6f2ee21a70225821d70050bd34ba838af9df4",
+            "extract_dir": "kx-v0.6.9-windows-arm64"
         }
     },
     "autoupdate": {
@@ -33,5 +33,5 @@
     "description": "Local tools for AI coding agents, with bounded output and stable exit codes",
     "homepage": "https://github.com/christiankakesa/kitnix",
     "license": "Apache-2.0",
-    "version": "0.6.8"
+    "version": "0.6.9"
 }
