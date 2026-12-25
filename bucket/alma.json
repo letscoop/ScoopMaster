@@ -1,25 +1,38 @@
 {
-    "version": "0.4.3052",
-    "description": "Elegant AI Provider Orchestration",
-    "homepage": "https://alma.now/",
+    "version": "0.4.3062",
+    "description": "A powerful harness of its own, and the best herdr GUI.",
+    "homepage": "https://alma.now",
     "license": "Proprietary",
+    "notes": "Please manually disable Alma's auto-update feature in the settings to prevent the updater from installing the program in unintended locations.",
+    "suggest": {
+        "herdr": "herdr"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.3052/alma-0.4.3052-win-x64.exe#/dl.7z",
-            "hash": "b8851cde1e09c2b9ef04967d4122776358bc9d878e3eb88b5557085bc5d0197d",
-            "installer": {
-                "script": [
-                    "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-                    "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse"
-                ]
-            }
+            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.3062/alma-0.4.3062-win-x64.exe#/dl.7z",
+            "hash": "sha512:655213c120d2254fe5bf25865ee01a9b0cb91e3858c470fe0319a8ef74d7008fead5910c6cbd4403968635bac02c0c29fccd7168b974abb3a28e35c79f96b870"
         }
     },
+    "pre_install": [
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse",
+        "if (!(Test-Path \"$persist_dir\\ui-prefs.json\")) { New-Item \"$dir\\ui-prefs.json\" | Out-Null }"
+    ],
+    "bin": "Alma.exe",
     "shortcuts": [
         [
             "Alma.exe",
             "Alma"
         ]
+    ],
+    "env_set": {
+        "ALMA_DATA_DIR": "$dir\\data",
+        "ALMA_PLUGINS_DIR": "$dir\\plugins",
+        "ALMA_NATIVE_PREFS": "$dir\\ui-prefs.json"
+    },
+    "persist": [
+        "data",
+        "plugins",
+        "ui-prefs.json"
     ],
     "checkver": {
         "github": "https://github.com/yetone/alma-releases"
@@ -29,6 +42,10 @@
             "64bit": {
                 "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.exe#/dl.7z"
             }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?s)$basename.*?sha512: $base64"
         }
     }
 }

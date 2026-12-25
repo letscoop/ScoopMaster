@@ -1,25 +1,50 @@
 {
-    "version": "1.0.0.2",
+    "version": "20261225-ae88046",
     "description": "Emulator for arcade games and select consoles",
     "homepage": "https://github.com/finalburnneo/FBNeo",
-    "license": "https://github.com/finalburnneo/FBNeo/blob/master/src/license.txt",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://github.com/finalburnneo/FBNeo/blob/master/src/license.txt"
+    },
     "notes": [
-        "",
-        "Some users will get an error message when they start the emulator because the default renderer is using Direct3D 7.",
-        "",
-        "To change the renderer, go to Video > Select blitter.",
-        ""
+        "Nightly 'latest' build, updated by Excavator. ROMs, config, savestates and other data folders are persisted across updates.",
+        "Close FBNeo before updating so its files are not locked."
     ],
-    "url": "https://github.com/finalburnneo/FBNeo/releases/download/v1.0.0.2/fbneo.zip",
-    "hash": "9d09d210b007745c91143df61da46190d60a344b192ad79e3b6bc1f1140e0ec1",
-    "extract_dir": "fbneo",
-    "bin": "fbneo.exe",
-    "shortcuts": [
-        [
-            "fbneo.exe",
-            "FinalBurn Neo"
-        ]
-    ],
+    "architecture": {
+        "32bit": {
+            "url": "https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-x86_32.zip",
+            "hash": "1989703055e5d6baa55985aecee6477e0ff1eff753ac80b795c125e3b28837ff",
+            "bin": "fbneo.exe",
+            "shortcuts": [
+                [
+                    "fbneo.exe",
+                    "FinalBurn Neo"
+                ]
+            ]
+        },
+        "64bit": {
+            "url": "https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-x86_64.zip",
+            "hash": "da78bd784c79b8fa3a922462241dea71278634401f804dba4758b77ce0ab1e4f",
+            "bin": "fbneo64.exe",
+            "shortcuts": [
+                [
+                    "fbneo64.exe",
+                    "FinalBurn Neo"
+                ]
+            ]
+        },
+        "arm64": {
+            "url": "https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-arm64.zip",
+            "hash": "9313341f0c328cee8f4fa524fc7072676ac0727e6a4476d91745393a99983c23",
+            "bin": "fbneoarm64.exe",
+            "shortcuts": [
+                [
+                    "fbneoarm64.exe",
+                    "FinalBurn Neo"
+                ]
+            ]
+        }
+    },
     "persist": [
         "avi",
         "config",
@@ -30,8 +55,28 @@
         "screenshots",
         "support"
     ],
-    "checkver": "github",
+    "checkver": {
+        "script": [
+            "$headers = @{}",
+            "if ($env:GITHUB_TOKEN) { $headers.Authorization = \"Bearer $env:GITHUB_TOKEN\" }",
+            "$rel = Invoke-RestMethod -Uri 'https://api.github.com/repos/finalburnneo/FBNeo/releases/latest' -Headers $headers",
+            "$date = ([datetime]$rel.published_at).ToString('yyyyMMdd')",
+            "$commit = $rel.target_commitish.Substring(0, 7)",
+            "Write-Output \"$date-$commit\""
+        ],
+        "regex": "(?<version>\\d{8}-[a-fA-F0-9]{7})"
+    },
     "autoupdate": {
-        "url": "https://github.com/finalburnneo/FBNeo/releases/download/v$version/fbneo.zip"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-x86_64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-x86_32.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-arm64.zip"
+            }
+        }
     }
 }
