@@ -1,17 +1,17 @@
 {
-    "version": "0.31.2",
+    "version": "0.32.0",
     "description": "Simple, free and efficient ad-blocker and privacy guard for Windows, macOS and Linux ",
     "homepage": "https://zenprivacy.net/",
     "license": "MIT",
     "notes": "",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_amd64_noselfupdate.zip",
-            "hash": "9fc54afdbcaa24755fee10289bc833e6374292ec0c792be746ce0401c8f61407"
+            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.32.0/Zen_windows_amd64_noselfupdate.zip",
+            "hash": "45e1223089e4f034f1b23e773fa95e947ba7d3c00673cc2f6e7940f739ec2c3f"
         },
         "arm64": {
-            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_arm64_noselfupdate.zip",
-            "hash": "534c06d1be8db4e5485f802bbc96a320f50658313758f734ee8bdcd94559b0c2"
+            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.32.0/Zen_windows_arm64_noselfupdate.zip",
+            "hash": "ae4e2cf33ba268ffb807e90b89cfde04cf8f360c40ca00e194695e01e0918a09"
         }
     },
     "bin": "Zen.exe",
