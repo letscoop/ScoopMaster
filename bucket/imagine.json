@@ -1,18 +1,16 @@
 {
-    "version": "2.8.4-20261226-c905be9",
-    "description": "Fast, compact image and animation viewer. Can be used as a standalone application or integrated as a Total Commander Lister plugin.",
+    "version": "2.8.4",
+    "description": "(1MB Tiny) Freeware Image & Animation Viewer for Windows",
     "homepage": "https://www.nyam.pe.kr/dev/imagine/",
     "license": {
         "identifier": "Freeware",
         "url": "https://www.nyam.pe.kr/dev/imagine/#license"
     },
-    "suggest": {
-        "Total Commander Plugin Host": "extras/totalcommander"
-    },
+    "pre_install": "if (!(Test-Path \"$persist_dir\\Imagine.ini\")) { New-Item \"$dir\\Imagine.ini\" | Out-Null }",
     "architecture": {
         "64bit": {
-            "url": "https://raw.githubusercontent.com/nyam1003/imagine/c905be97fac69524735f4e4a07c3c765ce66b33a/x64/Imagine_2.8.4_x64_Unicode_Full.zip",
-            "hash": "bd4248b282e5210c0e65ef240fcb9e3f8f9d448423bbc98b90d7479e92049787",
+            "url": "https://www.nyam.pe.kr/dev/imagine/download.php?arch=x64&unicode=1&full=0&setup=0&version=2.8.4#/dl.zip",
+            "hash": "0235b0b2f9c1c9ae764a8372be68f3ec9787862687739eb97a5171f8893ea178",
             "bin": [
                 "Imagine64.exe",
                 [
@@ -28,8 +26,8 @@
             ]
         },
         "32bit": {
-            "url": "https://raw.githubusercontent.com/nyam1003/imagine/c905be97fac69524735f4e4a07c3c765ce66b33a/Imagine_2.8.4_Unicode_Full.zip",
-            "hash": "8cd93314037ffb6345ff4a5272e1c5ee0f0c2503154837e2304506c8386e1314",
+            "url": "https://www.nyam.pe.kr/dev/imagine/download.php?arch=x86&unicode=1&full=0&setup=0&version=2.8.4#/dl.zip",
+            "hash": "2f5f14ce234a37924feb9a71170bd46f154ebd563a738a2ef883a6ae93a7b560",
             "bin": "Imagine.exe",
             "shortcuts": [
                 [
@@ -39,8 +37,8 @@
             ]
         },
         "arm64": {
-            "url": "https://raw.githubusercontent.com/nyam1003/imagine/c905be97fac69524735f4e4a07c3c765ce66b33a/arm64/Imagine_2.8.4_arm64_Unicode_Full.zip",
-            "hash": "3728979170d430687c09da0561d6a4c9782448302df52eb587c6b293a26e9e99",
+            "url": "https://www.nyam.pe.kr/dev/imagine/download.php?arch=arm64&unicode=1&full=0&setup=0&version=2.8.4#/dl.zip",
+            "hash": "9caf2c1911a82c9a7514d189fbb496549501dc96c6eb81920460159bbae06876",
             "bin": [
                 "ImagineA64.exe",
                 [
@@ -56,53 +54,22 @@
             ]
         }
     },
-    "pre_install": [
-        "if (!(Test-Path \"$persist_dir\\Imagine.ini\")) { New-Item \"$persist_dir\\Imagine.ini\" -Force | Out-Null }",
-        "",
-        "$tc_procs = Get-Process -Name \"totalcmd\", \"totalcmd64\" -ErrorAction SilentlyContinue",
-        "if ($tc_procs) {",
-        "    Write-Host \"[Error] Total Commander is currently running!\" -ForegroundColor Red",
-        "    Write-Host \"Installation aborted to protect directory structure. Please close Total Commander and try again.\" -ForegroundColor Yellow",
-        "    exit 1",
-        "}"
-    ],
-    "installer": {
-        "script": [
-            "$TCDir = $(appdir totalcommander $global)",
-            "",
-            "if ($TCDir -and (Test-Path \"$TCDir\\current\")) {",
-            "    Write-Host \"Found Total Commander, integrating plugin...\" -ForegroundColor Cyan",
-            "    ",
-            "    $PluginDir = \"$TCDir\\current\\plugins\\Wlx\\Imagine\"",
-            "    if (!(Test-Path \"$PluginDir\")) { New-Item \"$PluginDir\" -ItemType Directory -Force | Out-Null }",
-            "    ",
-            "    Copy-Item \"$dir\\*\" \"$PluginDir\" -Recurse -Force -Exclude \"Imagine.ini\", \"PlugInst.inf\"",
-            "    Write-Host \"Imagine plugin installed to: $PluginDir\" -ForegroundColor Green",
-            "} else {",
-            "    Write-Host \"Total Commander (Scoop) not found. Installing as standalone application only.\" -ForegroundColor Yellow",
-            "}"
-        ]
-    },
     "persist": [
         "Imagine.ini",
         "PlugInst.inf",
         "Plugin"
     ],
-    "checkver": {
-        "url": "https://api.github.com/repos/nyam1003/imagine/commits/main",
-        "regex": "(?s)\"sha\":\\s*\"(?<sha>[0-9a-f]{7})(?<longsha>[0-9a-f]{33})\".*?\"date\":\\s*\"(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})T.*?\"filename\":\\s*\"Imagine_(?<version>[\\d.]+)_Unicode_Full\\.zip\"",
-        "replace": "${version}-${year}${month}${day}-${sha}"
-    },
+    "checkver": "v(\\d[\\d.]+)",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://raw.githubusercontent.com/nyam1003/imagine/$matchSha$matchLongsha/x64/Imagine_$matchVersion_x64_Unicode_Full.zip"
+                "url": "https://www.nyam.pe.kr/dev/imagine/download.php?arch=x64&unicode=1&full=0&setup=0&version=$version#/dl.zip"
             },
             "32bit": {
-                "url": "https://raw.githubusercontent.com/nyam1003/imagine/$matchSha$matchLongsha/Imagine_$matchVersion_Unicode_Full.zip"
+                "url": "https://www.nyam.pe.kr/dev/imagine/download.php?arch=x86&unicode=1&full=0&setup=0&version=$version#/dl.zip"
             },
             "arm64": {
-                "url": "https://raw.githubusercontent.com/nyam1003/imagine/$matchSha$matchLongsha/arm64/Imagine_$matchVersion_arm64_Unicode_Full.zip"
+                "url": "https://www.nyam.pe.kr/dev/imagine/download.php?arch=arm64&unicode=1&full=0&setup=0&version=$version#/dl.zip"
             }
         }
     }

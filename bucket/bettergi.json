@@ -1,8 +1,9 @@
 {
     "version": "0.69.0",
-    "description": "更好的原神：基于计算机视觉技术的《原神》自动化辅助工具，支持自动拾取、自动剧情、自动钓鱼、自动伐木、自动刷本等功能。",
-    "homepage": "https://github.com/babalae/better-genshin-impact",
+    "description": "Automation tool for Genshin Impact that adds auto pickup, auto fishing, auto dialogue and similar helpers using computer vision.",
+    "homepage": "https://bettergi.com",
     "license": "GPL-3.0-only",
+    "notes": "Requires the .NET 8 Desktop Runtime: https://dotnet.microsoft.com/download/dotnet/8.0",
     "architecture": {
         "64bit": {
             "url": "https://github.com/babalae/better-genshin-impact/releases/download/0.69.0/BetterGI_v0.69.0.7z",
@@ -10,6 +11,7 @@
         }
     },
     "extract_dir": "BetterGI",
+    "post_install": "Remove-Item \"$dir\\BetterGI.update.exe\" -Force -ErrorAction SilentlyContinue",
     "shortcuts": [
         [
             "BetterGI.exe",
@@ -18,12 +20,7 @@
     ],
     "persist": [
         "User",
-        "Plugins",
-        "log\\screenshot"
-    ],
-    "notes": [
-        "BetterGI 为便携式应用：User（配置、脚本、键鼠录制、插件数据等）、Plugins（已安装插件及可选运行时）与 log\\screenshot（手动截图）由 Scoop persist 保留。",
-        "log 下的运行日志与调试图片、Data（缓存、下载、临时文件、WebView2 数据）以及 Repos（可重新拉取的脚本仓库）不持久化，更新时会被清理。"
+        "log"
     ],
     "checkver": {
         "github": "https://github.com/babalae/better-genshin-impact"
@@ -34,6 +31,5 @@
                 "url": "https://github.com/babalae/better-genshin-impact/releases/download/$version/BetterGI_v$version.7z"
             }
         }
-    },
-    "pre_install": "New-Item -ItemType Directory -Force \"$dir\\log\" | Out-Null; if (!(Test-Path \"$persist_dir\\log\\screenshot\") -and !(Test-Path \"$dir\\log\\screenshot\")) { New-Item -ItemType Directory -Force \"$dir\\log\\screenshot\" | Out-Null }"
+    }
 }

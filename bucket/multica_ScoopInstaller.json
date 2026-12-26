@@ -1,54 +1,54 @@
 {
-    "version": "0.17.3",
-    "description": "Project management for human + agent teams",
-    "homepage": "https://multica.ai",
-    "license": {
-        "identifier": "Apache-2.0",
-        "url": "https://github.com/multica-ai/multica/blob/main/LICENSE"
+  "version": "0.17.3",
+  "description": "Project management for human + agent teams",
+  "homepage": "https://multica.ai",
+  "license": {
+    "identifier": "Apache-2.0",
+    "url": "https://github.com/multica-ai/multica/blob/main/LICENSE"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/multica-ai/multica/releases/download/v0.17.3/multica-desktop-0.17.3-windows-x64.exe#/dl.7z",
+      "hash": "sha512:de0bbeff6bad45d29cc5fb304e86c43f51054c23f508a8f75883699374b02f856b003aa9c5faafddac44e61a1128570b54784cfadd2383748055e34291e221ae",
+      "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
+      ]
     },
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/multica-ai/multica/releases/download/v0.17.3/multica-desktop-0.17.3-windows-x64.exe#/dl.7z",
-            "hash": "sha512:de0bbeff6bad45d29cc5fb304e86c43f51054c23f508a8f75883699374b02f856b003aa9c5faafddac44e61a1128570b54784cfadd2383748055e34291e221ae",
-            "pre_install": [
-                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-                "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
-            ]
-        },
-        "arm64": {
-            "url": "https://github.com/multica-ai/multica/releases/download/v0.17.3/multica-desktop-0.17.3-windows-arm64.exe#/dl.7z",
-            "hash": "sha512:004ed42a879fc7ca113d4091da6ab5a4ea2e197492931c3ad58386266dd5ff830bcf10ed4ed8b142db9fdb6d0b1d7e54847cceb9976f0adce1ad59c0e512b163",
-            "pre_install": [
-                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\"",
-                "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
-            ]
-        }
-    },
-    "shortcuts": [
-        [
-            "Multica.exe",
-            "Multica"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/multica-ai/multica"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/multica-ai/multica/releases/download/v$version/multica-desktop-$version-windows-x64.exe#/dl.7z",
-                "hash": {
-                    "url": "$baseurl/latest.yml",
-                    "regex": "sha512:\\s*$base64"
-                }
-            },
-            "arm64": {
-                "url": "https://github.com/multica-ai/multica/releases/download/v$version/multica-desktop-$version-windows-arm64.exe#/dl.7z",
-                "hash": {
-                    "url": "$baseurl/latest-arm64.yml",
-                    "regex": "sha512:\\s*$base64"
-                }
-            }
-        }
+    "arm64": {
+      "url": "https://github.com/multica-ai/multica/releases/download/v0.17.3/multica-desktop-0.17.3-windows-arm64.exe#/dl.7z",
+      "hash": "sha512:004ed42a879fc7ca113d4091da6ab5a4ea2e197492931c3ad58386266dd5ff830bcf10ed4ed8b142db9fdb6d0b1d7e54847cceb9976f0adce1ad59c0e512b163",
+      "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\*.nsi\" -Recurse"
+      ]
     }
+  },
+  "shortcuts": [
+    [
+      "Multica.exe",
+      "Multica"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/multica-ai/multica"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/multica-ai/multica/releases/download/v$version/multica-desktop-$version-windows-x64.exe#/dl.7z",
+        "hash": {
+          "url": "$baseurl/latest.yml",
+          "regex": "sha512:\\s*$base64"
+        }
+      },
+      "arm64": {
+        "url": "https://github.com/multica-ai/multica/releases/download/v$version/multica-desktop-$version-windows-arm64.exe#/dl.7z",
+        "hash": {
+          "url": "$baseurl/latest-arm64.yml",
+          "regex": "sha512:\\s*$base64"
+        }
+      }
+    }
+  }
 }
