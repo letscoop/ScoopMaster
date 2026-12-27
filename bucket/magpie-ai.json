@@ -1,13 +1,33 @@
 {
+    "version": "0.1.7829",
+    "description": "Unified model, provider, and gateway manager for AI coding agents.",
+    "homepage": "https://usemagpie.ai",
+    "license": "MIT",
     "architecture": {
         "64bit": {
-            "hash": "9893e28b789a6530d5d30d0736b7b30d179360f3b32a7b5ce23d48c7534fc9a3",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7799/magpie-windows-amd64.exe#/magpie.exe"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7829/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "a7cfdace6303ddbe95862c21c02060e04de264c99ca7bbf3e59f52f257a01586"
         },
         "arm64": {
-            "hash": "7a5c7f4e08fd119d1671d3a6f0e515164b081540ff6de6d657c7585e0cf56e11",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7799/magpie-windows-arm64.exe#/magpie.exe"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7829/magpie-windows-arm64.exe#/magpie.exe",
+            "hash": "b204d9358840baace70478aaaf359d0cc2972d4ce2bffc6db57bf46ac6fcbe97"
         }
+    },
+    "pre_install": [
+        "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
+        "    ensure \"$dir\\data\" | Out-Null",
+        "    @{ noAutoUpdate = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "magpie.exe",
+            "Magpie"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "github": "https://github.com/yetone/magpie-releases"
     },
     "autoupdate": {
         "architecture": {
@@ -21,28 +41,5 @@
         "hash": {
             "url": "$baseurl/SHA256SUMS"
         }
-    },
-    "bin": "magpie.exe",
-    "checkver": {
-        "jsonpath": "$.version",
-        "url": "https://usemagpie.ai/api/latest?channel=latest"
-    },
-    "description": "Unified model, provider, and gateway manager for AI coding agents.",
-    "homepage": "https://usemagpie.ai",
-    "license": "MIT",
-    "notes": "Installation logic is synced from ScoopInstaller/Extras; version tracks Magpie latest releases.",
-    "persist": "data",
-    "pre_install": [
-        "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
-        "    ensure \"$dir\\data\" | Out-Null",
-        "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true; updateChannel = 'stable' } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
-        "}"
-    ],
-    "shortcuts": [
-        [
-            "magpie.exe",
-            "Magpie AI"
-        ]
-    ],
-    "version": "0.1.7799"
+    }
 }

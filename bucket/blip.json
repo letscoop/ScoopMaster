@@ -1,26 +1,26 @@
 {
-    "version": "0.11.0",
-    "description": "A lightweight, native internet speed test TUI and CLI written in Rust",
-    "homepage": "https://picogeeks.com/tools/blip/",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/picogeeks/blip/releases/download/v0.11.0/blip-windows-x86_64.exe#/blip.exe",
-            "hash": "23b779f70a04dc036c94935d0f6a2341450411cdef76aa36a3e102594f863888"
-        }
-    },
-    "bin": "blip.exe",
-    "checkver": {
-        "github": "https://github.com/picogeeks/blip"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/picogeeks/blip/releases/download/v$version/blip-windows-x86_64.exe#/blip.exe"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS"
-        }
+  "version": "0.11.0",
+  "description": "A lightweight, native internet speed test TUI and CLI written in Rust",
+  "homepage": "https://picogeeks.com/tools/blip/",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/picogeeks/blip/releases/download/v0.11.0/blip-windows-x86_64.exe#/blip.exe",
+      "hash": "23b779f70a04dc036c94935d0f6a2341450411cdef76aa36a3e102594f863888"
     }
+  },
+  "bin": "blip.exe",
+  "checkver": {
+    "github": "https://github.com/picogeeks/blip"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/picogeeks/blip/releases/download/v$version/blip-windows-x86_64.exe#/blip.exe"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS"
+    }
+  }
 }
