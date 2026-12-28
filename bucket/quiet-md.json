@@ -1,38 +1,41 @@
 {
-    "version": "0.2.17",
-    "description": "A fast, local-first Markdown notes app and rich-text editor.",
-    "homepage": "https://github.com/s1dashu/quiet-md",
-    "icon": "https://raw.githubusercontent.com/s1dashu/quiet-md/main/assets/branding/app-icon.ico",
+    "version": "0.2.18",
+    "description": "Lightweight, high-performance local Markdown and rich notes app built with Rust and GPUI, with CLI support for AI agents",
+    "homepage": "https://quiet.md",
     "license": "MIT",
+    "notes": [
+        "Portable mode is enabled by default via 'portable.txt'; settings, folder list, logs, caches, and sync sign-in are persisted in '$persist_dir\\data'.",
+        "Your note libraries stay in the folders you choose. Use 'quiet --help' for CLI and AI agent commands."
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.17/quiet-md-0.2.17-windows-x64-setup.exe",
-            "hash": "9cf9203f9a09cf1d0f1964e67123a87b9a42b4a78ca06ef41ee5874a430090c2"
+            "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.18/quiet-md-0.2.18-windows-x64-portable.zip",
+            "hash": "1c2696806bf113f3d0964c942d979ab78be650960469292df3bc048a6be827a2"
         }
     },
-    "pre_install": "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
-    "bin": "quiet_md.exe",
+    "bin": [
+        "quiet.exe",
+        [
+            "quiet_md.exe",
+            "quiet-md"
+        ]
+    ],
     "shortcuts": [
         [
             "quiet_md.exe",
-            "Quiet.md"
+            "Quiet"
         ]
     ],
-    "notes": [
-        "Notes and preferences are stored in the Windows Documents folder under Quiet.md and remain after Scoop updates.",
-        "The current Windows build is unsigned."
-    ],
+    "persist": "data",
     "checkver": {
-        "url": "https://github.com/s1dashu/quiet-md/releases/latest",
-        "regex": "/releases/tag/v([\\d.]+)"
+        "github": "https://github.com/s1dashu/quiet-md"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/s1dashu/quiet-md/releases/download/v$version/quiet-md-$version-windows-x64-setup.exe",
+                "url": "https://github.com/s1dashu/quiet-md/releases/download/v$version/quiet-md-$version-windows-x64-portable.zip",
                 "hash": {
-                    "url": "https://github.com/s1dashu/quiet-md/releases/download/v$version/SHA256SUMS",
-                    "regex": "$sha256\\s+quiet-md-$version-windows-x64-setup\\.exe"
+                    "url": "$url.sha256"
                 }
             }
         }
