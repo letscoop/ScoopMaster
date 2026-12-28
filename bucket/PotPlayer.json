@@ -1,14 +1,14 @@
 {
     "version": "261021",
     "description": "Highly customizable media player",
-    "homepage": "https://potplayer.tv/",
+    "homepage": "https://potplayer.daum.net",
     "license": {
         "identifier": "Freeware",
         "url": "https://potplayer.daum.net/publicRelation"
     },
     "architecture": {
         "64bit": {
-            "url": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup64.exe#/dl.7z",
+            "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup64.exe#/dl.7z",
             "hash": "71374ce7f60136b8e8dd1618f736d37ccbefcc5875feb33650f9f8de0bba87e8",
             "shortcuts": [
                 [
@@ -22,7 +22,7 @@
             ]
         },
         "32bit": {
-            "url": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup.exe#/dl.7z",
+            "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup.exe#/dl.7z",
             "hash": "56152e5cebec391b4c146408bb5d067d5f0c92825ff86719a0fcb2dddee97272",
             "shortcuts": [
                 [
@@ -69,16 +69,16 @@
         "PotPlayerMini64.ini"
     ],
     "checkver": {
-        "url": "https://t1.kakaocdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html",
+        "url": "https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html",
         "regex": "\\[(\\d+)\\]"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup64.exe#/dl.7z"
+                "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup64.exe#/dl.7z"
             },
             "32bit": {
-                "url": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup.exe#/dl.7z"
+                "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup.exe#/dl.7z"
             }
         }
     }

@@ -1,37 +1,36 @@
 {
-    "version": "1.20.6",
-    "description": "Cross-platform Mihomo proxy client with network diagnostics and traffic rules.",
-    "homepage": "https://github.com/appshubcc/Bettbox",
-    "license": "GPL-3.0-only",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-portable.zip",
-            "hash": "0bd1f1e83891fe4d8645726a9c0b57a02a05248099edb1e4bdb34a7775617d4d",
-            "extract_dir": "Bettbox"
-        }
-    },
-    "persist": "portable",
-    "shortcuts": [
-        [
-            "Bettbox.exe",
-            "Bettbox"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/appshubcc/Bettbox",
-        "regex": "^v(?<version>[\\d.]+)$"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-portable.zip",
-                "extract_dir": "Bettbox"
-            }
-        },
-        "hash": {
-            "mode": "json",
-            "url": "https://api.github.com/repos/appshubcc/Bettbox/releases/tags/v$version",
-            "jp": "$.assets[?(@.name == '$basename')].digest"
-        }
-    }
+    "version":  "1.20.6",
+    "description":  "Mihomo GUI client for Windows, macOS, Linux and Android, rebuilt from an early FlClash version.",
+    "homepage":  "https://github.com/appshubcc/Bettbox",
+    "license":  {
+                    "identifier":  "GPL-3.0-only",
+                    "url":  "https://github.com/appshubcc/Bettbox/blob/main/LICENSE"
+                },
+    "notes":  [
+                  "The Mihomo core is bundled in the app folder.",
+                  "TUN mode and system proxy takeover may require running Bettbox as Administrator."
+              ],
+    "architecture":  {
+                         "64bit":  {
+                                       "url":  "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-portable.zip",
+                                       "extract_dir":  "Bettbox",
+                                       "hash":  "0bd1f1e83891fe4d8645726a9c0b57a02a05248099edb1e4bdb34a7775617d4d"
+                                   }
+                     },
+    "bin":  "Bettbox.exe",
+    "shortcuts":  [
+                      [
+                          "Bettbox.exe",
+                          "Bettbox"
+                      ]
+                  ],
+    "checkver":  "github",
+    "autoupdate":  {
+                       "architecture":  {
+                                            "64bit":  {
+                                                          "url":  "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-portable.zip",
+                                                          "extract_dir":  "Bettbox"
+                                                      }
+                                        }
+                   }
 }

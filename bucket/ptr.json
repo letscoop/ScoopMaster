@@ -1,10 +1,10 @@
 {
     "version": "0.15.2",
-    "description": "PowerToys Run plugin manager",
+    "description": "The missing PowerToys Run plugin manager.",
     "homepage": "https://github.com/8LWXpg/ptr",
-    "license": {
-        "identifier": "MIT",
-        "url": "https://github.com/8LWXpg/ptr/blob/master/LICENSE"
+    "license": "MIT",
+    "suggest": {
+        "PowerToys": "extras/powertoys"
     },
     "architecture": {
         "64bit": {
@@ -17,7 +17,14 @@
         }
     },
     "bin": "ptr.exe",
-    "checkver": "github",
+    "notes": [
+        "ptr 需要已安装 PowerToys（含 PowerToys Run）。",
+        "ptr 不是便携版应用：配置文件 `version.toml` 位于 `%LOCALAPPDATA%\\Microsoft\\PowerToys\\PowerToys Run\\Plugins`，其管理的 PowerToys Run 插件也位于该目录。",
+        "普通卸载以及执行 `scoop uninstall ptr --purge` 都不会清理该目录中的配置与插件；如需移除请手动处理。"
+    ],
+    "checkver": {
+        "github": "https://github.com/8LWXpg/ptr"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {

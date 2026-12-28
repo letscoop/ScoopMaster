@@ -1,16 +1,21 @@
 {
-    "version": "0.1.7906",
+    "version": "0.1.7934",
     "description": "Unified model, provider, and gateway manager for AI coding agents.",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
+    "notes": [
+        "Scoop persists data since version 0.1.1067. You may need to move data by yourself.",
+        "Before: '$env:USERPROFILE\\.config\\magpie'",
+        "After : '$persist_dir\\data'"
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7906/magpie-windows-amd64.exe#/magpie.exe",
-            "hash": "35798ac5f6e66dd74a60312d4414a464b71e652d31a7d3e8f579a08718380e76"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7934/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "77f46f968db3530847dbb15e122b28df368035cf0f9a119acec4aa28aa57b086"
         },
         "arm64": {
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7906/magpie-windows-arm64.exe#/magpie.exe",
-            "hash": "7327a5a3ce7ea9c58411101bcd431f8319986ad2f131b2a39cd5e44593575fc7"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7934/magpie-windows-arm64.exe#/magpie.exe",
+            "hash": "12bd95020ce54fae300f624731f45e701dbf230cd6c3b9fa7d049bf3ccfb160b"
         }
     },
     "pre_install": [
