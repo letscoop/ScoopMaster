@@ -6,7 +6,10 @@
     "url": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.42.14/Doubao_installer_2.42.14.exe",
     "hash": "2ee785f59994de68e7692c19dfd2f3e6317c741001c9cf141fb1dbcc30ff4259",
     "installer": {
-        "script": "Expand-7zipArchive -Path \"$dir\\Doubao_installer_$version.exe\" -DestinationPath \"$dir\" -Removal"
+        "script": [
+            "Expand-7zipArchive -Path \"$dir\\Doubao_installer_$version.exe\" -DestinationPath \"$dir\" -Removal",
+            "Get-ChildItem \"$dir\" -File | ForEach-Object { Expand-7zipArchive -Path $_.FullName -DestinationPath \"$dir\" -Removal }"
+        ]
     },
     "shortcuts": [
         [
