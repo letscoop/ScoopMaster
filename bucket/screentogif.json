@@ -4,18 +4,32 @@
     "homepage": "https://www.screentogif.com/",
     "license": "MS-PL",
     "suggest": {
-        "FFmpeg": "ffmpeg"
+        "ffmpeg": "ffmpeg"
     },
     "architecture": {
+        "64bit": {
+            "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.3/ScreenToGif.2.43.3.Portable.x64.zip",
+            "hash": "c948ccac81783dec81416301a8e8618ed157d5f2cf3023dfe2626f0cef2b0a2f"
+        },
         "32bit": {
             "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.3/ScreenToGif.2.43.3.Portable.x86.zip",
             "hash": "b9238a81ed6fefa35b1062c155aafeb4282cd67dfb4d058591177e262626e5f4"
         },
-        "64bit": {
-            "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.3/ScreenToGif.2.43.3.Portable.x64.zip",
-            "hash": "c948ccac81783dec81416301a8e8618ed157d5f2cf3023dfe2626f0cef2b0a2f"
+        "arm64": {
+            "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.3/ScreenToGif.2.43.3.Portable.Arm64.zip",
+            "hash": "71ffd876afa010a5910386a1047a23ae8748909771d72c1f329d6ceaf3d2c4c6"
         }
     },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\Settings.xaml\")) {",
+        "    if (Test-Path \"$env:AppData\\ScreenToGif\\Settings.xaml\") {",
+        "        info \"[Portable Mode]: Copying existing settings file %AppData%\\ScreenToGif\\Settings.xaml...\"",
+        "        Copy-Item \"$env:AppData\\ScreenToGif\\Settings.xaml\" \"$dir\"",
+        "    } else {",
+        "        Set-Content \"$dir\\Settings.xaml\" '<ResourceDictionary></ResourceDictionary>' -Encoding ascii | Out-Null",
+        "    }",
+        "}"
+    ],
     "bin": "ScreenToGif.exe",
     "shortcuts": [
         [
@@ -23,16 +37,20 @@
             "ScreenToGif"
         ]
     ],
+    "persist": "Settings.xaml",
     "checkver": {
         "github": "https://github.com/NickeManarin/ScreenToGif"
     },
     "autoupdate": {
         "architecture": {
+            "64bit": {
+                "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/$version/ScreenToGif.$version.Portable.x64.zip"
+            },
             "32bit": {
                 "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/$version/ScreenToGif.$version.Portable.x86.zip"
             },
-            "64bit": {
-                "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/$version/ScreenToGif.$version.Portable.x64.zip"
+            "arm64": {
+                "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/$version/ScreenToGif.$version.Portable.Arm64.zip"
             }
         }
     }

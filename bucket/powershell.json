@@ -9,7 +9,6 @@
             "hash": "8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48"
         }
     },
-    "env_add_path": ".",
     "bin": "pwsh.exe",
     "shortcuts": [
         [
@@ -17,16 +16,13 @@
             "PowerShell"
         ]
     ],
+    "env_add_path": ".",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/PowerShell/PowerShell/releases/download/v$version/PowerShell-$version-win-x64.zip"
             }
-        },
-        "hash": {
-            "url": "https://github.com/PowerShell/PowerShell/releases/tag/v$version/",
-            "regex": "$basename\\s*<ul>\\s*<li>$sha256"
         }
     }
 }

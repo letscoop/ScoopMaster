@@ -1,5 +1,5 @@
 {
-    "version": "202612281612",
+    "version": "202612290344",
     "description": "Data files from Loyalsoldier/v2ray-rules-dat, works for v2ray and Xray.",
     "homepage": "https://github.com/Loyalsoldier/v2ray-rules-dat",
     "license": {
@@ -8,12 +8,12 @@
     },
     "depends": "v2ray",
     "url": [
-        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612281612/geoip.dat",
-        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612281612/geosite.dat"
+        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612290344/geoip.dat",
+        "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612290344/geosite.dat"
     ],
     "hash": [
         "ee2eef2e340ee28729eb2a81929e20fc4662a98151f893f1a04bf4b275606ffc",
-        "400682ef3f25b6ef6a5881e205409284f79ebd990436d3ebe97d40666e9f824c"
+        "ec84273c9e8512618f0d0afd3b582034b35748b64d903990ba48eb7e9af694dd"
     ],
     "installer": {
         "script": [
@@ -27,15 +27,14 @@
     },
     "uninstaller": {
         "script": [
-            "Remove-Item \"$(appdir v2ray $global)\\current\\LoyalsoldierIP.dat\" -ErrorAction 'SilentlyContinue' -Force",
-            "Remove-Item \"$(appdir v2ray $global)\\current\\LoyalsoldierSite.dat\" -ErrorAction 'SilentlyContinue' -Force",
-            "Remove-Item \"$(appdir v2ray $global)\\current\\geosite.dat\" -ErrorAction 'SilentlyContinue' -Force",
-            "Remove-Item \"$(appdir v2ray $global)\\current\\geoip.dat\" -ErrorAction 'SilentlyContinue' -Force"
+            "Remove-Item \"$(appdir v2ray $global)\\current\\LoyalsoldierIP.dat\" -Force -ErrorAction 'SilentlyContinue'",
+            "Remove-Item \"$(appdir v2ray $global)\\current\\LoyalsoldierSite.dat\" -Force -ErrorAction 'SilentlyContinue'",
+            "Remove-Item \"$(appdir v2ray $global)\\current\\geosite.dat\" -Force -ErrorAction 'SilentlyContinue'",
+            "Remove-Item \"$(appdir v2ray $global)\\current\\geoip.dat\" -Force -ErrorAction 'SilentlyContinue'"
         ]
     },
     "env_set": {
-        "V2RAY_LOCATION_ASSET": "$(scoop prefix v2ray)",
-        "V2RAYA_V2RAY_ASSETSDIR": "$(scoop prefix v2ray)"
+        "V2RAY_LOCATION_ASSET": "$(scoop prefix v2ray)"
     },
     "checkver": "github",
     "autoupdate": {
