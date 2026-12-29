@@ -1,17 +1,20 @@
 {
     "version": "1.4.326",
-    "description": "Agent development environment for working with a fleet of parallel coding agents.",
+    "description": "Orca - an AI-native desktop IDE that turns natural language into full-stack applications. Build, run, and ship apps with an agentic interface.",
     "homepage": "https://github.com/stablyai/orca",
     "license": "MIT",
     "architecture": {
         "64bit": {
             "url": "https://github.com/stablyai/orca/releases/download/v1.4.326/orca-windows-setup.exe#/dl.7z",
-            "hash": "sha512:6c97c46641f6abf2c3402c8ced573b9e3f5d0f32174e1e70db8156d84230e1b2a44bc332432913d461d44dc9e1ae8469d9d2d73c52c74b70a0c20c25b7d55ae0"
+            "hash": "cf6863de9fe14456745c42846596471e520a793fbbca100b0198857674f18508"
         }
     },
-    "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-    "post_install": "Get-ChildItem \"$dir\" -Filter '$*' | Remove-Item -Recurse -Force",
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+    ],
     "bin": [
+        "Orca.exe",
         [
             "resources\\bin\\orca.exe",
             "orca"
@@ -24,18 +27,12 @@
         ]
     ],
     "checkver": {
-        "url": "https://api.github.com/repos/stablyai/orca/releases/latest",
-        "jsonpath": "$.tag_name",
-        "regex": "^v([\\d.]+)$"
+        "github": "https://github.com/stablyai/orca"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/stablyai/orca/releases/download/v$version/orca-windows-setup.exe#/dl.7z",
-                "hash": {
-                    "url": "$baseurl/latest.yml",
-                    "regex": "sha512:\\s+$base64"
-                }
+                "url": "https://github.com/stablyai/orca/releases/download/v$version/orca-windows-setup.exe#/dl.7z"
             }
         }
     }
