@@ -1,76 +1,34 @@
 {
+    "homepage": "https://www.veracrypt.fr/en/Home.html",
     "version": "1.26.31",
-    "description": "Free open-source disk encryption software with strong security.",
-    "homepage": "https://veracrypt.io/",
-    "license": {
-        "identifier": "Apache-2.0 AND LicenseRef-VeraCrypt",
-        "url": "https://github.com/veracrypt/VeraCrypt/blob/master/License.txt"
-    },
-    "notes": [
-        "Mounting volumes requires administrator rights: VeraCrypt loads its driver on demand.",
-        "Portable mode loads the driver from the app folder (veracrypt-x64.sys / veracrypt-arm64.sys); the MSI only ships veracrypt.sys, so it is aliased at install time.",
-        "Settings live next to VeraCrypt.exe (portable mode), so Configuration.xml / Favorite Volumes.xml / History.xml / Default Keyfiles.xml are persisted across updates."
-    ],
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_Setup_x64_1.26.31.msi",
-            "hash": "6b0dbcc1d6910ec9f045689dd29172b4ae825b5fdcdae1a2d5f1e5b692782265"
-        },
-        "arm64": {
-            "url": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_Setup_arm64_1.26.31.msi",
-            "hash": "e26bdb356e6dcca607d17c4270becee6bcad0b1eedf4916bc2551afe0b43dacb"
-        }
-    },
-    "extract_dir": "VeraCrypt",
+    "license": "Apache-2.0",
+    "url": "https://sourceforge.net/projects/portableapps/files/VeraCrypt%20Portable/VeraCryptPortable_1.26.31.paf.exe#/dl.7z",
+    "hash": "sha1:37cccc6e26b7e296aa6101449a24413390679bb4",
     "bin": [
         [
-            "VeraCrypt.exe",
+            "VeraCryptPortable.exe",
             "veracrypt"
-        ],
-        [
-            "VeraCrypt Format.exe",
-            "veracrypt-format"
-        ],
-        [
-            "VeraCryptExpander.exe",
-            "veracrypt-expander"
         ]
     ],
     "shortcuts": [
         [
-            "VeraCrypt.exe",
+            "VeraCryptPortable.exe",
             "VeraCrypt"
-        ],
-        [
-            "VeraCrypt Format.exe",
-            "VeraCrypt Format"
         ]
     ],
-    "persist": [
-        "Configuration.xml",
-        "Favorite Volumes.xml",
-        "History.xml",
-        "Default Keyfiles.xml"
-    ],
+    "persist": "Data",
     "post_install": [
-        "$sys = Join-Path $dir 'veracrypt.sys'",
-        "$bytes = [System.IO.File]::ReadAllBytes($sys)",
-        "$machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3C) + 4)",
-        "$alias = if ($machine -eq 0xAA64) { 'veracrypt-arm64.sys' } else { 'veracrypt-x64.sys' }",
-        "Copy-Item $sys (Join-Path $dir $alias) -Force"
+        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\" -Force -Recurse",
+        "if(!(test-path \"$dir\\VeraCryptPortable.ini\")) {",
+        "   Copy-Item \"$dir\\Other\\Source\\AppNamePortable.ini\" \"$dir\\VeraCryptPortable.ini\"",
+        "   (Get-Content \"$dir\\VeraCryptPortable.ini\").replace('DisableSplashScreen=false', 'DisableSplashScreen=true') | Set-Content \"$dir\\VeraCryptPortable.ini\"",
+        "}"
     ],
     "checkver": {
-        "url": "https://veracrypt.io/en/Downloads.html",
-        "regex": "VeraCrypt\\.Portable\\.([\\d.]+)\\.exe"
+        "url": "https://sourceforge.net/projects/portableapps/rss?path=/VeraCrypt%20Portable",
+        "re": "/VeraCrypt Portable/VeraCryptPortable_([\\d.]+(?:[a-z])?(?:_Rev_[\\d.])?).paf.exe]]>"
     },
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_$version/VeraCrypt_Setup_x64_$version.msi"
-            },
-            "arm64": {
-                "url": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_$version/VeraCrypt_Setup_arm64_$version.msi"
-            }
-        }
+        "url": "https://sourceforge.net/projects/portableapps/files/VeraCrypt%20Portable/VeraCryptPortable_$version.paf.exe#/dl.7z"
     }
 }

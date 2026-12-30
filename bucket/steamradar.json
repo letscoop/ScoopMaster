@@ -1,0 +1,19 @@
+{
+    "version": "0.9.6",
+    "description": "Watches Steam, GOG and Epic and alerts you when a game goes free, under 5 or under 10.",
+    "homepage": "https://protagonistlabs.app/steamradar/",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/limburatorul/steamradar/releases/download/v0.9.6/SteamRadar-0.9.6-portabil.exe#/SteamRadar.exe",
+    "hash": "8512c657361cd2f24cbd64f5f616449318bc6b7d944df46314f24792804e6bd5",
+    "shortcuts": [
+        [
+            "SteamRadar.exe",
+            "SteamRadar"
+        ]
+    ],
+    "persist": "SteamRadar-Date",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/limburatorul/steamradar/releases/download/v$version/SteamRadar-$version-portabil.exe#/SteamRadar.exe"
+    }
+}
