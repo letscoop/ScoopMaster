@@ -3,6 +3,10 @@
     "description": "A file explorer for Windows that never freezes",
     "homepage": "https://github.com/Koimsurai/Arke",
     "license": "AGPL-3.0-only",
+    "notes": [
+        "Arke keeps its settings in %APPDATA%\\Arke. Update with: scoop update arke",
+        "Index and logs live in %LOCALAPPDATA%\\Arke. Arke detects Scoop installs and leaves updates to Scoop."
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2.exe#/arke.exe",
@@ -13,13 +17,6 @@
             "hash": "577bd34571bd21c3ddc859735e8c3a189f9e92cfbe694412ec66d9d012580a91"
         }
     },
-    "bin": "arke.exe",
-    "shortcuts": [
-        [
-            "arke.exe",
-            "Arke"
-        ]
-    ],
     "pre_uninstall": [
         "if ($cmd -eq 'uninstall') {",
         "    $arkeArgs = @('--uninstall', '--quiet')",
@@ -33,7 +30,13 @@
         "    }",
         "}"
     ],
-    "notes": "Arke keeps its settings in %APPDATA%\\Arke. Update with: scoop update arke",
+    "bin": "arke.exe",
+    "shortcuts": [
+        [
+            "arke.exe",
+            "Arke"
+        ]
+    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {

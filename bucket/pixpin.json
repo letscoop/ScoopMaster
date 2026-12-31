@@ -1,15 +1,24 @@
 {
     "version": "3.7.4.8",
-    "description": "A powerful and easy-to-use screenshot and snipping tool that helps you boost your efficiency",
-    "homepage": "https://pixpin.com",
+    "description": "An all-in-one, free screenshot tool with annotation, pinning, OCR and recording features.",
+    "homepage": "https://pixpin.com/",
     "license": "Unknown",
-    "architecture": {
-        "64bit": {
-            "url": "https://download.pixpinapp.com/PixPin_win_3.7.4.8.zip",
-            "hash": "8b7dc241811cc79013dc0802571fc016b8a151c81a90c7990a3cf2696344a67a"
-        }
-    },
+    "url": "https://down.pixpin.cn/PixPin_win_3.7.4.8.zip",
+    "hash": "8b7dc241811cc79013dc0802571fc016b8a151c81a90c7990a3cf2696344a67a",
     "extract_dir": "PixPin",
+    "post_install": [
+        "$ConfigPath = Join-Path -Path \"$persist_dir\\Config\" -ChildPath \"PixPinConfig.json\"",
+        "if (-not (Test-Path $ConfigPath)) {",
+        "    $CurrentUnixTime = [int][Math]::Floor((Get-Date -Date (Get-Date).ToUniversalTime() -UFormat %s))",
+        "    $ConfigContent = @{",
+        "        'System.Update.UpgradeMode#s.win' = @{",
+        "            v = 0",
+        "            t = $CurrentUnixTime",
+        "        }",
+        "    }",
+        "    $ConfigContent | ConvertTo-Json -Depth 5 -Compress | Out-File -FilePath $ConfigPath -Encoding UTF8 -Force",
+        "}"
+    ],
     "shortcuts": [
         [
             "PixPin.exe",
@@ -19,18 +28,14 @@
     "persist": [
         "Config",
         "Data",
-        "History"
+        "History",
+        "Temp"
     ],
-    "post_install": "Set-Value 'Config\\PixPinConfig.json' 'System.Update.AutoCheckUpdate', 'v' $false",
     "checkver": {
         "url": "https://pixpin.com/download/",
-        "regex": "PixPin_win_([\\d.]+)\\.(?:zip|exe)"
+        "regex": "PixPin_win_([\\d.]+)\\.zip"
     },
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://download.pixpinapp.com/PixPin_win_$version.zip"
-            }
-        }
+        "url": "https://down.pixpin.cn/PixPin_win_$version.zip"
     }
 }
