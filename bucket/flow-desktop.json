@@ -1,17 +1,17 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.1.0-nightly.2465",
+    "version": "0.1.0-nightly.2525",
     "description": "Privacy-first YouTube and YouTube Music desktop client with local recommendations.",
     "homepage": "https://github.com/Flow-Tube/Flow-Desktop",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Flow-Tube/Flow-Desktop/releases/download/nightly/Flow-Nightly_0.1.0-nightly.2465_windows-x64-portable.zip",
-            "hash": "84b4d9d3b5089913b036f2edf60b59b580051e8b5a325835621ff7c56f274093"
+            "url": "https://github.com/Flow-Tube/Flow-Desktop/releases/download/nightly/Flow-Nightly_0.1.0-nightly.2525_windows-x64-portable.zip",
+            "hash": "16ba4362573ac818d6295bdead2807db04e15f7db130f548b0f51e7c16e57d0d"
         },
         "arm64": {
-            "url": "https://github.com/Flow-Tube/Flow-Desktop/releases/download/nightly/Flow-Nightly_0.1.0-nightly.2465_windows-arm64-portable.zip",
-            "hash": "02d7b7f03588765498e5019462e5eb8cde538a2b4ab58af58195aca295424583"
+            "url": "https://github.com/Flow-Tube/Flow-Desktop/releases/download/nightly/Flow-Nightly_0.1.0-nightly.2525_windows-arm64-portable.zip",
+            "hash": "20bd26cf3aa95957c4e2bb688af913ff31f93a1ccbcd203de92e3a2f19b22149"
         }
     },
     "persist": [

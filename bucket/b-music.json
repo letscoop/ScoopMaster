@@ -1,12 +1,12 @@
 {
-    "version": "2026.12.28.18020315137",
+    "version": "2026.12.30.18277776243",
     "description": "Lightweight music player (development build)",
     "homepage": "https://github.com/bi-software/b-music",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://nightly.link/bi-software/b-music/actions/artifacts/18020315137.zip",
-            "hash": "5977f99b9f5539677c6ae01086bd383b5349b3ca6c239ba07587710f6320067a"
+            "url": "https://nightly.link/bi-software/b-music/actions/artifacts/18277776243.zip",
+            "hash": "c002ea0a819b0c33ef57594aafa11e0db766a5af7e023eae1a82d1e423053f99"
         }
     },
     "bin": "b-music.exe",
