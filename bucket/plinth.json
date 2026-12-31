@@ -1,12 +1,8 @@
 {
     "version": "0.1.5",
-    "description": "A native, local-first Markdown editor built in Rust",
+    "description": "Fast, local-first Markdown writing app with live WYSIWYG and source mode",
     "homepage": "https://plinthwrite.com",
-    "license": "GPL-3.0-or-later",
-    "notes": [
-        "Portable mode keeps settings in the 'data' folder, which Scoop persists.",
-        "Use 'plinth-wait' as GIT_EDITOR when Git needs to wait until the tab closes."
-    ],
+    "license": "Apache-2.0",
     "architecture": {
         "64bit": {
             "url": "https://github.com/DEEIX-AI/plinth/releases/download/v0.1.5/Plinth-0.1.5-windows-x64-portable.zip",
@@ -34,6 +30,10 @@
             "plinth.exe",
             "Plinth"
         ]
+    ],
+    "notes": [
+        "Portable mode keeps settings in the 'data' folder, which Scoop persists.",
+        "Use 'plinth-wait' as GIT_EDITOR when Git needs to wait until the tab closes."
     ],
     "persist": "data",
     "checkver": {

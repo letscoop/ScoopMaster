@@ -9,7 +9,28 @@
     },
     "homepage": "https://github.com/bardsoftware/ganttproject",
     "description": "Free project scheduling and management app for Windows, OSX and Linux.",
-    "bin": "ganttproject.exe",
+    "depends": "java/liberica25-full-jdk",
+    "pre_install": [
+        "$jdk = \"$(appdir liberica25-full-jdk $global)\\current\"",
+        "New-Item -ItemType Junction -Path \"$dir\\runtime\" -Target $jdk | Out-Null",
+        "$cmd = @'",
+        "@echo off",
+        "setlocal",
+        "set \"FILE=\"",
+        "if not \"%~1\"==\"\" set \"FILE=%~f1\"",
+        "pushd \"%~dp0\"",
+        "if defined FILE (start \"\" ganttproject.exe \"%FILE%\") else (start \"\" ganttproject.exe)",
+        "popd",
+        "'@",
+        "Set-Content -Path \"$dir\\gp-launch.cmd\" -Value $cmd -Encoding Ascii"
+    ],
+    "pre_uninstall": "if (Test-Path \"$dir\\runtime\") { (Get-Item \"$dir\\runtime\").Delete() }",
+    "bin": [
+        [
+            "gp-launch.cmd",
+            "ganttproject"
+        ]
+    ],
     "shortcuts": [
         [
             "ganttproject.exe",
@@ -18,13 +39,12 @@
     ],
     "checkver": {
         "github": "https://github.com/bardsoftware/ganttproject",
-        "regex": "/releases/tag/ganttproject-(?<version>[\\d.\\w.-]+)"
+        "regex": "https://github.com/bardsoftware/ganttproject/releases/tag/ganttproject-(?<version>[\\d\\w.]+)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-$matchVersion/ganttproject-$matchVersion.zip",
-                "extract_dir": "ganttproject-$matchVersion"
+                "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-$version/ganttproject-$version.zip"
             }
         }
     }

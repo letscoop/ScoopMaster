@@ -1,6 +1,6 @@
 {
     "version": "0.90.0",
-    "description": "Native desktop automation driver for AI agents, with a CLI and stdio MCP server.",
+    "description": "Background computer-use driver for AI agents (CLI and MCP over stdio)",
     "homepage": "https://cua.ai/docs/cua-driver",
     "license": "MIT",
     "architecture": {
@@ -15,10 +15,25 @@
             "extract_dir": "cua-driver-rs-0.90.0-windows-arm64-cli"
         }
     },
+    "pre_install": [
+        "$configPath = Join-Path $env:USERPROFILE '.cua-driver\\config.json'",
+        "if (!(Test-Path -LiteralPath $configPath)) {",
+        "    New-Item -ItemType Directory -Path (Split-Path $configPath) -Force | Out-Null",
+        "    [IO.File]::WriteAllText($configPath, '{\"update_check_enabled\":false}', (New-Object Text.UTF8Encoding $false))",
+        "} else {",
+        "    try {",
+        "        $cfg = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json -ErrorAction Stop",
+        "        if ($cfg -is [pscustomobject]) {",
+        "            if ($cfg.PSObject.Properties['update_check_enabled']) { $cfg.update_check_enabled = $false } else { $cfg | Add-Member -NotePropertyName update_check_enabled -NotePropertyValue $false }",
+        "            [IO.File]::WriteAllText($configPath, ($cfg | ConvertTo-Json -Depth 20), (New-Object Text.UTF8Encoding $false))",
+        "        }",
+        "    } catch { }",
+        "}"
+    ],
     "bin": "cua-driver.exe",
     "checkver": {
-        "url": "https://cua.ai/driver/install.ps1",
-        "regex": "CuaDriverRsBakedVersion\\s*=\\s*\"(\\d+\\.\\d+\\.\\d+)\""
+        "url": "https://raw.githubusercontent.com/trycua/cua/refs/heads/main/.github/release-state/cua-driver-rs-published-version",
+        "regex": "^(\\d+\\.\\d+\\.\\d+)\\s*$"
     },
     "autoupdate": {
         "architecture": {
@@ -33,7 +48,11 @@
         },
         "hash": {
             "url": "$baseurl/SHA256SUMS",
-            "find": "$sha256\\s+$basename"
+            "regex": "$sha256\\s+$basename"
         }
-    }
+    },
+    "notes": [
+        "Automatic update checks are disabled; update via 'scoop update cua-driver'.",
+        "Scoop installs the driver without enabling autostart or configuring MCP clients. Run 'cua-driver doctor' to verify setup."
+    ]
 }

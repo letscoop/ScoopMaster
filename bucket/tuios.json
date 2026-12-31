@@ -1,7 +1,7 @@
 {
     "version": "0.14.0",
-    "description": "Terminal UI OS (Terminal Multiplexer)",
-    "homepage": "https://github.com/Gaurav-Gosain/tuios",
+    "description": "A terminal window manager that knows what your agents are doing",
+    "homepage": "https://tuios.dev",
     "license": "MIT",
     "architecture": {
         "64bit": {
@@ -14,7 +14,9 @@
         }
     },
     "bin": "tuios.exe",
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/Gaurav-Gosain/tuios"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
