@@ -2,7 +2,10 @@
     "version": "1.10.0",
     "description": "Geist, Vercel's sans-serif typeface, installed for the current user.",
     "homepage": "https://vercel.com/font",
-    "license": "OFL-1.1",
+    "license": {
+        "identifier": "OFL-1.1",
+        "url": "https://github.com/vercel/geist-font/blob/main/LICENSE.txt"
+    },
     "url": "https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip",
     "hash": "d1d0044f445342e257e83689207d38c0ebb027906b37f353d31ffb773af13232",
     "extract_dir": "geist-font/Geist/ttf",

@@ -1,24 +1,15 @@
 {
-    "##": "Compose/Kotlin desktop app; upstream Windows zip wraps everything in a single top folder 'Ani/'.",
     "version": "6.5.1",
-    "description": "集找番、追番、看番的一站式弹幕追番平台（Bangumi 同步、离线缓存、BitTorrent、弹幕云过滤）",
-    "homepage": "https://github.com/open-ani/animeko",
-    "license": {
-        "identifier": "AGPL-3.0-only",
-        "url": "https://github.com/open-ani/animeko/blob/master/LICENSE"
-    },
-    "notes": [
-        "便携版：解压后直接运行 Ani.exe",
-        "上游同时发布 arm64 包，本 manifest 固定 x86_64"
-    ],
+    "description": "集找番、追番、看番的一站式弹幕追番平台，云收藏同步 (Bangumi)，离线缓存，BitTorrent，弹幕云过滤。",
+    "homepage": "https://myani.org/",
+    "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
             "url": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip",
-            "hash": "730935526412d66d53bab7b35978287ed8e19e5c65753c4747a3647a5a2c329b"
+            "hash": "730935526412d66d53bab7b35978287ed8e19e5c65753c4747a3647a5a2c329b",
+            "extract_dir": "Ani"
         }
     },
-    "extract_dir": "Ani",
-    "bin": "Ani.exe",
     "shortcuts": [
         [
             "Ani.exe",
@@ -26,8 +17,7 @@
         ]
     ],
     "checkver": {
-        "url": "https://github.com/open-ani/animeko/releases.atom",
-        "regex": "releases/tag/v([\\d.]+)\""
+        "github": "https://github.com/open-ani/animeko"
     },
     "autoupdate": {
         "architecture": {
@@ -36,8 +26,7 @@
             }
         },
         "hash": {
-            "url": "https://api.github.com/repos/open-ani/animeko/releases/tags/v$version",
-            "regex": "\"name\":\"ani-$version-windows-x86_64\\.zip\".*?\"digest\":\"sha256:([0-9a-f]{64})\""
+            "mode": "download"
         }
     }
 }

@@ -1,12 +1,11 @@
 {
     "version": "1.3.5",
-    "description": "A fast file manager for Windows, written in Rust.",
+    "description": "A fast file manager for Windows, written in Rust with GPUI",
     "homepage": "https://rustyfiles.com",
     "license": "MIT",
     "notes": [
-        "Settings live in the data folder, which Scoop keeps across updates (persist).",
-        "Requires Windows 11 (Windows 10 is untested upstream). Update with 'scoop update rustyfiles', not in-app.",
-        "If you enabled default-file-manager or Open/Save dialog takeover, turn it off in rustyfiles settings before uninstalling, or other apps' file dialogs may break."
+        "Portable mode is enabled via '.portable'; settings are persisted in '$persist_dir\\data'.",
+        "If you enabled default file manager or Open/Save dialog replacement in Settings, turn them off before uninstalling."
     ],
     "architecture": {
         "64bit": {
