@@ -1,43 +1,43 @@
 {
-  "version": "0.4.0",
-  "description": "Open-source 2D vector animation, built in pure Rust.",
-  "homepage": "https://getartcraft.com/apps/anicraft",
-  "license": "MIT OR Apache-2.0",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-windows-x64-portable.zip",
-      "hash": "80fab4fe203d92883042ed20cbde6fcd5a9f6cbdca3d63c0b362a9f124bca5e3",
-      "extract_dir": "anicraft-0.4.0-windows-x64-portable"
-    },
-    "arm64": {
-      "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-windows-arm64-portable.zip",
-      "hash": "40e38d587c6b3b6f61ac1f64199ca937b2c7c920deeaf8de62b04700be7fd4ce",
-      "extract_dir": "anicraft-0.4.0-windows-arm64-portable"
-    }
-  },
-  "bin": [
-    "anicraft.exe",
-    "anicraft-cli.exe"
-  ],
-  "shortcuts": [
-    [
-      "anicraft.exe",
-      "AniCraft"
-    ]
-  ],
-  "checkver": {
-    "github": "https://github.com/storytold/anicraft"
-  },
-  "autoupdate": {
+    "version": "0.4.0",
+    "description": "Open-source 2D vector animation, built in pure Rust.",
+    "homepage": "https://getartcraft.com/apps/anicraft",
+    "license": "MIT OR Apache-2.0",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/storytold/anicraft/releases/download/v$version/anicraft-$version-windows-x64-portable.zip",
-        "extract_dir": "anicraft-$version-windows-x64-portable"
-      },
-      "arm64": {
-        "url": "https://github.com/storytold/anicraft/releases/download/v$version/anicraft-$version-windows-arm64-portable.zip",
-        "extract_dir": "anicraft-$version-windows-arm64-portable"
-      }
+        "64bit": {
+            "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-windows-x64-portable.zip",
+            "hash": "80fab4fe203d92883042ed20cbde6fcd5a9f6cbdca3d63c0b362a9f124bca5e3",
+            "extract_dir": "anicraft-0.4.0-windows-x64-portable"
+        },
+        "arm64": {
+            "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-windows-arm64-portable.zip",
+            "hash": "40e38d587c6b3b6f61ac1f64199ca937b2c7c920deeaf8de62b04700be7fd4ce",
+            "extract_dir": "anicraft-0.4.0-windows-arm64-portable"
+        }
+    },
+    "bin": [
+        "anicraft.exe",
+        "anicraft-cli.exe"
+    ],
+    "shortcuts": [
+        [
+            "anicraft.exe",
+            "AniCraft"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/storytold/anicraft"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/storytold/anicraft/releases/download/v$version/anicraft-$version-windows-x64-portable.zip",
+                "extract_dir": "anicraft-$version-windows-x64-portable"
+            },
+            "arm64": {
+                "url": "https://github.com/storytold/anicraft/releases/download/v$version/anicraft-$version-windows-arm64-portable.zip",
+                "extract_dir": "anicraft-$version-windows-arm64-portable"
+            }
+        }
     }
-  }
 }
