@@ -1,21 +1,21 @@
 {
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "A small system monitor that hides in the screen edge, and pauses or closes programs you don't need",
     "homepage": "https://github.com/Zerefez/zervitor",
     "license": "MIT",
     "notes": "Quit Zervitor before you update it.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Zerefez/zervitor/releases/download/v0.6.0/zervitor.exe",
-            "hash": "66f6d05abfacf74a7210e1f1aa228c3580c4f4ee5ff6bcc548ef12fd87a89fac"
+            "url": "https://github.com/Zerefez/zervitor/releases/download/v0.7.0/zervitor.exe",
+            "hash": "6110920035aed7a071959424857e6965cc4db12d0a23f19a4dfd5dd1f8e2621e"
         },
         "32bit": {
-            "url": "https://github.com/Zerefez/zervitor/releases/download/v0.6.0/zervitor-x86.exe#/zervitor.exe",
-            "hash": "4de09c77bcc5132e55abd5c9b22143e7d7b5263f122cc3e7f16f0adab869a073"
+            "url": "https://github.com/Zerefez/zervitor/releases/download/v0.7.0/zervitor-x86.exe#/zervitor.exe",
+            "hash": "7a6548a345593832a269252029c84b1d3d1c30ae227429a98ba2ab634d3ffe0a"
         },
         "arm64": {
-            "url": "https://github.com/Zerefez/zervitor/releases/download/v0.6.0/zervitor-arm64.exe#/zervitor.exe",
-            "hash": "a6723b848e8a1b6235846b7fdfa5ac5ddc7680642e169023f1732476a3d09cf9"
+            "url": "https://github.com/Zerefez/zervitor/releases/download/v0.7.0/zervitor-arm64.exe#/zervitor.exe",
+            "hash": "a4b0f2c160fea93e3497ad9c826866dd4720ba67a5e8fa9e835b298d745b8a46"
         }
     },
     "pre_uninstall": [

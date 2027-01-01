@@ -1,18 +1,18 @@
 {
     "version": "0.12.22",
-    "description": "Pure Go implementation of jq.",
+    "description": "Pure Go implementation of jq, an ultra-fast and flexible JSON processor.",
     "homepage": "https://github.com/itchyny/gojq",
     "license": "MIT",
     "architecture": {
         "64bit": {
             "url": "https://github.com/itchyny/gojq/releases/download/v0.12.22/gojq_v0.12.22_windows_amd64.zip",
-            "extract_dir": "gojq_v0.12.22_windows_amd64",
-            "hash": "1bd46ed272584de853f5e919336263f6b52628457323d8c6ef3275dfe834f604"
+            "hash": "1bd46ed272584de853f5e919336263f6b52628457323d8c6ef3275dfe834f604",
+            "extract_dir": "gojq_v0.12.22_windows_amd64"
         },
         "arm64": {
             "url": "https://github.com/itchyny/gojq/releases/download/v0.12.22/gojq_v0.12.22_windows_arm64.zip",
-            "extract_dir": "gojq_v0.12.22_windows_arm64",
-            "hash": "229f22c92ecdcfea2aeb5cbdeea1355f017d98809b31d2f4722043265c11d4e3"
+            "hash": "229f22c92ecdcfea2aeb5cbdeea1355f017d98809b31d2f4722043265c11d4e3",
+            "extract_dir": "gojq_v0.12.22_windows_arm64"
         }
     },
     "bin": "gojq.exe",

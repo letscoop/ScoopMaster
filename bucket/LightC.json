@@ -1,16 +1,16 @@
 {
     "version": "2.20.3",
-    "description": "A lightweight and refined AI code assistant",
-    "homepage": "https://github.com/Chunyu33/light-c",
-    "license": "MIT",
-    "url": "https://github.com/Chunyu33/light-c/releases/download/v2.20.3/LightC_2.20.3_x64-setup.exe",
-    "hash": "bda6fd6993910c9b0c6e35837e84e29d9ce881fbb79130e62d69c7edaffaf131",
-    "installer": {
-        "script": [
-            "Expand-7zipArchive -Path \"$dir\\$fname\" -Removal",
-            "Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue",
-            "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse -ErrorAction SilentlyContinue"
-        ]
+    "description": "Windows disk cleanup, storage analysis and system maintenance tool.",
+    "homepage": "https://lightc.app/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://github.com/Chunyu33/light-c/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Chunyu33/light-c/releases/download/v2.20.3/LightC_portable_x64_v2.20.3.zip",
+            "hash": "fdb3556c801147fa7b75cc38cf3a3a5079db7a7d3f594afb92cdb218ad52fe87"
+        }
     },
     "shortcuts": [
         [
@@ -18,8 +18,23 @@
             "LightC"
         ]
     ],
-    "checkver": "github",
+    "persist": [
+        "config",
+        "data",
+        "webview"
+    ],
+    "checkver": {
+        "github": "https://github.com/Chunyu33/light-c"
+    },
     "autoupdate": {
-        "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_$version_x64-setup.exe"
-    }
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_portable_x64_v$version.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    },
+    "notes": "Requires Microsoft Edge WebView2 Runtime. Use is subject to the LightC Source Available License v1.0."
 }

@@ -1,28 +1,28 @@
 {
-    "version": "0.9.22",
-    "description": "Open-source desktop AI agent that controls your computer by voice or text using ChatGPT, Gemini, Ollama or Whisper.",
-    "homepage": "https://saadkamal.github.io/opensky/",
-    "license": "MIT",
-    "notes": "Opensky has its own updater; disable it under Settings -> More -> Updates so Scoop manages updates instead.",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/saadkamal/opensky/releases/download/v0.9.22/Opensky-0.9.22-win-x64.zip",
-            "hash": "6cd9a0d20e9ad5ea055ad93b422494626b4bfddae2ee10009f45bbc87f37fefb"
-        }
-    },
-    "bin": "Opensky.exe",
-    "checkver": {
-        "github": "https://github.com/saadkamal/opensky"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/saadkamal/opensky/releases/download/v$version/Opensky-$version-win-x64.zip",
-                "hash": {
-                    "url": "$baseurl/SHA256SUMS",
-                    "regex": "(?m)^([a-f0-9]+)\\s+Opensky-$version-win-x64\\.zip$"
-                }
-            }
-        }
+  "version": "0.9.22",
+  "description": "Open-source desktop AI agent that controls your computer by voice or text using ChatGPT, Gemini, Ollama or Whisper.",
+  "homepage": "https://saadkamal.github.io/opensky/",
+  "license": "MIT",
+  "notes": "Opensky has its own updater; disable it under Settings -> More -> Updates so Scoop manages updates instead.",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/saadkamal/opensky/releases/download/v0.9.22/Opensky-0.9.22-win-x64.zip",
+      "hash": "6cd9a0d20e9ad5ea055ad93b422494626b4bfddae2ee10009f45bbc87f37fefb"
     }
+  },
+  "bin": "Opensky.exe",
+  "checkver": {
+    "github": "https://github.com/saadkamal/opensky"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/saadkamal/opensky/releases/download/v$version/Opensky-$version-win-x64.zip",
+        "hash": {
+          "url": "$baseurl/SHA256SUMS",
+          "regex": "(?m)^([a-f0-9]+)\\s+Opensky-$version-win-x64\\.zip$"
+        }
+      }
+    }
+  }
 }

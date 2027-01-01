@@ -1,24 +1,24 @@
 {
     "version": "7.0.1.10",
-    "description": "C# application with primary purpose of idling Steam cards from multiple accounts simultaneously.",
+    "description": "C# Farming Steam cards from multiple accounts simultaneously.",
     "homepage": "https://github.com/JustArchiNET/ArchiSteamFarm",
     "license": "Apache-2.0",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "notes": [
+        "ArchiSteamFarm has a built-in updater, So you should DISABLE it in configuration file,",
+        "Or run 'scoop hold archisteamfarm' to disable updates via Scoop.",
+        "ASF Config Generator:",
+        "https://justarchinet.github.io/ASF-WebConfigGenerator/"
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/7.0.1.10/ASF-win-x64.zip",
-            "hash": "sha512:bc0356f18766ca806536afb5526f62390f13a3e21a1e6eae085d2c98a361525886d124b59297166f093cb5e825d214a268b8b9ce81fe9f08aba9b96378564baf"
+            "hash": "5b2e134bc0c66232bf032d33b30d155b5f09ec77791fb188df7e116bf3135f70"
         }
     },
-    "suggest": {
-        "dotnet-runtime": "windowsdesktop-runtime"
-    },
-    "bin": [
-        "ArchiSteamFarm.exe",
-        [
-            "ArchiSteamFarm.exe",
-            "ASF"
-        ]
-    ],
+    "bin": "ArchiSteamFarm.exe",
     "shortcuts": [
         [
             "ArchiSteamFarm.exe",
@@ -26,18 +26,14 @@
         ]
     ],
     "persist": [
-        "plugins",
-        "config"
+        "config",
+        "plugins"
     ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/$version/ASF-win-x64.zip",
-                "hash": {
-                    "url": "$baseurl/SHA512SUMS",
-                    "regex": "$sha512\\s*$basename"
-                }
+                "url": "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/$version/ASF-win-x64.zip"
             }
         }
     }
