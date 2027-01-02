@@ -1,31 +1,35 @@
 {
     "version": "3.6.3",
-    "description": " 一款综合性网络安全检测和运维工具，旨在快速资产发现、识别、检测，构建基础资产信息库，协助甲方安全团队或者安全运维人员有效侦察和检索资产，发现存在的薄弱点和攻击面。 ",
+    "description": "无影 TscanPlus - 综合性网络安全检测与运维工具，集成资产发现、端口探测、指纹识别与 POC 检测",
     "homepage": "https://github.com/TideSec/TscanPlus",
-    "license": {
-        "identifier": "Unknown",
-        "url": "https://github.com/TideSec/TscanPlus/blob/main/README.md"
-    },
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/TideSec/TscanPlus/releases/download/v3.6.3/TscanPlus_Win_Amd64.zip",
-            "hash": "ef4d2f4dd3c5756c1fd69e0183719accb129bfbc9748f4c79a83e97330ea7d25"
-        },
-        "arm64": {
-            "url": "https://github.com/TideSec/TscanPlus/releases/download/v3.6.3/TscanPlus_Win_Arm64.zip",
-            "hash": "ad1bce34b1c41612ab5ef5c0b5cce6718fbc53bd644be4fe20a4e872d48dbc33"
-        }
-    },
-    "bin": "TscanPlus.exe",
+    "license": "unknown",
+    "url": [
+        "https://github.com/TideSec/TscanPlus/releases/download/v3.6.3/TscanPlus_Win_Amd64.zip#/TscanPlus.zip",
+        "https://github.com/TideSec/TscanPlus/archive/refs/tags/v3.6.3.zip#/TscanPlus-source.zip"
+    ],
+    "hash": [
+        "ef4d2f4dd3c5756c1fd69e0183719accb129bfbc9748f4c79a83e97330ea7d25",
+        "5324e99e399176171dacfad93477f12f86b3716b3d7afeff2af38c6a35f42fff"
+    ],
+    "shortcuts": [
+        [
+            "TscanPlus_Win_Amd64.exe",
+            "TscanPlus"
+        ]
+    ],
     "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/TideSec/TscanPlus/releases/download/v$version/TscanPlus_Win_Amd64.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/TideSec/TscanPlus/releases/download/v$version/TscanPlus_Win_Arm64.zip"
-            }
-        }
-    }
+        "url": [
+            "https://github.com/TideSec/TscanPlus/releases/download/v$version/TscanPlus_Win_Amd64.zip#/TscanPlus.zip",
+            "https://github.com/TideSec/TscanPlus/archive/refs/tags/v$version.zip#/TscanPlus-source.zip"
+        ]
+    },
+    "notes": [
+        "【工具类型】: 安全测试 / 资产测绘工具",
+        "【主要功能】: 信息搜集、端口探测、服务识别、URL 指纹识别、POC 验证、弱口令猜解、目录扫描、项目管理",
+        "【适用场景】: 渗透测试前期资产发现与漏洞检测、甲方安全团队资产梳理",
+        "【技术特点】: 原生 Windows 图形界面程序，无需额外运行时依赖",
+        "【注意事项】: 高级 POC 需在软件内进行 Key 认证，默认仅可使用 600+ POC",
+        "【注意事项】: 已附带 v3.5.7 源码归档 TscanPlus-source.zip，便于审计与二次开发"
+    ]
 }

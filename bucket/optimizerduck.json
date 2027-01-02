@@ -1,11 +1,19 @@
 {
+    "##": "Stores Data in %LOCALAPPDATA%\\optimizerDuck",
     "version": "2.36.7",
-    "description": "A free, open-source Windows optimization tool focused on performance, privacy, and simplicity.",
-    "homepage": "https://github.com/itsfatduck/optimizerDuck",
-    "license": "GPL-3.0-only",
+    "description": "Free, open-source Windows optimization tool for performance, privacy, and simplicity.",
+    "homepage": "https://optimizerduck.vercel.app/",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/itsfatduck/optimizerDuck/blob/master/LICENSE"
+    },
     "url": "https://github.com/itsfatduck/optimizerDuck/releases/download/v2.36.7/optimizerDuck-Windows-x64-2.36.7.exe#/optimizerDuck.exe",
     "hash": "bf0d7b8ce2293af387409b66f3791ef020a9acfef024a2b73c84c0cd7928cd8e",
-    "bin": "optimizerDuck.exe",
+    "post_uninstall": [
+        "if ($purge) {",
+        "    Join-Path $env:LOCALAPPDATA 'optimizerDuck' | Remove-Item -Force -Recurse -ErrorAction SilentlyContinue",
+        "}"
+    ],
     "shortcuts": [
         [
             "optimizerDuck.exe",

@@ -1,29 +1,19 @@
 {
     "version": "17.3.6",
-    "description": "Database Subsetting and Relational Data Browsing Tool.",
+    "description": "Jailer is a tool for database subsetting and relational data browsing.",
     "homepage": "https://github.com/Wisser/Jailer",
     "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/Wisser/Jailer/releases/download/v17.3.6/jailer_17.3.6.zip",
-            "hash": "607b9f391c5f37dd5b22a0b87a1666a0b2b8a7925704b901e30ca54bf78b8bcb",
-            "extract_dir": "jailer"
-        }
-    },
+    "url": "https://github.com/Wisser/Jailer/releases/download/v17.3.6/Jailer-database-tools-17.3.6.msi",
+    "hash": "18981619f29360ce29aef620322e704ce529822799bb46e23ce739523a1639cf",
+    "bin": "Jailer Database Tools\\Jailer Database Tools.exe",
     "shortcuts": [
         [
-            "Jailer.exe",
+            "Jailer Database Tools\\Jailer Database Tools.exe",
             "Jailer"
         ]
     ],
+    "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/Wisser/Jailer/releases/download/v$version/jailer_$version.zip"
-            }
-        }
-    },
-    "checkver": {
-        "github": "https://github.com/Wisser/Jailer"
+        "url": "https://github.com/Wisser/Jailer/releases/download/v$version/Jailer-database-tools-$version.msi"
     }
 }
