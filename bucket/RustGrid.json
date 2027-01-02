@@ -1,7 +1,7 @@
 {
     "version": "0.2.1",
-    "description": "Native SQL, Redis and MongoDB database management tool built in Rust.",
-    "homepage": "https://github.com/yisier/rustgrid",
+    "description": "A lightweight, high-performance native database tool built in Rust",
+    "homepage": "https://rustgrid.dev/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
@@ -13,6 +13,7 @@
             "hash": "72a310b54f303120bbe41a100e6a870a1ba1079d357006ade2b8b675dc3c38c7"
         }
     },
+    "bin": "RustGrid.exe",
     "shortcuts": [
         [
             "RustGrid.exe",
@@ -20,8 +21,7 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/yisier/rustgrid",
-        "regex": "^v(?<version>[\\d.]+)$"
+        "github": "https://github.com/yisier/rustgrid"
     },
     "autoupdate": {
         "architecture": {
@@ -31,11 +31,6 @@
             "arm64": {
                 "url": "https://github.com/yisier/rustgrid/releases/download/v$version/RustGrid-$version-windows-arm64.zip"
             }
-        },
-        "hash": {
-            "mode": "json",
-            "url": "https://api.github.com/repos/yisier/rustgrid/releases/tags/v$version",
-            "jp": "$.assets[?(@.name == '$basename')].digest"
         }
     }
 }

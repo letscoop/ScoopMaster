@@ -1,18 +1,33 @@
 {
-    "version": "4850-6d4a0a0",
+    "version": "4859-ecedc61",
     "description": "Experimental PlayStation Vita emulator",
     "homepage": "https://vita3k.org",
     "license": "GPL-2.0-only",
     "suggest": {
-        "vcredist": "extras/vcredist2022"
+        "vcredist": "extras/vcredist2022",
+        "PS Vita Firmware": "games/psv-system-software"
     },
+    "notes": [
+        "ATTENTION: Vita3K requires official PS Vita firmware to function.",
+        "Install the psv-system-software package.",
+        "You must still manually load PSVUPDAT.PUP and PSP2UPDAT.PUP through Vita3K",
+        "See the quickstart guide for further instructions: https://vita3k.org/quickstart"
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip",
-            "hash": "eb655777d5d3504fd7e9061532b005def988d73864067142501b806a94bc1578"
+            "hash": "ffd1a87ec0ed2bab5beb99d0bd6cc5d01585046814ad2778c970c087f0f19225"
+        },
+        "arm64": {
+            "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip",
+            "hash": "605451435f33df42d9da69673d73c2a6c80977ac0f047425748bfd045defb475"
         }
     },
-    "pre_install": "Initialize-PersistedFile -Path 'config.yml' -Content \"pref-path: $persist_dir\\pref\"",
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\config.yml\")) {",
+        "   New-Item \"$dir\\config.yml\" | Out-Null",
+        "}"
+    ],
     "bin": "Vita3K.exe",
     "shortcuts": [
         [
@@ -46,6 +61,9 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip"
             }
         }
     }

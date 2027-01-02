@@ -1,60 +1,60 @@
 {
-    "version": "26.07",
-    "description": "7-zip build and package script with nsis script decompiling using ms visual studio",
-    "homepage": "https://github.com/myfreeer/7z-build-nsis",
-    "license": "LGPL-2.1-or-later",
-    "notes": "https://github.com/ViCrack/scoop-bucket/blob/master/bucket/7z-build-nsis.json",
-    "architecture": {
-        "32bit": {
-            "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/26.07/7z2607-x86.exe#/dl.7z",
-            "hash": "92c049d4f0724c05af8e9b2d346b4cf2a977c23a8044915a35a7ec1208b8ff03"
-        },
-        "64bit": {
-            "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/26.07/7z2607-x64.exe#/dl.7z",
-            "hash": "368f76eb500d92521ac8657234f82cdb1504b86f9d26f015e20de2a77638cc6e"
-        }
+  "version": "26.07",
+  "description": "7-zip build and package script with nsis script decompiling using ms visual studio",
+  "homepage": "https://github.com/myfreeer/7z-build-nsis",
+  "license": "LGPL-2.1-or-later",
+  "notes": "https://github.com/ViCrack/scoop-bucket/blob/master/bucket/7z-build-nsis.json",
+  "architecture": {
+    "32bit": {
+      "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/26.07/7z2607-x86.exe#/dl.7z",
+      "hash": "92c049d4f0724c05af8e9b2d346b4cf2a977c23a8044915a35a7ec1208b8ff03"
     },
-    "pre_install": [
-        "$7zr = Join-Path $env:TMP '7zr.exe'",
-        "Invoke-WebRequest https://www.7-zip.org/a/7zr.exe -OutFile $7zr",
-        "Invoke-ExternalCommand $7zr @('x', \"$dir\\$fname\", \"-o$dir\", '-y') | Out-Null",
-        "Remove-Item \"$dir\\Uninstall.exe\", \"$dir\\*-arm64.exe\", $7zr"
-    ],
-    "post_install": [
-        "$7zip_root = \"$dir\".Replace('\\', '\\\\')",
-        "'install-context.reg', 'uninstall-context.reg' | ForEach-Object {",
-        "    $content = Get-Content \"$bucketsdir\\main\\scripts\\7-zip\\$_\"",
-        "    $content = $content.Replace('$7zip_root', $7zip_root)",
-        "    if ($global) {",
-        "       $content = $content.Replace('HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE')",
-        "    }",
-        "    Set-Content \"$dir\\$_\" $content -Encoding Ascii",
-        "}"
-    ],
-    "bin": [
-        "7z.exe",
-        "7zFM.exe",
-        "7zG.exe"
-    ],
-    "shortcuts": [
-        [
-            "7zFM.exe",
-            "7-Zip"
-        ]
-    ],
-    "persist": [
-        "Codecs",
-        "Formats"
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "32bit": {
-                "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/$version/7z$cleanVersion-x86.exe#/dl.7z"
-            },
-            "64bit": {
-                "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/$version/7z$cleanVersion-x64.exe#/dl.7z"
-            }
-        }
+    "64bit": {
+      "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/26.07/7z2607-x64.exe#/dl.7z",
+      "hash": "368f76eb500d92521ac8657234f82cdb1504b86f9d26f015e20de2a77638cc6e"
     }
+  },
+  "pre_install": [
+    "$7zr = Join-Path $env:TMP '7zr.exe'",
+    "Invoke-WebRequest https://www.7-zip.org/a/7zr.exe -OutFile $7zr",
+    "Invoke-ExternalCommand $7zr @('x', \"$dir\\$fname\", \"-o$dir\", '-y') | Out-Null",
+    "Remove-Item \"$dir\\Uninstall.exe\", \"$dir\\*-arm64.exe\", $7zr"
+  ],
+  "post_install": [
+    "$7zip_root = \"$dir\".Replace('\\', '\\\\')",
+    "'install-context.reg', 'uninstall-context.reg' | ForEach-Object {",
+    "    $content = Get-Content \"$bucketsdir\\$bucket\\scripts\\7-zip\\$_\"",
+    "    $content = $content.Replace('$7zip_root', $7zip_root)",
+    "    if ($global) {",
+    "       $content = $content.Replace('HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE')",
+    "    }",
+    "    Set-Content \"$dir\\$_\" $content -Encoding Ascii",
+    "}"
+  ],
+  "bin": [
+    "7z.exe",
+    "7zFM.exe",
+    "7zG.exe"
+  ],
+  "shortcuts": [
+    [
+      "7zFM.exe",
+      "7-Zip"
+    ]
+  ],
+  "persist": [
+    "Codecs",
+    "Formats"
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "32bit": {
+        "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/$version/7z$cleanVersion-x86.exe#/dl.7z"
+      },
+      "64bit": {
+        "url": "https://github.com/myfreeer/7z-build-nsis/releases/download/$version/7z$cleanVersion-x64.exe#/dl.7z"
+      }
+    }
+  }
 }

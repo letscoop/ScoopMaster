@@ -1,12 +1,11 @@
 {
     "version": "1.3.5",
-    "description": "A fast file manager for Windows, written in Rust with GPUI",
+    "description": "Windows file manager with tabs, dual panes and archive browsing.",
     "homepage": "https://rustyfiles.com",
-    "license": "MIT",
-    "notes": [
-        "Portable mode is enabled via '.portable'; settings are persisted in '$persist_dir\\data'.",
-        "If you enabled default file manager or Open/Save dialog replacement in Settings, turn them off before uninstalling."
-    ],
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/gelenmedya/rustyfiles/blob/main/LICENSE"
+    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-Portable.zip",
@@ -17,7 +16,6 @@
             "hash": "c75165cb80381c3c2fbc170d4e1815e11a19cc6afee1710a924da7678f4a16aa"
         }
     },
-    "bin": "rustyfiles.exe",
     "shortcuts": [
         [
             "rustyfiles.exe",

@@ -1,11 +1,11 @@
 {
-    "version": "0.5.4",
+    "version": "0.6.0",
     "description": "Rust 原生的英雄联盟客户端界面，不读写游戏本体进程也不修改客户端文件，支持不抢焦点、自动静音、解除帧率锁与多窗口管理",
     "homepage": "https://github.com/aredddd/RustLeague",
     "license": "MIT",
-    "url": "https://github.com/aredddd/RustLeague/releases/download/v0.5.4/RustLeague-0.5.4.zip",
-    "hash": "e56bcbc716b35bbb1e399322b63eb02c02240a6aacb854b571d0fe54d2baf0da",
-    "extract_dir": "RustLeague-0.5.4",
+    "url": "https://github.com/aredddd/RustLeague/releases/download/v0.6.0/RustLeague-0.6.0.zip",
+    "hash": "5d97655402c3ae20847ca856b67f6300875fb564ea09bebabfa5c48c730a6f11",
+    "extract_dir": "RustLeague-0.6.0",
     "bin": "RustLeague.exe",
     "shortcuts": [
         [

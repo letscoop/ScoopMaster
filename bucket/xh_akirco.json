@@ -1,27 +1,27 @@
 {
-    "version": "0.26.4",
-    "description": "Friendly and fast tool for sending HTTP requests",
-    "homepage": "https://github.com/ducaale/xh/",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/ducaale/xh/releases/download/v0.26.4/xh-v0.26.4-x86_64-pc-windows-msvc.zip",
-            "hash": "9b2e46097c61f364b25049642638009f9fc7bde6e1bab7e48bf42cfbd57fe6cf",
-            "extract_dir": "xh-v0.26.4-x86_64-pc-windows-msvc"
-        }
-    },
-    "bin": [
-        "xh.exe",
-        "xhs.exe"
-    ],
-    "pre_install": "Copy-Item \"$dir\\xh.exe\" \"$dir\\xhs.exe\"",
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/ducaale/xh/releases/download/v$version/xh-v$version-x86_64-pc-windows-msvc.zip",
-                "extract_dir": "xh-v$version-x86_64-pc-windows-msvc"
-            }
-        }
+  "version": "0.26.4",
+  "description": "Friendly and fast tool for sending HTTP requests",
+  "homepage": "https://github.com/ducaale/xh/",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/ducaale/xh/releases/download/v0.26.4/xh-v0.26.4-x86_64-pc-windows-msvc.zip",
+      "hash": "9b2e46097c61f364b25049642638009f9fc7bde6e1bab7e48bf42cfbd57fe6cf",
+      "extract_dir": "xh-v0.26.4-x86_64-pc-windows-msvc"
     }
+  },
+  "bin": [
+    "xh.exe",
+    "xhs.exe"
+  ],
+  "pre_install": "Copy-Item \"$dir\\xh.exe\" \"$dir\\xhs.exe\"",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/ducaale/xh/releases/download/v$version/xh-v$version-x86_64-pc-windows-msvc.zip",
+        "extract_dir": "xh-v$version-x86_64-pc-windows-msvc"
+      }
+    }
+  }
 }

@@ -1,29 +1,43 @@
 {
-    "##": "Stores Data in %LOCALAPPDATA%\\optimizerDuck",
     "version": "2.36.7",
     "description": "Free, open-source Windows optimization tool for performance, privacy, and simplicity.",
     "homepage": "https://optimizerduck.vercel.app/",
     "license": {
-        "identifier": "GPL-3.0-or-later",
+        "identifier": "GPL-3.0-only",
         "url": "https://github.com/itsfatduck/optimizerDuck/blob/master/LICENSE"
     },
-    "url": "https://github.com/itsfatduck/optimizerDuck/releases/download/v2.36.7/optimizerDuck-Windows-x64-2.36.7.exe#/optimizerDuck.exe",
-    "hash": "bf0d7b8ce2293af387409b66f3791ef020a9acfef024a2b73c84c0cd7928cd8e",
-    "post_uninstall": [
-        "if ($purge) {",
-        "    Join-Path $env:LOCALAPPDATA 'optimizerDuck' | Remove-Item -Force -Recurse -ErrorAction SilentlyContinue",
-        "}"
-    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/itsfatduck/optimizerDuck/releases/download/v2.36.7/optimizerDuck-Windows-x64-2.36.7.exe#/optimizerDuck.exe",
+            "hash": "bf0d7b8ce2293af387409b66f3791ef020a9acfef024a2b73c84c0cd7928cd8e"
+        }
+    },
     "shortcuts": [
         [
             "optimizerDuck.exe",
             "optimizerDuck"
         ]
     ],
+    "installer": {
+        "script": [
+            ". \"$bucketsdir\\$bucket\\bin\\utils.ps1\"",
+            "New-PersistDirectory \"$env:LOCALAPPDATA\\optimizerDuck\" \"$persist_dir\\AppData\" -Migrate"
+        ]
+    },
+    "pre_uninstall": [
+        "$bucket = $install.bucket",
+        ". \"$bucketsdir\\$bucket\\bin\\utils.ps1\"",
+        "Stop-App",
+        "Remove-Junction \"$env:LOCALAPPDATA\\optimizerDuck\""
+    ],
     "checkver": {
         "github": "https://github.com/itsfatduck/optimizerDuck"
     },
     "autoupdate": {
-        "url": "https://github.com/itsfatduck/optimizerDuck/releases/download/v$version/optimizerDuck-Windows-x64-$version.exe#/optimizerDuck.exe"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/itsfatduck/optimizerDuck/releases/download/v$version/optimizerDuck-Windows-x64-$version.exe#/optimizerDuck.exe"
+            }
+        }
     }
 }

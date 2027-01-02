@@ -1,26 +1,26 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "homepage": "https://github.com/kiennq/emacs-build",
-    "license": "GPLv3",
-    "version": "32.433.20270101+15c130ac",
-    "url": "https://github.com/kiennq/emacs-build/releases/download/v32.433.20270101+15c130ac/mingw-w64-ucrt-x86_64_emacs_15c130ac_mps_full.zip",
-    "hash": "d7b1494951a90998a3cc677e1e8f69492e96a8ef197e421a76a1265568d70c81",
-    "bin": [
-        "bin\\runemacs.exe",
-        "bin\\emacs.exe",
-        "bin\\emacsclient.exe",
-        "bin\\emacsclientw.exe",
-        [
-            "bin\\emacsclientw.exe",
-            "emw",
-            "-c -n -a \"\""
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/kiennq/emacs-build",
-        "regex": "v([\\d.-]+\\+(?<commit>[\\d\\w-]+))"
-    },
-    "autoupdate": {
-        "url": "https://github.com/kiennq/emacs-build/releases/download/v$version/mingw-w64-ucrt-x86_64_emacs_$matchCommit_mps_full.zip"
-    }
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "homepage": "https://github.com/kiennq/emacs-build",
+  "license": "GPLv3",
+  "version": "32.433.20270101+15c130ac",
+  "url": "https://github.com/kiennq/emacs-build/releases/download/v32.433.20270101+15c130ac/mingw-w64-ucrt-x86_64_emacs_15c130ac_mps_full.zip",
+  "hash": "d7b1494951a90998a3cc677e1e8f69492e96a8ef197e421a76a1265568d70c81",
+  "bin": [
+    "bin\\runemacs.exe",
+    "bin\\emacs.exe",
+    "bin\\emacsclient.exe",
+    "bin\\emacsclientw.exe",
+    [
+      "bin\\emacsclientw.exe",
+      "emw",
+      "-c -n -a \"\""
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/kiennq/emacs-build",
+    "regex": "v([\\d.-]+\\+(?<commit>[\\d\\w-]+))"
+  },
+  "autoupdate": {
+    "url": "https://github.com/kiennq/emacs-build/releases/download/v$version/mingw-w64-ucrt-x86_64_emacs_$matchCommit_mps_full.zip"
+  }
 }
